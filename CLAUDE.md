@@ -60,7 +60,7 @@ Plan → Trade → Record 루프 순서대로 아래 스킬을 자동으로 검�
 3-F. **펀더멘털·밸류에이션 (개별 주식만, ETF·원자재는 생략)** — 가격이 싼지 비싼지, 사업이 좋아지는지 나빠지는지.
    - **stock-eval**로 실적 추세·마진·재무 건전성·밸류에이션(P/E, EV/EBITDA, 동종 대비)을 본다. 데이터는 yfinance
      재무제표(`Ticker.financials`, `.quarterly_financials`, `.info`)와 웹 검색으로 받고 출처·날짜를 적는다.
-   - 적정가 범위가 판단에 결정적이면 **dcf-valuation**으로 간단한 DCF와 민감도를 덧붙인다(가정을 명시).
+   - 적정가 범위는 **company-valuation**으로 낸다(아래 "확장 스킬 적용 계획" 참고, dcf-valuation은 보조).
    - **insider-trading**으로 최근 90일 임원 매수·매도(SEC Form 4)를 확인한다. 임원의 공개시장 매수는 강한 신호,
      정기 매도(10b5-1)는 약한 신호로 구분한다.
 
@@ -77,13 +77,69 @@ Plan → Trade → Record 루프 순서대로 아래 스킬을 자동으로 검�
 4. **판단 카드 (최종 결과물의 핵심)** — 사용자가 바로 매수·매도를 결정할 수 있게 아래를 빠짐없이 정한다.
    별도 스킬 없이 1~3-B 결과를 종합한다.
    - **결론 한 줄:** 매수 / 분할 매수 / 조건부 매수(가격 대기) / 보유 / 비중 축소 / 매도 중 하나와 확신도(높음·보통·낮음).
-   - **신호 점수표:** 매크로 · 추세(기술) · 모멘텀 · 펀더멘털 · 밸류에이션 · 여론·뉴스 · 이벤트(실적 등) ·
-     내부자 · 반대 논리 각 항목을 +1 / 0 / −1로 매기고 한 줄 근거를 단다(해당 없는 항목은 "해당 없음").
+   - **신호 점수표:** 매크로 · 추세(기술) · 모멘텀 · 변동성·리스크 · 펀더멘털 · 밸류에이션 · 추정치 리비전 ·
+     여론·뉴스 · 이벤트(실적 등) · 내부자 · 반대 논리 각 항목을 +1 / 0 / −1로 매기고 한 줄 근거를 단다(해당 없는 항목은 "해당 없음").
      합계는 참고용이고, 결론과 점수가 어긋나면 그 이유를 적는다.
    - **아직 안 산 사람:** 매수 가격(구간), 손절 가격, 1차·2차 목표 가격, 손익비, 주문을 취소할 조건과 기한.
    - **이미 보유한 사람:** 계속 보유 조건, 일부 익절 가격, 전량 매도 조건.
    - **판단을 바꿀 신호:** 위·아래 각 2~3개 (가격, 지표, 이벤트). **다음 점검일**(실적·FOMC 등 이벤트 기준).
    - 수량·리스크 금액 계산은 하지 않는다. 단, 손절 폭을 %로 적어 사용자가 직접 비중을 정할 수 있게 한다.
+
+### 확장 스킬 적용 계획 (2026-12-06 설치)
+
+세 출처에서 14개를 골라 설치했다(`npx skills add <owner/repo@skill> -g -y`, 실체는 `~/.agents/skills/`, `~/.claude/skills/`에
+심볼릭 링크). 기존 루프 순서는 그대로 두고, 각 단계의 근거를 숫자로 보강하는 용도로 쓴다.
+
+| 출처 | 설치한 스킬 | 성격 |
+|---|---|---|
+| himself65/finance-skills (별 3.6K, MIT) | yfinance-data, earnings-recap, estimate-analysis, company-valuation, stock-correlation, etf-premium | yfinance로 실제 숫자를 계산하는 실행형 |
+| joellewis/finance_skills (별 280, MIT) | financial-statements, qualitative-valuation, historical-risk, volatility-modeling, commodities, finance-psychology | 분석 틀과 공식을 주는 지식형 (데이터는 직접 받음) |
+| anthropics/financial-services (별 4.1만) | earnings-analysis, sector-overview (+ 기존 earnings-preview) | 증권사 리서치 형식 |
+
+**단계별 적용**
+- **0. 데이터 수집 (모든 분석 공통):** 가격·재무제표·옵션·애널리스트 추정·보유 현황은 **yfinance-data** 절차로 받는다.
+  스킬 안의 명령은 `python3`로 적혀 있지만 이 PC에서는 `py`로 바꿔 실행한다. Yahoo 장애 시 3-S의 대체 경로를 따른다.
+- **2. 기술적 분석 보강:**
+  - **historical-risk:** 최근 1년 실현변동성, 최대 낙폭과 회복 기간, 하방 편차를 계산한다. 판단 카드의 손절 폭이
+    일상적인 흔들림(예: 1~2 ATR, 20일 실현변동성) 안에 들어가서 너무 쉽게 털리는지 확인하는 데 쓴다.
+  - **volatility-modeling:** 실현변동성과 옵션 내재변동성(주식은 ATM IV, 금은 GVZ, 지수는 VIX)을 비교한다.
+    내재 > 실현이 크게 벌어지면 시장이 큰 움직임을 예상한다는 뜻이니 이벤트 리스크로 적는다.
+  - **stock-correlation:** 함께 움직이는 종목·자산과 베타를 확인한다(개별 주식은 동종·공급망, 금은 은·달러·10년물).
+    동반 하락 중인지, 혼자 약한지를 구분해 "업종 문제 vs 종목 문제"를 판단한다.
+- **3-E. 실적 이벤트:**
+  - 발표 전: 기존 **earnings-preview**(틀) + **estimate-analysis**(컨센서스 수치, 7/30/60/90일 추정치 상향·하향 흐름,
+    추정치 분산)로 채운다. 추정치가 최근 하향 중이면 실적 전 진입 확신도를 낮춘다.
+  - 발표 후: **earnings-recap**으로 EPS·매출 서프라이즈와 주가 반응을 먼저 보고, 갭 등급은 기존 earnings-trade-analyzer로 매긴다.
+  - 실적이 판단의 핵심일 때만 **earnings-analysis**의 구성(서프라이즈 → 핵심 지표 → 추정치 변경 → 논리 수정)을 빌려 쓴다.
+    이 스킬은 원래 8~12쪽 DOCX를 만드는데, 여기서는 HTML 리포트 섹션 하나로 줄인다.
+- **3-F. 펀더멘털·밸류에이션 (개별 주식):** 아래 순서로 쓰고, **stock-eval**은 결과를 묶는 종합 틀로 유지한다.
+  1. **financial-statements:** FCF(FCFF/FCFE), ROIC vs WACC, 마진 추세, DuPont ROE, 이익의 질(발생액·운전자본).
+     "이익이 현금으로 뒷받침되는가"를 한 줄로 결론 낸다.
+  2. **qualitative-valuation:** 해자(전환비용·네트워크 효과·브랜드·원가우위), 경영진 자본배분, 위험 신호.
+  3. **company-valuation:** DCF + 동종 멀티플 (+ 사업부가 여럿이면 SOTP)을 섞어 적정가 범위와 WACC·영구성장률
+     민감도를 낸다. 기존 dcf-valuation 대신 이것을 기본으로 쓰고, 현재가 대비 상승/하락 여력을 판단 카드
+     "밸류에이션" 점수의 근거로 쓴다. 가정(성장률·마진·WACC)은 리포트에 그대로 적는다.
+  4. **insider-trading**(기존)으로 내부자 거래를 확인한다.
+  - 처음 다루는 종목이거나 업종 흐름이 판단에 중요하면 **sector-overview**로 업종 구조·경쟁 구도를 한 문단 덧붙인다.
+- **ETF·원자재:**
+  - ETF는 **etf-premium**으로 NAV 대비 프리미엄·할인을 확인한다. 레버리지·원자재·해외·채권 ETF는 괴리가
+    크게 벌어질 수 있으니, 괴리가 크면 그 ETF 대신 기초자산을 기준으로 판단한다.
+  - 원자재(금 등)와 원자재 ETF는 **commodities**로 선물 곡선(콘탱고/백워데이션), 롤 수익, 보관비,
+    수급 요인을 점검한다. 현물·선물·ETF 가격이 왜 다른지 각주에 적을 때도 이 틀을 쓴다.
+- **3-B. 반대 논리 + 편향 점검:** 반대 논리 다음에 **finance-psychology**로 내 판단의 편향을 점검한다.
+  특히 ① 직전 계획이 손절된 직후의 복수 매매·과도한 신중함, ② 이전 리포트 가격에 대한 앵커링,
+  ③ 여론과 같은 방향만 보는 확증 편향을 확인하고, 해당되면 판단 카드에 한 줄로 적는다.
+- **4. 판단 카드 신호표에 두 줄 추가:** "변동성·리스크"(historical-risk·volatility-modeling 결과)와
+  "추정치 리비전"(estimate-analysis, 개별 주식만). 둘 다 +1 / 0 / −1로 매긴다.
+
+**검토했지만 설치하지 않은 것**
+- himself65 `earnings-preview`: 이미 설치한 Anthropic `earnings-preview`와 이름이 같아 덮어쓰게 된다.
+  숫자는 estimate-analysis로 보충한다. `sepa-strategy`는 기존 vcp-screener와 겹친다.
+  `finance-sentiment`·`fintel-data`(유료 API 키), `tradingview-reader`(TradingView 데스크톱 필요),
+  `stock-liquidity`(대형주 위주라 불필요)도 제외했다.
+- joellewis `quantitative-valuation`(company-valuation과 겹침), `bet-sizing`(수량 계산 안 하기로 함),
+  compliance·advisory-practice·client-operations·trading-operations 계열(자문사·증권사 업무용)은 제외했다.
+- Anthropic `dcf-model`·`comps-analysis`·`initiating-coverage`: Excel·Word 산출물 중심이고 company-valuation으로 대신한다.
 
 **쓰지 않는 단계 (2026-11-14 사용자 결정):** 예전 루프의 4~8단계인 `trade-hypothesis-ideator`(가설 카드),
 `position-sizer`·`futures-position-sizer`(수량 계산), `pre-trade-discipline-gate`(진입 게이트),
