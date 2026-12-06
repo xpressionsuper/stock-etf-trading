@@ -1,0 +1,294 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-06 18:00:35",
+    "data_source": "FMP API with yfinance fallback",
+    "data_mode": "fmp_with_yfinance_fallback",
+    "history_days": 600,
+    "api_calls": {
+      "cache_entries": 10,
+      "api_calls_made": 9,
+      "rate_limit_reached": false
+    },
+    "etfs_analyzed": [
+      "RSP",
+      "SPY",
+      "IWM",
+      "TLT",
+      "SHY",
+      "HYG",
+      "LQD",
+      "XLY",
+      "XLP"
+    ],
+    "treasury_data_available": true
+  },
+  "composite": {
+    "composite_score": 65.3,
+    "zone": "Active Transition (Repositioning)",
+    "zone_color": "red",
+    "guidance": "Clear regime transition underway. Execute repositioning plan.",
+    "actions": [
+      "Execute planned portfolio adjustments",
+      "Rotate toward new regime beneficiaries",
+      "Reduce exposure to old regime leaders",
+      "Increase hedging if contracting/inflationary",
+      "Daily monitoring of confirmation signals"
+    ],
+    "signaling_components": 6,
+    "strongest_signal": {
+      "component": "concentration",
+      "label": "Market Concentration (RSP/SPY)",
+      "score": 80
+    },
+    "weakest_signal": {
+      "component": "credit_conditions",
+      "label": "Credit Conditions (HYG/LQD)",
+      "score": 51
+    },
+    "data_quality": {
+      "available_count": 6,
+      "total_components": 6,
+      "label": "Complete (6/6 components)",
+      "missing_components": []
+    },
+    "component_scores": {
+      "concentration": {
+        "score": 80,
+        "weight": 0.25,
+        "weighted_contribution": 20.0,
+        "label": "Market Concentration (RSP/SPY)"
+      },
+      "yield_curve": {
+        "score": 61,
+        "weight": 0.2,
+        "weighted_contribution": 12.2,
+        "label": "Yield Curve (10Y-2Y)"
+      },
+      "credit_conditions": {
+        "score": 51,
+        "weight": 0.15,
+        "weighted_contribution": 7.6,
+        "label": "Credit Conditions (HYG/LQD)"
+      },
+      "size_factor": {
+        "score": 70,
+        "weight": 0.15,
+        "weighted_contribution": 10.5,
+        "label": "Size Factor (IWM/SPY)"
+      },
+      "equity_bond": {
+        "score": 60,
+        "weight": 0.15,
+        "weighted_contribution": 9.0,
+        "label": "Equity-Bond (SPY/TLT)"
+      },
+      "sector_rotation": {
+        "score": 60,
+        "weight": 0.1,
+        "weighted_contribution": 6.0,
+        "label": "Sector Rotation (XLY/XLP)"
+      }
+    }
+  },
+  "regime": {
+    "current_regime": "contraction",
+    "regime_label": "Contraction",
+    "regime_description": "Credit tightening, defensive rotation, equity-bond shift to risk-off. Classic late-cycle deterioration.",
+    "confidence": "high",
+    "regime_scores": {
+      "concentration": 2,
+      "broadening": 3,
+      "contraction": 5,
+      "inflationary": 1,
+      "transitional": 0
+    },
+    "signaling_components": 6,
+    "transition_probability": {
+      "level": "high",
+      "probability_range": "70-90%",
+      "signaling_count": 6,
+      "avg_component_score": 63.7,
+      "ambiguous": false,
+      "from_regime": null,
+      "to_regime": null
+    },
+    "portfolio_posture": "Raise cash. Duration management: short-duration Treasuries as base; add TIPS if inflation signals present; extend duration only when stock-bond correlation turns negative. Defensive sectors: prioritize Staples and Healthcare.",
+    "evidence": [
+      {
+        "component": "Market Concentration (RSP/SPY)",
+        "score": 80,
+        "signal": "STRONG TRANSITION: RSP/SPY golden cross confirmed with aligned momentum",
+        "direction": "broadening"
+      },
+      {
+        "component": "Size Factor (IWM/SPY)",
+        "score": 70,
+        "signal": "TRANSITION: Size factor shift to large-cap outperformance (IWM/SPY=0.3788)",
+        "direction": "large_cap_leading"
+      },
+      {
+        "component": "Yield Curve (10Y-2Y)",
+        "score": 61,
+        "signal": "PROXY (SHY/TLT): steepening signal, score=61",
+        "direction": "steepening"
+      },
+      {
+        "component": "Equity-Bond (SPY/TLT)",
+        "score": 60,
+        "signal": "TRANSITION: Equity-bond shift to risk_off, mild negative correlation (SPY/TLT=9.0433)",
+        "direction": "risk_off"
+      },
+      {
+        "component": "Sector Rotation (XLY/XLP)",
+        "score": 60,
+        "signal": "TRANSITION: Sector rotation to risk_off (XLY/XLP=1.2951)",
+        "direction": "risk_off"
+      },
+      {
+        "component": "Credit Conditions (HYG/LQD)",
+        "score": 51,
+        "signal": "SHIFTING: Credit conditions tightening (HYG/LQD=0.7395)",
+        "direction": "tightening"
+      }
+    ],
+    "tied_regimes": null,
+    "consistency": {
+      "concentration": "neutral",
+      "yield_curve": "contradicting",
+      "credit_conditions": "consistent",
+      "size_factor": "neutral",
+      "equity_bond": "consistent",
+      "sector_rotation": "consistent"
+    }
+  },
+  "components": {
+    "concentration": {
+      "score": 80,
+      "signal": "STRONG TRANSITION: RSP/SPY golden cross confirmed with aligned momentum",
+      "data_available": true,
+      "direction": "broadening",
+      "momentum_qualifier": "confirmed",
+      "current_ratio": 0.3019,
+      "current_date": "2026-12-04",
+      "sma_6m": 0.2887,
+      "sma_12m": 0.2868,
+      "roc_3m": 10.67,
+      "roc_12m": 8.74,
+      "percentile": 90.0,
+      "crossover": {
+        "type": "golden_cross",
+        "bars_ago": 1,
+        "gap_pct": 0.653
+      },
+      "monthly_points": 30
+    },
+    "yield_curve": {
+      "score": 61,
+      "signal": "PROXY (SHY/TLT): steepening signal, score=61",
+      "data_available": true,
+      "data_source": "shy_tlt_proxy",
+      "direction": "steepening",
+      "curve_state": "proxy_only",
+      "steepening_type": null,
+      "current_spread": null,
+      "current_10y": null,
+      "current_2y": null,
+      "current_date": "2026-12-04",
+      "proxy_ratio": 1.0091,
+      "sma_6m": 1.0085,
+      "sma_12m": 0.982,
+      "roc_3m": -3.55,
+      "roc_12m": 5.26,
+      "percentile": 93.3,
+      "crossover": {
+        "type": "golden_cross",
+        "bars_ago": 7,
+        "gap_pct": 2.699
+      },
+      "monthly_points": 30
+    },
+    "credit_conditions": {
+      "score": 51,
+      "signal": "SHIFTING: Credit conditions tightening (HYG/LQD=0.7395)",
+      "data_available": true,
+      "direction": "tightening",
+      "momentum_qualifier": "reversing",
+      "current_ratio": 0.7395,
+      "current_date": "2026-12-04",
+      "sma_6m": 0.7446,
+      "sma_12m": 0.7356,
+      "roc_3m": -1.98,
+      "roc_12m": 2.13,
+      "percentile": 83.3,
+      "crossover": {
+        "type": "golden_cross",
+        "bars_ago": 8,
+        "gap_pct": 1.219
+      },
+      "monthly_points": 30
+    },
+    "size_factor": {
+      "score": 70,
+      "signal": "TRANSITION: Size factor shift to large-cap outperformance (IWM/SPY=0.3788)",
+      "data_available": true,
+      "direction": "large_cap_leading",
+      "momentum_qualifier": "fading",
+      "current_ratio": 0.3788,
+      "current_date": "2026-12-04",
+      "sma_6m": 0.3762,
+      "sma_12m": 0.3797,
+      "roc_3m": 3.96,
+      "roc_12m": 5.65,
+      "percentile": 66.7,
+      "crossover": {
+        "type": "death_cross",
+        "bars_ago": 0,
+        "gap_pct": -0.916
+      },
+      "monthly_points": 30
+    },
+    "equity_bond": {
+      "score": 60,
+      "signal": "TRANSITION: Equity-bond shift to risk_off, mild negative correlation (SPY/TLT=9.0433)",
+      "data_available": true,
+      "direction": "risk_off",
+      "momentum_qualifier": "N/A",
+      "correlation_regime": "negative_mild",
+      "current_ratio": 9.0433,
+      "current_date": "2026-12-04",
+      "sma_6m": 9.3052,
+      "sma_12m": 8.8431,
+      "roc_3m": -8.52,
+      "roc_12m": 11.22,
+      "percentile": 83.3,
+      "correlation_6m": -0.037,
+      "correlation_12m": 0.087,
+      "crossover": {
+        "type": "none",
+        "bars_ago": null,
+        "gap_pct": 5.226
+      },
+      "monthly_points": 30
+    },
+    "sector_rotation": {
+      "score": 60,
+      "signal": "TRANSITION: Sector rotation to risk_off (XLY/XLP=1.2951)",
+      "data_available": true,
+      "direction": "risk_off",
+      "momentum_qualifier": "confirmed",
+      "current_ratio": 1.2951,
+      "current_date": "2026-12-04",
+      "sma_6m": 1.3339,
+      "sma_12m": 1.3697,
+      "roc_3m": -4.09,
+      "roc_12m": -16.83,
+      "percentile": 23.3,
+      "crossover": {
+        "type": "death_cross",
+        "bars_ago": 8,
+        "gap_pct": -2.613
+      },
+      "monthly_points": 30
+    }
+  }
+}

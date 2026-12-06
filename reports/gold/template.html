@@ -1,4 +1,4 @@
-<title>금 1년 최저 점검</title>
+<title>금 FOMC 앞 반등 점검</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -138,8 +138,8 @@ section{display:grid;gap:22px;min-width:0}
 /* 시나리오 */
 .split{display:flex;height:46px;border-radius:8px;overflow:hidden;font-family:var(--mono);font-weight:600}
 .split>div{display:flex;align-items:center;padding-inline:14px;color:var(--surface)}
-.s-bear{flex:45;background:var(--bad)}.s-base{flex:35;background:var(--warn)}.s-bull{flex:20;background:var(--good)}
-.scen{display:grid;grid-template-columns:45fr 35fr 20fr;gap:0}
+.s-bear{flex:35;background:var(--bad)}.s-base{flex:40;background:var(--warn)}.s-bull{flex:25;background:var(--good)}
+.scen{display:grid;grid-template-columns:35fr 40fr 25fr;gap:0}
 .scen article{padding:14px 18px 0 0;display:grid;gap:6px;align-content:start}
 .scen article+article{padding-left:18px;border-left:1px solid var(--line)}
 .scen h3{font-size:1rem}
@@ -212,7 +212,7 @@ footer p{max-width:90ch}
 .senti .when{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
 .senti h3,.bear h3{font-size:1rem}
 .senti p,.bear p{color:var(--muted);font-size:.92rem}
-.senti a,.camps a,.lede a,.bear a,footer a{color:var(--accent)}
+.senti a,.camps a,.lede a,.bear a,.facts a,footer a{color:var(--accent)}
 .voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .voices blockquote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px;align-content:space-between}
 .voices q{font-size:.95rem;line-height:1.6;quotes:"“" "”"}
@@ -223,8 +223,15 @@ footer p{max-width:90ch}
 .camps h3{font-size:1rem}
 .camps ul{margin:0;padding-left:1.1em;display:grid;gap:8px;color:var(--muted);font-size:.93rem}
 .bear{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.bear article{display:grid;gap:6px;align-content:start;border-top:2px solid var(--good);padding-top:12px}
+.bear article{display:grid;gap:6px;align-content:start;border-top:2px solid var(--bad);padding-top:12px}
 .bear .tell{font-size:.85rem;color:var(--ink)}
+.bias{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;display:grid;gap:8px}
+.bias h3{font-size:1rem}
+.bias ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--muted);font-size:.92rem}
+.pattern{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.pattern h3{font-size:1rem}
+.pattern ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--muted);font-size:.92rem}
+.pattern b{color:var(--ink)}
 .verdict-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .verdict-line b{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.7rem)}
 .score td:nth-child(2){white-space:nowrap}
@@ -239,26 +246,26 @@ footer p{max-width:90ch}
   <div class="in">
     <div class="hero-top">
       <div>
-        <h1>반등은 한 주를 못 갔다. <em>금리 5.1%</em>가 금을 1년 최저로 눌렀다</h1>
-        <p class="meta"><b>금 현물</b> XAU/USD · 달러/온스 · 2026-11-13 종가 기준(선물에서 환산한 근사) · 페이퍼 트레이딩 리포트</p>
+        <h1>3,425에서 <em>투매</em>가 끝났다. 이제 FOMC가 반등을 시험한다</h1>
+        <p class="meta"><b>금 현물</b> XAU/USD · 달러/온스 · 2026-12-04 종가 기준 · 페이퍼 트레이딩 리포트</p>
       </div>
       <div class="quote">
-        <div class="px">3,880</div>
-        <div class="chg">5일 -4.6% · 21일 -6.8% · 1년 -7.8%</div>
-        <small>11/12 저점 3,852 (1년 최저) · RSI(14) 35.9 · 1월 고점 5,595 대비 -31%</small>
+        <div class="px">3,795</div>
+        <div class="chg" style="color:var(--h-good)">주간 +3.5% · 2주 연속 상승</div>
+        <small>선물(2월물) 3,783 · 11/25 저점 3,425(선물) · 1월 고점 5,595 대비 -32%</small>
       </div>
     </div>
     <div class="readout" aria-live="polite">
-      <span><b id="rd">2026-11-13 · 3880.3</b></span>
-      <span><i style="background:var(--h-fg)"></i>종가</span>
-      <span><i style="background:var(--h-accent)"></i>50일선 4,175</span>
-      <span><i style="background:var(--h-warn)"></i>200일선 4,466</span>
+      <span><b id="rd">2026-12-04 · 3783.3</b></span>
+      <span><i style="background:var(--h-fg)"></i>선물 종가</span>
+      <span><i style="background:var(--h-accent)"></i>50일선 3,984</span>
+      <span><i style="background:var(--h-warn)"></i>200일선 4,384</span>
     </div>
     <div class="hchart">{{HERO}}</div>
     <div class="calls">
-      <div><span>지금</span><b>관망 · 신규 매수 안 함</b><p>12월 FOMC 전까지 금리가 금을 누릅니다</p></div>
-      <div><span>매수 조건</span><b class="num" style="color:var(--h-good)">3,750–3,800 반전일</b><p>확인 후 3,780 매수, 12/9 FOMC까지</p></div>
-      <div><span>손절 · 무효화</span><b class="num" style="color:var(--h-bad)">3,700 (-2.1%)</b><p>주봉 3,750 아래 마감 시 계획 폐기</p></div>
+      <div><span>지금</span><b>FOMC(12/9) 전 신규 매수 보류</b><p>20일선 첫 시험 중, 결과 확인 후 진입</p></div>
+      <div><span>진입 조건</span><b class="num" style="color:var(--h-good)">3,687–3,720 눌림 매수</b><p>FOMC 후 양봉 확인 시 3,710, 12/18까지</p></div>
+      <div><span>손절 · 무효화</span><b class="num" style="color:var(--h-bad)">3,585 (-3.4%)</b><p>종가 기준. 이탈 시 3,425 재시험 대기</p></div>
     </div>
   </div>
 </div>
@@ -267,107 +274,125 @@ footer p{max-width:90ch}
 
 <section class="verdict">
   <div class="sh">
-    <h2>지금은 사지 않고, 3,750~3,800에서 버티는지 확인한 뒤에 삽니다</h2>
-    <p class="lede">지난주 되찾았던 3,949~3,994를 다시 깨고 11/12 하루에 <strong>-2.8%</strong>, 1년 최저 3,852까지 밀렸습니다. 원인은 분명합니다. 10월 CPI와 고용이 강하게 나오면서 12월 금리 인상 확률이 약 89%가 됐고, 10년물 금리는 5.1%, 달러는 19개월 최고입니다. 이자가 없는 금에 가장 불리한 조합이 12/8~9 FOMC까지 이어질 가능성이 큽니다. 그래서 지금 따라 팔거나 사지 않고, 2025년 9~10월 돌파 구간인 <strong>3,750~3,800</strong>에서 반전일이 나오면 3,780에 사서 3,700에 손절합니다. 손익비는 목표 2 기준 2.1배입니다.</p>
+    <h2>바닥 신호는 나왔지만 추세 전환은 아직입니다. FOMC를 넘긴 뒤 눌림에서 삽니다</h2>
+    <p class="lede">11월 셋째 주 나스닥 급락과 함께 강제 매도가 나오며 선물이 한 주에 <strong>-9.5%</strong>, 11/25 장중 <strong>3,425</strong>까지 밀렸습니다. 그 자리에서 아래꼬리가 몸통의 네 배가 넘는 해머가 나왔고, 12/3에는 120일선 아래에서 평균보다 많은 거래량을 실은 장대양봉이 나왔습니다. 지금은 내려가던 20일선(3,778)을 처음 넘어선 상태라, 교재의 "돌파 → 지지 → 재돌파" 중 첫 단계입니다. 12/8~9 FOMC는 금리 인상이 97% 반영돼 있어 결과보다 이후 금리 경로 발언이 변수입니다. 그래서 발표 전에는 사지 않고, 발표 뒤 <strong>12/3 장대양봉의 시가 기준선(3,687~3,720)</strong>까지 눌렸다가 양봉이 나오면 3,710에 삽니다.</p>
   </div>
   <div class="holder">
     <span><span class="pill p-w">이미 보유 중이라면</span></span>
-    <h3>3,950~3,994 반등 때 비중 축소, 주봉 3,750 이탈 시 정리</h3>
-    <p>깨진 지지대는 이제 저항입니다. 그 구간까지 반등하면 줄일 기회로 쓰고, 주봉 종가가 3,750을 밑돌면 3,600까지 열리므로 남은 물량도 정리합니다. 3,994 위 종가가 나오기 전에는 물타기하지 않습니다.</p>
+    <h3>3,687 위에서는 보유, 3,835~3,905에서 일부 정리</h3>
+    <p>12/3 장대양봉의 시가(3,687)가 지켜지는 동안은 반등이 살아 있습니다. 1차 저항 3,835~3,905에서 일부를 정리하고, 종가가 3,585 아래로 내려가면 남은 물량도 정리합니다.</p>
   </div>
 </section>
 
 <section>
   <div class="sh">
     <h2>기술적 현황과 가격 사다리</h2>
-    <p>사다리는 금 현물 가격 축척입니다. 빨간 구간은 3,780 매수 후 감수하는 리스크(1R), 초록 구간은 목표 2까지의 보상입니다.</p>
+    <p>가격은 COMEX 금 선물 연속물(현재 2월물) 기준입니다. 현물과는 날마다 ±10~40달러 차이가 나니 구간으로 봐 주세요. 빨간 구간은 3,710 매수 후 감수하는 리스크(1R), 초록 구간은 목표 2까지의 보상입니다.</p>
   </div>
   <div class="tech">
     <dl class="facts">
-      <div class="fact"><dt>추세</dt><dd>고점이 <span class="num">5,580 → 5,428 → 4,912 → 4,777 → 4,749 → 4,236 → 4,152</span>로 계속 낮아집니다. 20·50·200일선(<span class="num">4,029 / 4,175 / 4,466</span>) 모두 아래이고 200일선은 계속 내려갑니다.</dd></div>
-      <div class="fact"><dt>이탈 재개</dt><dd>지난주 "이탈 실패"로 봤던 반등이 11/10 <span class="num">4,152</span>에서 꺾였고, 11/12에 10/30 저점(<span class="num">3,873</span>)을 깨고 <span class="num">3,852</span>까지 내려갔습니다. 반등이 실패로 끝났다는 뜻입니다.</dd></div>
-      <div class="fact"><dt>주봉</dt><dd>이번 주 <span class="num">-4.6%</span>, 시가 <span class="num">4,068</span>에서 고가 <span class="num">4,152</span>를 찍고 <span class="num">3,880</span>에 마감했습니다. 지난주 저점 <span class="num">3,883</span>도 밑돌았습니다. 10주선 <span class="num">4,152</span>, 40주선 <span class="num">4,451</span>.</dd></div>
-      <div class="fact"><dt>모멘텀</dt><dd>MACD <span class="num">-61.7</span>가 시그널 <span class="num">-56.4</span> 아래로 다시 내려가 지난주 매수 신호가 취소됐습니다. RSI <span class="num">35.9</span>는 아직 과매도(30)가 아닙니다. ATR <span class="num">91.7</span>달러로 변동이 커졌습니다.</dd></div>
-      <div class="fact"><dt>지지·저항</dt><dd>아래는 <span class="num">3,750~3,800</span>(2025년 9~10월 돌파 구간, Mirae Asset Sharekhan도 3,750 지목), 깨지면 <span class="num">3,600</span>. 위는 <span class="num">3,949~3,994</span>, 그다음 <span class="num">4,085~4,150</span>입니다.</dd></div>
-      <div class="fact"><dt>금리·달러</dt><dd>미 10년물 <span class="num">5.15%</span>(한 주 +6%), 달러지수 <span class="num">103.4</span>(19개월 최고), 장기채 TLT 5일 <span class="num">-3.1%</span>. 은 선물도 5일 <span class="num">-5.4%</span>로 귀금속 전체가 금리에 눌렸습니다.</dd></div>
+      <div class="fact"><dt>추세</dt><dd>5일선(<span class="num">3,705</span>)만 위로 돌았고, 20·60·120·200일선(<span class="num">3,778 / 4,048 / 4,160 / 4,384</span>)은 모두 내려가는 중입니다. 큰 추세는 하락, 단기는 반등입니다.</dd></div>
+      <div class="fact"><dt>캔들</dt><dd>11/25 해머(아래꼬리 <span class="num">111</span>, 몸통 <span class="num">24</span>)가 볼린저 하단(<span class="num">3,418</span>)에서 나왔습니다. 12/3 장대양봉(<span class="num">+84</span>, 거래량 <span class="num">217K</span>, 20일 평균 <span class="num">194K</span>), 12/4에도 20일선에서 아래꼬리 <span class="num">106</span>의 해머형이 다시 나왔습니다.</dd></div>
+      <div class="fact"><dt>주봉</dt><dd>11/20 주 <span class="num">-9.5%</span> 투매 뒤 2주 연속 상승, 이번 주 <span class="num">3,684 → 3,783</span>. 10주선 <span class="num">3,937</span>, 40주선 <span class="num">4,346</span> 아래입니다.</dd></div>
+      <div class="fact"><dt>모멘텀</dt><dd>MACD <span class="num">-94</span>가 시그널 <span class="num">-114</span> 위로 올라섰고 히스토그램이 커지는 중(<span class="num">11 → 20</span>). RSI <span class="num">47.7</span>로 과매도에서 회복했습니다.</dd></div>
+      <div class="fact"><dt>변동성·낙폭</dt><dd>historical-risk 기준 20일 실현변동성 <span class="num">33%</span>(1년 평균 <span class="num">29%</span>), ATR <span class="num">118</span>달러. 2년 최대 낙폭 <span class="num">-34%</span>(11/20). 금 내재변동성 GVZ <span class="num">30.3</span>은 1년 중 상위 <span class="num">23%</span>로, 옵션 시장도 큰 움직임을 예상합니다. 그래서 손절 폭을 ATR 1배(약 <span class="num">125</span>달러)로 잡았습니다.</dd></div>
+      <div class="fact"><dt>상관관계</dt><dd>최근 60일 상관계수 은 <span class="num">0.91</span>, S&amp;P500 <span class="num">0.52</span>, 달러지수 <span class="num">-0.08</span>, 10년물 <span class="num">0.03</span>. 요즘 금은 달러·금리보다 주식 시장과 같이 움직입니다. 11/20 급락도 나스닥 <span class="num">-5.3%</span>와 같은 날이었습니다.</dd></div>
+      <div class="fact"><dt>선물 곡선</dt><dd>12월물 <span class="num">3,756</span> → 2월물 <span class="num">3,783</span> → 6월물 <span class="num">3,848</span> → 27년 12월물 <span class="num">3,950</span>. 연 약 <span class="num">5%</span>의 정상 콘탱고로 금리 수준의 보유비용만 반영돼 있습니다. 실물 부족(역콘탱고) 신호는 없습니다.</dd></div>
     </dl>
     <div class="ladder">{{LADDER}}</div>
+  </div>
+  <div class="pattern">
+    <h3>차트 패턴 대조 (차트불꽃기 노트)</h3>
+    <ul>
+      <li><b>적용 패턴: 해머형 → 쌍바닥 후보</b> (근거: 11/25 급락 후 볼린저 하단 해머 + 12/4 20일선 부근 해머 + 거래량 평균 수준). 노트 기준 "급락 이후 20일선 하회 부근의 해머"에 해당하고, 다음 날 전일 종가 위 유지가 확인 조건입니다.</li>
+      <li><b>적용 패턴: 바닥권 장대양봉 기준선</b> (근거: 12/3 120일선 아래 장대양봉 + 평균 대비 1.1배 거래량). 기준선은 시가 <span class="num">3,687</span>, 종가 <span class="num">3,771</span>. 노트의 매매법대로 "종가 기준선 눌림·재돌파"를 진입 조건으로 썼습니다.</li>
+      <li><b>대기 중: 20일선 돌파 기법·520 기법</b>. 20일선을 넘었지만 지지·재돌파가 아직 없고 20일선 기울기도 내려가는 중입니다. 5·20 골든크로스(5일선 <span class="num">3,705</span> &lt; 20일선 <span class="num">3,778</span>)도 아직입니다.</li>
+      <li><b>핵심 원칙 점검</b>: 기준선 설정 ✓(3,687/3,771) · 돌파 1단계만 ✓ · 거래량 동반 △(평균의 1.1배) · 이평 기울기 ✗(20일선 하락) · 손절 기준 ✓(5일선·기준선 이탈) — 다섯 중 두 개만 충족해 "확인 후 진입"이 맞습니다.</li>
+    </ul>
   </div>
 </section>
 
 <section>
   <div class="sh">
     <h2>매크로 국면: Contraction</h2>
-    <p>종합 49.3/100, 국면 전환 확률 40~60%. 지난주 55.4에서 내려왔습니다. 신용 경색과 방어주 선호는 그대로지만, 주식·채권 관계는 리스크 온 쪽이라 국면과 반대 신호를 냅니다.</p>
+    <p>종합 65.3/100, 신뢰도 높음, 국면 전환 확률 70~90%. 11/14의 49.3에서 크게 올랐습니다. 신용 경색·방어주 선호·주식과 채권의 리스크 오프 전환이 동시에 진행 중인 후기 사이클입니다.</p>
   </div>
-  <div class="gauge" role="img" aria-label="매크로 종합 점수 49.3, 11월 7일 55.4">
+  <div class="gauge" role="img" aria-label="매크로 종합 점수 65.3, 11월 14일 49.3">
     <div class="gtrack">
-      <div class="gmark prev" style="left:55.4%"><span>11/7 · 55.4</span></div>
-      <div class="gmark now" style="left:49.3%"><span>현재 · 49.3</span></div>
+      <div class="gmark prev" style="left:49.3%"><span>11/14 · 49.3</span></div>
+      <div class="gmark now" style="left:65.3%"><span>현재 · 65.3</span></div>
     </div>
     <div class="gscale"><span>0</span><span>50</span><span>100</span></div>
   </div>
   <div class="mtable">{{MACRO}}</div>
-  <p class="m" style="max-width:68ch">금에 주는 의미: 수축 국면은 원래 금에 우호적이지만, 지금 금값을 정하는 것은 국면보다 금리입니다. 연준이 물가 때문에 경기 둔화 속에서도 금리를 올리는 구간이라, 금리 인상이 끝났다는 신호가 나오기 전까지는 국면의 도움을 기대하지 않습니다.</p>
+  <p class="m" style="max-width:68ch">금에 주는 의미: 수축 국면이 깊어질수록 결국 금리 인하가 앞당겨져 금에는 유리해집니다. 다만 지금은 연준이 아직 올리는 중(실질금리 약 2.9%)이고, 금이 주식과 같이 움직여 증시 급락 때 현금 마련용으로 함께 팔립니다. 국면은 중기적으로 우호적, 단기적으로는 중립으로 봅니다.</p>
 </section>
 
 <section>
   <div class="sh">
-    <h2>최근 30일 여론: 유튜브는 낙관, 커뮤니티는 저가 매수 대기</h2>
-    <p>10/15~11/14 Reddit 23개 글, YouTube 8개 영상(조회 116만), Hacker News 2개 글을 last30days로 모았습니다. X는 이번 조사에 포함되지 않았습니다.</p>
+    <h2>최근 30일 여론: 투매와 포기가 지나간 자리</h2>
+    <p>11/6~12/6 Reddit 22개 글(추천 3.1만), YouTube 9개 영상(조회 94만), Hacker News 6개 글을 last30days로 모았습니다. X는 이번 조사에 포함되지 않았습니다.</p>
   </div>
   <div class="senti">
-    <article><span class="when">10/30 · 1차 저점</span><h3 class="w">"더 떨어져라"는 저가 매수 심리</h3><p>r/Gold의 <a href="https://www.reddit.com/r/Gold/comments/1xjlj9l/i_hope_gold_keeps_going_down/">"I hope Gold keeps going down"</a>(468점, 댓글 238개)이 한 달 중 가장 많은 추천을 받았습니다. 공포보다 싸게 더 사고 싶다는 분위기입니다.</p></article>
-    <article><span class="when">11/11 · 4,000 이탈</span><h3 class="r">인플레가 두 번 금을 눌렀다</h3><p><a href="https://www.youtube.com/watch?v=UqZCfpMXlcA">Kitco의 Gary Wagner</a>(조회 13만)는 "한 달에 두 번 물가 지표로 맞았고, 첫 번째는 하루 만에 회복했지만 이번엔 다음 날 더 빠졌다"고 짚었습니다.</p></article>
-    <article><span class="when">11/11 ~ 11/13 · 1년 최저</span><h3 class="g">재평가론·장기 낙관 영상이 조회수 1위</h3><p><a href="https://www.youtube.com/watch?v=a7DbdpkY_Gg">George Gammon의 금 재평가 영상</a>(조회 34만)과 <a href="https://www.youtube.com/watch?v=FNJbma4DcR4">ClearValue Tax</a>(조회 33만)처럼 크게 오른다는 이야기가 가장 많이 퍼졌습니다.</p></article>
+    <article><span class="when">11/12 ~ 11/13 · 1년 최저</span><h3 class="w">"세대에 한 번 기회냐, 가치 함정이냐"</h3><p>r/Gold의 <a href="https://www.reddit.com/r/Gold/comments/1xvis8u/long_or_short_new_oneyear_low_gold_just_dumped_30/">"Long or short: 3,880, generational buy or value trap?"</a>(댓글 213개)처럼 방향을 묻는 글이 많았습니다.</p></article>
+    <article><span class="when">11/18 ~ 11/21 · 투매</span><h3 class="r">3,000달러 이야기가 처음 나왔다</h3><p><a href="https://www.reddit.com/r/Gold/comments/1y1fl97/gold_is_already_37_off_its_high/">"Gold is already 37% off its high"</a>에서 "모두가 현금이 필요하다"며 3,000 아래도 가능하다는 댓글이 가장 많은 추천을 받았습니다. 지난달까지 없던 비관입니다.</p></article>
+    <article><span class="when">12/1 ~ 12/5 · 반등</span><h3 class="g">차분한 적립 매수로 돌아옴</h3><p>"15년 동안 87온스 모았다"는 <a href="https://www.reddit.com/r/Gold/comments/1ydne2h/15_years_of_slow_and_steady_stacking_871_oz_on/">적립 인증 글</a>이 961점으로 한 달 최고 추천을 받았습니다. 가격 예측보다 꾸준히 모으자는 분위기입니다.</p></article>
   </div>
   <div class="voices">
-    <blockquote><q>It's not revaluing gold, it's devaluing the dollar. It's not a gold reset, it's a currency reset.</q><cite><a href="https://www.youtube.com/watch?v=a7DbdpkY_Gg">@gphx · George Gammon 댓글 · 좋아요 409</a></cite></blockquote>
-    <blockquote><q>Let's see $2500</q><cite><a href="https://www.reddit.com/r/Gold/comments/1xjlj9l/i_hope_gold_keeps_going_down/">u/Enough-Wishbone-1481 · r/Gold · 19점</a></cite></blockquote>
-    <blockquote><q>Gold has ZERO returns, it's after your credit card and high interest loans are paid off and you can afford to lock up a sizeable sum for generational wealth.</q><cite><a href="https://www.reddit.com/r/Gold/comments/1xjlj9l/i_hope_gold_keeps_going_down/">u/Elemental_Breakdown · r/Gold · 10점</a></cite></blockquote>
+    <blockquote><q>It’s possible it will dip below $3k without any black swan events just because it’s a snowball effect right now. Everyone and their mother need liquidity for one reason or another.</q><cite><a href="https://reddit.com/r/Gold/comments/1y1fl97/gold_is_already_37_off_its_high/19sxvb2jb1pxf/">u/octoreadit · r/Gold · 45점</a></cite></blockquote>
+    <blockquote><q>The best advice anyone could give about precious metals is to not take anyone’s advice about precious metals.</q><cite><a href="https://www.youtube.com/watch?v=GD3ZJDkYDtg">@richpaydirt · Schwab Network 댓글 · 좋아요 68</a></cite></blockquote>
+    <blockquote><q>Buy gold and silver on a regular basis</q><cite><a href="https://reddit.com/r/Gold/comments/1y1fl97/gold_is_already_37_off_its_high/19sy1plg33hxg/">u/Stock_Run1386 · r/Gold · 22점</a></cite></blockquote>
   </div>
   <div class="camps">
     <div><h3 class="g">강세 쪽 논리</h3><ul>
-      <li>중앙은행 수요: 3분기 순매수 321톤, 전년 대비 42% 증가(World Gold Council, <a href="https://www.youtube.com/watch?v=FNJbma4DcR4">ClearValue Tax</a>·<a href="https://www.youtube.com/watch?v=UqZCfpMXlcA">Kitco</a> 인용).</li>
-      <li>Citi는 0~3개월 목표 4,500, 6~12개월 5,000을 유지했고, Société Générale은 13% 하락 뒤 지수 재조정으로 약 33억 달러 매수가 나올 수 있다고 봤습니다(<a href="https://www.usagold.com/daily-precious-metals-market-report-november-12-2026/">USAGOLD</a>).</li>
-      <li>달러 가치 하락과 금 재평가 논의(<a href="https://www.youtube.com/watch?v=a7DbdpkY_Gg">George Gammon</a>). 다만 시점이 정해지지 않은 장기 이야기입니다.</li>
+      <li>은행 전망: Goldman Sachs 26년 12월 4,150·27년 말 4,650, UBS 4,500·5,000(<a href="https://www.investing.com/news/commodities-news/golds-rebound-what-the-data-says-ahead-of-the-december-fomc-93CH-5059013">Investing.com</a>). McAlvany는 27년 말 6,000을 제시했습니다(<a href="https://www.youtube.com/watch?v=GD3ZJDkYDtg">Schwab Network</a>).</li>
+      <li>1974~76년 강세장 중간에 47% 빠진 뒤 8배 오른 사례(<a href="https://www.youtube.com/watch?v=AAD4xn63L3A">TNB Reports</a>). 이번 고점 대비 낙폭은 32~38%입니다.</li>
+      <li>11월 고용 부진과 암호화폐 급락 속에 2주 연속 상승(<a href="https://thelibraryestate.com/precious-metals-daily-briefing-gold-seals-a-second-weekly-gain-at-3795-into-the-fed-week-dec-5-2026/">The Library</a>).</li>
     </ul></div>
     <div><h3 class="r">약세 쪽 논리</h3><ul>
-      <li>10월 CPI +0.4%, 강한 고용으로 12월 인상 확률 약 89%, 0.5%p 인상 가능성도 거론(Waller 이사)(<a href="https://www.kitco.com/news/article/2026-11-12/gold-silver-slide-treasury-yields-surge-fed-hike-concerns-intensify-kitco">Kitco</a>).</li>
-      <li>이란 협상 결렬로 유가 상승 → 물가 우려 → 금리 상승의 순서(<a href="https://www.cnbc.com/2026/11/12/gold-falls-to-over-one-week-low-on-firm-dollar-fed-rate-hike-bets.html">CNBC</a>). 10월 PPI도 전년 대비 6.5%였습니다.</li>
-      <li>Mirae Asset Sharekhan은 3,750 시험, 깨지면 3,600을 예상했습니다(<a href="https://www.business-standard.com/markets/news/gold-oversold-but-further-fall-to-3-750-likely-mirae-asset-sharekhan-126111300668_1.html">Business Standard</a>). <a href="https://www.youtube.com/watch?v=7o4mDo4-g8o">Gareth Soloway</a>는 지켜야 할 선으로 3,885를 꼽았는데 이미 깨졌습니다.</li>
+      <li>12월 인상 확률 95~99%, 1월 추가 인상도 약 72% 반영. 매파적 발언이면 다시 밀린다(<a href="https://www.equiti.com/sc-en/news/market-insights/gold-price-outlook-december-2026-fed-rate-hike-us-jobs-data/">Equiti</a>).</li>
+      <li>실질금리(10년 TIPS)가 사상 최고가 때 1.89%에서 2.88%로 상승, 달러지수 104~105(<a href="https://www.cnbc.com/2026/11/19/gold-prices-fall-fed-rates-dollar.html">CNBC</a>).</li>
+      <li>증시 급락 때 현금 마련용 매도(11/20 나스닥 -5.3%)가 반복될 수 있고, 분석가들은 3,400을 다음 하단으로 봅니다(<a href="https://www.investing.com/news/commodities-news/golds-rebound-what-the-data-says-ahead-of-the-december-fomc-93CH-5059013">Investing.com</a>).</li>
     </ul></div>
   </div>
-  <p class="lede" style="font-size:1rem">매매에 주는 의미: 가격은 1년 최저인데 여론은 아직 낙관적입니다. 바닥에서 흔히 보이는 투매와 포기가 나오지 않았으니 지금을 역발상 매수 시점으로 보기 어렵습니다. 커뮤니티의 "더 싸게 사고 싶다"는 대기 매수세는 3,750~3,800 같은 뚜렷한 지지 구간에서 받쳐줄 수 있어, 그 구간에서 반전을 확인하고 들어가는 계획과 맞습니다.</p>
+  <p class="lede" style="font-size:1rem">매매에 주는 의미: 11/14에는 가격이 최저인데도 낙관이 많아 바닥 신호가 없었습니다. 이번 달에는 3,000달러 이야기와 "예측하지 말라"는 체념이 나왔고, 그 뒤 적립 매수로 돌아왔습니다. 투매와 체념이 한 번 지나간 모습이라 11/25 저점이 의미 있는 바닥일 가능성이 커졌습니다. 다만 주식과의 상관관계가 높아서 FOMC 뒤 증시가 흔들리면 금도 다시 시험받습니다.</p>
 </section>
 
 <section>
   <div class="sh">
-    <h2>반대 논리: 지금 바로 사야 한다는 주장</h2>
-    <p>관망 결론과 반대인 강세 논리를 같은 강도로 세우고, 맞다면 어떤 신호로 드러나는지 적었습니다.</p>
+    <h2>반대 논리: 아직 사면 안 된다는 주장</h2>
+    <p>조건부 매수 결론과 반대인 약세 논리를 같은 강도로 세우고, 맞다면 어떤 신호로 드러나는지 적었습니다.</p>
   </div>
   <div class="bear">
-    <article><h3>중앙은행이 바닥을 받친다</h3><p>3분기 321톤 순매수. 가격이 내려갈수록 더 사왔다면 3,850 근처가 이미 바닥일 수 있습니다.</p><p class="tell">드러나는 신호: 다음 주 3,852를 지키고 3,950 위로 회복</p></article>
-    <article><h3>금리 인상은 이미 가격에 반영됐다</h3><p>인상 확률 89%면 시장은 다 알고 있습니다. 12월 FOMC에서 "이번이 마지막"이라는 신호가 나오면 금이 급반등할 수 있습니다.</p><p class="tell">드러나는 신호: 10년물 5% 아래, 달러지수 102 아래</p></article>
-    <article><h3>2008년형 동반 하락 뒤 반등</h3><p>주식과 금이 함께 빠질 때 금은 먼저 바닥을 찍은 적이 있습니다(<a href="https://www.youtube.com/watch?v=SMP4fzOXwqw">WION</a>). 3,750까지 안 내려가고 반등할 위험이 있습니다.</p><p class="tell">드러나는 신호: 3,994 위 종가 → 그때는 아래 '판단을 바꿀 신호'대로 추격 계획으로 전환</p></article>
+    <article><h3>금리 인상은 12월로 끝나지 않는다</h3><p>1월 추가 인상 72%, 사이클 내 두 번 더. 점도표가 27년 금리를 올리면 실질금리가 3%를 넘을 수 있습니다.</p><p class="tell">드러나는 신호: FOMC 후 10년물 5.1% 재돌파, 달러지수 105.5 위</p></article>
+    <article><h3>반등은 숏커버일 뿐</h3><p>20일선은 여전히 내려가고 거래량은 평균 수준입니다. 투매 뒤 기술적 반등이 1차 저항(3,835~3,905)에서 끝나는 경우가 많습니다.</p><p class="tell">드러나는 신호: 3,835~3,905에서 장대 음봉, 3,687 종가 이탈</p></article>
+    <article><h3>주식이 빠지면 금도 빠진다</h3><p>S&amp;P500과의 상관계수 0.52. 경기 둔화로 증시가 한 번 더 급락하면 11/20처럼 금이 현금 마련용으로 함께 팔립니다.</p><p class="tell">드러나는 신호: S&amp;P500이 11/20 저점 하회, VIX 30 위</p></article>
+  </div>
+  <div class="bias">
+    <h3>판단 편향 점검 (finance-psychology)</h3>
+    <ul>
+      <li><b style="color:var(--ink)">앵커링:</b> 11/14 매수 구간(3,750~3,800)에 지금 가격이 있습니다. "그때 사려던 가격"이라 끌리지만, 그때는 위에서 내려오던 지지였고 지금은 아래에서 올라와 만나는 저항 쪽입니다. 같은 숫자를 근거로 삼지 않았습니다.</li>
+      <li><b style="color:var(--ink)">최근성 편향:</b> 11/7 계획 손절, 11/14 계획 취소가 이어져 지나치게 신중해질 수 있습니다. 그래서 "확인 후 진입" 조건을 미리 숫자로 정해 두고, 조건이 맞으면 따르게 했습니다.</li>
+      <li><b style="color:var(--ink)">확증 편향:</b> 여론이 바닥론으로 기울수록 강세 근거만 보이기 쉬워, 위 반대 논리 세 개와 무효화 가격을 먼저 적었습니다.</li>
+    </ul>
   </div>
 </section>
 
 <section>
   <div class="sh">
     <h2>향후 2~6주 시나리오</h2>
-    <p>가격 방향 순서로 놓았습니다. 왼쪽이 하락, 오른쪽이 상승입니다. 갈림길은 12/8~9 FOMC입니다.</p>
+    <p>가격 방향 순서로 놓았습니다. 왼쪽이 하락, 오른쪽이 상승입니다. 갈림길은 12/9 FOMC 발언입니다.</p>
   </div>
   <div style="display:grid;gap:8px">
-    <div class="split" role="img" aria-label="약세 45%, 기본 35%, 강세 20%">
-      <div class="s-bear">45%</div><div class="s-base">35%</div><div class="s-bull">20%</div>
+    <div class="split" role="img" aria-label="약세 35%, 기본 40%, 강세 25%">
+      <div class="s-bear">35%</div><div class="s-base">40%</div><div class="s-bull">25%</div>
     </div>
-    <div class="axisnote"><span>← 3,600~3,750</span><span>3,750~3,994 박스</span><span>4,085~4,150 →</span></div>
+    <div class="axisnote"><span>← 3,400~3,585</span><span>3,600~3,905 박스</span><span>4,040~4,150 →</span></div>
   </div>
   <div class="scen">
-    <article><h3 class="r">약세 · 하락 연장</h3><p>금리 인상이 0.5%p 쪽으로 기울거나 유가가 더 오르면 3,750을 깨고 3,600까지 갑니다. 매수 계획은 손절되거나 체결되지 않습니다.</p></article>
-    <article><h3 class="w">기본 · 3,750~3,994 박스</h3><p>FOMC까지 3,750~3,994 사이를 오가며 금리 인상을 소화합니다. 3,750~3,800 반전일 매수가 체결돼 목표 1·2로 가는 그림입니다.</p></article>
-    <article><h3 class="g">강세 · 빠른 회복</h3><p>3,750까지 내려가지 않고 3,994 위로 종가 회복. 금리 정점 신호가 나오면 4,085~4,150까지 갑니다.</p></article>
+    <article><h3 class="r">약세 · 저점 재시험</h3><p>매파적 FOMC로 금리·달러가 다시 오르면 3,585를 깨고 3,425 저점을 다시 시험합니다. 지정가가 체결됐다면 손절됩니다.</p></article>
+    <article><h3 class="w">기본 · 박스권 다지기</h3><p>인상 후 "데이터 보며 결정" 정도의 중립 발언. 3,600~3,905에서 오가며 3,687~3,720 눌림이 나와 매수가 체결되고 목표 1로 가는 그림입니다.</p></article>
+    <article><h3 class="g">강세 · 쌍바닥 완성</h3><p>"인상 막바지" 신호가 나오면 3,905를 거래량 실어 넘고 60일선(4,048)까지, Goldman 목표 4,150까지 열립니다. 눌림 없이 가면 아래 돌파 계획으로 갈아탑니다.</p></article>
   </div>
 </section>
 
@@ -376,78 +401,79 @@ footer p{max-width:90ch}
     <h2>판단 카드</h2>
     <p>신호 점수는 +1(금에 유리) / 0 / −1(불리)입니다. 합계는 참고용입니다.</p>
   </div>
-  <div class="verdict-line"><b>관망 → 조건부 매수 (3,750~3,800)</b><span class="pill p-w">확신도 낮음</span><span class="m">다음 점검: 11/20 주간 마감, 그다음 12/9 FOMC 결과</span></div>
+  <div class="verdict-line"><b>조건부 매수 (FOMC 후 3,687~3,720 눌림)</b><span class="pill p-w">확신도 보통</span><span class="m">다음 점검: 12/9 FOMC 발표 다음 날, 그다음 12/18</span></div>
   <div class="tbl"><table class="score">
     <thead><tr><th>신호</th><th>점수</th><th>근거</th></tr></thead>
     <tbody>
-      <tr><td>매크로 국면</td><td><span class="pill p-w">0</span></td><td>Contraction 49.3. 원래 금에 우호적이지만 금리 인상기라 효과가 상쇄됨</td></tr>
-      <tr><td>추세</td><td><span class="pill p-r">−1</span></td><td>고점 7번 연속 하락, 모든 이동평균선 아래, 200일선 하락</td></tr>
-      <tr><td>모멘텀</td><td><span class="pill p-r">−1</span></td><td>MACD 매도 재교차, 반등 실패, RSI 35.9로 과매도 전</td></tr>
-      <tr><td>금리·달러</td><td><span class="pill p-r">−1</span></td><td>10년물 5.15%, 달러 19개월 최고, 12월 인상 확률 약 89%</td></tr>
-      <tr><td>여론·뉴스</td><td><span class="pill p-w">0</span></td><td>낙관이 많아 바닥 신호(투매)는 없음. 대기 매수세는 지지 구간에서 도움</td></tr>
-      <tr><td>수급(중앙은행)</td><td><span class="pill p-g">+1</span></td><td>3분기 321톤 순매수, 지수 재조정 매수 가능성</td></tr>
-      <tr><td>이벤트</td><td><span class="pill p-r">−1</span></td><td>12/8~9 FOMC까지 인상 확률이 높은 채로 남아 있음</td></tr>
-      <tr><td>펀더멘털·밸류에이션·내부자</td><td><span class="m">해당 없음</span></td><td>원자재라 재무제표·내부자 거래가 없음</td></tr>
-      <tr><td>반대 논리</td><td><span class="pill p-w">0</span></td><td>강세 논리는 타당하지만 아직 가격 신호(3,994 회복)로 확인되지 않음</td></tr>
+      <tr><td>매크로 국면</td><td><span class="pill p-w">0</span></td><td>Contraction 65.3. 중기적으로 인하를 앞당겨 유리하지만 지금은 인상기라 상쇄</td></tr>
+      <tr><td>추세</td><td><span class="pill p-r">−1</span></td><td>5일선만 상승, 20·60·120·200일선 모두 하락</td></tr>
+      <tr><td>모멘텀</td><td><span class="pill p-g">+1</span></td><td>MACD 매수 교차·히스토그램 확대, 해머 두 번, 2주 연속 상승</td></tr>
+      <tr><td>변동성·리스크</td><td><span class="pill p-r">−1</span></td><td>실현변동성 33%, GVZ 상위 23%, ATR 118. 손절 폭이 넓어야 함</td></tr>
+      <tr><td>금리·달러</td><td><span class="pill p-r">−1</span></td><td>10년물 5.02%, 실질금리 약 2.9%, 달러지수 104.9</td></tr>
+      <tr><td>여론·뉴스</td><td><span class="pill p-g">+1</span></td><td>3,000 비관론과 체념이 한 번 지나감. 투매 뒤 적립 매수로 복귀</td></tr>
+      <tr><td>이벤트</td><td><span class="pill p-w">0</span></td><td>12/9 FOMC. 인상은 반영됐고 이후 경로 발언에 따라 양방향</td></tr>
+      <tr><td>수급(중앙은행·은행 전망)</td><td><span class="pill p-g">+1</span></td><td>3분기 중앙은행 321톤, Goldman·UBS 목표가 현재가보다 9~19% 위</td></tr>
+      <tr><td>펀더멘털·밸류에이션·추정치·내부자</td><td><span class="m">해당 없음</span></td><td>원자재라 재무제표·추정치·내부자 거래가 없음</td></tr>
+      <tr><td>반대 논리</td><td><span class="pill p-w">0</span></td><td>약세 논리 셋 모두 타당. 손절 3,585와 무효화 신호로 관리</td></tr>
     </tbody>
-    <tfoot><tr><td>합계</td><td class="n">−3</td><td>불리한 쪽이 우세. 그래서 지금 사지 않고, 지지 구간에서 반전을 확인한 뒤에만 삽니다</td></tr></tfoot>
+    <tfoot><tr><td>합계</td><td class="n">0</td><td>신호가 팽팽합니다. 그래서 FOMC로 방향이 정해진 뒤, 기준선이 지켜질 때만 삽니다</td></tr></tfoot>
   </table></div>
   <div class="exec">
     <div class="ticket">
-      <header><span>아직 안 산 사람</span><b>조건부 매수 계획</b></header>
+      <header><span>아직 안 산 사람</span><b>눌림 매수 계획 (주)</b></header>
       <dl>
-        <dt>조건</dt><dd>3,750~3,800 반전일</dd>
-        <dt>매수</dt><dd class="g num">3,780</dd>
-        <dt>손절</dt><dd class="r num">3,700 (−2.1%)</dd>
-        <dt>목표 1</dt><dd class="g num">3,880 (+2.6%, 1.25R)</dd>
-        <dt>목표 2</dt><dd class="g num">3,950 (+4.5%, 2.1R)</dd>
-        <dt>유효 기간</dt><dd class="num">2026-12-09 (FOMC)</dd>
-        <dt class="tot">취소 조건</dt><dd class="tot">주봉 3,750 아래 마감</dd>
+        <dt>조건</dt><dd>FOMC 후 3,687~3,720에서 양봉</dd>
+        <dt>매수</dt><dd class="g num">3,710</dd>
+        <dt>손절</dt><dd class="r num">3,585 (−3.4%, ATR 약 1배)</dd>
+        <dt>목표 1</dt><dd class="g num">3,900 (+5.1%, 1.52R)</dd>
+        <dt>목표 2</dt><dd class="g num">4,040 (+8.9%, 2.64R)</dd>
+        <dt>유효 기간</dt><dd class="num">2026-12-18</dd>
+        <dt class="tot">취소 조건</dt><dd class="tot">종가 3,585 미만 · 체결 전 3,905 돌파</dd>
       </dl>
     </div>
     <div class="rules">
-      <p><strong>반전일의 기준:</strong> 3,750~3,800 구간에서 장중 저점을 찍고 시가 위, 전날 고가 위에서 마감한 날. 그 구간을 그냥 지나쳐 3,750 아래로 마감하면 사지 않습니다.</p>
-      <p><strong>이미 보유한 사람:</strong> 3,950~3,994 반등에서 일부 정리, 주봉 3,750 아래 마감 시 전량 정리. 3,994 위 종가가 나오면 다시 보유 쪽으로 돌립니다.</p>
-      <p><strong>판단을 바꿀 신호 (위로):</strong> 3,994 위 종가 → 관망을 끝내고 눌림 매수로 전환 · 10년물 5% 아래 · 12월 FOMC에서 인상 종료 시사.</p>
-      <p><strong>판단을 바꿀 신호 (아래로):</strong> 주봉 3,750 아래 마감 → 3,600까지 기다림 · 0.5%p 인상 확률 상승 · 유가(WTI) 95달러 돌파.</p>
+      <p><strong>눌림 없이 오를 때 (보조 계획):</strong> 3,905 위 종가가 거래량 평균 이상으로 나오면 다음 날 3,910 부근 매수, 손절 3,770(장대양봉 종가 기준선·20일선 아래, −3.6%), 목표 4,040 / 4,150. 손익비가 0.9~1.7R로 낮아 주 계획보다 비중을 줄이는 쪽을 권합니다.</p>
+      <p><strong>이미 보유한 사람:</strong> 3,687 위면 보유, 3,835~3,905에서 일부 정리, 종가 3,585 아래면 전량 정리. 3,905를 넘으면 남은 물량의 손절을 3,770으로 올립니다.</p>
+      <p><strong>판단을 바꿀 신호 (위로):</strong> 3,905 위 종가 + 거래량 · FOMC에서 인상 종료 시사(1월 인상 확률 50% 아래) · 5·20일선 골든크로스.</p>
+      <p><strong>판단을 바꿀 신호 (아래로):</strong> 종가 3,585 미만 · 10년물 5.1% 재돌파 · S&amp;P500 11/20 저점 하회.</p>
     </div>
   </div>
 </section>
 
 <section>
   <div class="sh">
-    <h2>지난주 계획의 결과</h2>
-    <p>11/7 리포트의 마이크로 금 선물 계획을 실제 가격에 맞춰 확인했습니다.</p>
+    <h2>지난 계획의 결과</h2>
+    <p>11/14 리포트의 조건부 매수 계획을 실제 가격에 맞춰 확인했습니다.</p>
   </div>
   <div class="prior">
-    <p><strong style="color:var(--ink)">3,995 지정가 매수 → 체결 후 손절, −1R.</strong> 11/11 장중 현물 약 3,984까지 내려와 지정가가 체결됐고, 다음 날 3,852까지 밀리며 손절 3,865에 걸렸습니다. MGC 1계약 기준 약 −$1,300입니다.</p>
-    <p>무엇이 틀렸나: 지지대를 되찾은 것만 보고 금리 이벤트(10월 CPI)를 무효화 조건에 넣지 않았습니다. 이번 계획은 FOMC까지를 유효 기간으로 잡고, 금리·달러 신호를 '판단을 바꿀 신호'에 넣었습니다.</p>
+    <p><strong style="color:var(--ink)">3,750~3,800 반전일 매수 → 체결 안 됨, 취소 조건대로 종료.</strong> 11/18 장중 그 구간을 지났지만 반전 없이 3,742에 마감했고, 11/20 주봉이 3,515로 3,750 아래에서 끝나 계획을 접었습니다. 그 뒤 가격은 3,425까지 내려갔으니, "확인 후 진입" 조건이 큰 손실을 막았습니다.</p>
+    <p>이번에 바꾼 점: 반전 확인 조건은 그대로 두고, 손절 폭을 ATR 1배로 넓혔습니다(11/14 계획은 −2.1%로 변동성 대비 너무 좁았음). 이벤트(FOMC) 전에는 진입하지 않는 규칙도 넣었습니다.</p>
   </div>
 </section>
 
 <section>
   <div class="sh">
     <h2>분석 단계 요약</h2>
-    <p>CLAUDE.md의 새 순서대로 실행했습니다.</p>
+    <p>CLAUDE.md 순서와 12/6 추가한 스킬을 적용했습니다.</p>
   </div>
   <div class="loop">
-    <div><span class="k">1 · 매크로 국면</span><b>Contraction 49.3</b><p>11/7 55.4에서 하락</p></div>
-    <div><span class="k">2 · 기술적 분석</span><b>반등 실패, 1년 최저</b><p>매수 3,750~3,800 / 손절 3,700</p></div>
-    <div class="skip"><span class="k">3·3-E · 스크리닝·실적</span><b>해당 없음</b><p>원자재, 종목 지정</p></div>
-    <div><span class="k">3-S · 여론·뉴스</span><b>낙관 우세, 투매 없음</b><p>last30days + 웹 기사 6건</p></div>
-    <div class="skip"><span class="k">3-F · 펀더멘털</span><b>해당 없음</b><p>개별 주식만 실행</p></div>
-    <div><span class="k">3-B · 반대 논리</span><b>강세 논리 3개 점검</b><p>각각 확인 신호 지정</p></div>
-    <div><span class="k">4 · 판단 카드</span><b>관망 → 조건부 매수</b><p>신호 합계 −3, 확신도 낮음</p></div>
-    <div><span class="k">다음 점검</span><b>11/20 · 12/9</b><p>주간 마감, FOMC 결과</p></div>
+    <div><span class="k">1 · 매크로 국면</span><b>Contraction 65.3</b><p>11/14 49.3에서 상승, 전환 확률 70~90%</p></div>
+    <div><span class="k">2 · 기술적 분석</span><b>해머 + 바닥권 장대양봉</b><p>20일선 첫 돌파, 확인 대기</p></div>
+    <div><span class="k">2 보강 · 리스크·상관</span><b>변동성 33%, 주식 동조</b><p>historical-risk · volatility-modeling · stock-correlation</p></div>
+    <div><span class="k">원자재 · 선물 곡선</span><b>정상 콘탱고 연 5%</b><p>commodities, 실물 부족 신호 없음</p></div>
+    <div><span class="k">3-S · 여론·뉴스</span><b>투매·체념 후 적립 복귀</b><p>last30days + 웹 기사 6건</p></div>
+    <div><span class="k">3-B · 반대 논리·편향</span><b>약세 논리 3개, 편향 3개</b><p>finance-psychology 점검</p></div>
+    <div><span class="k">4 · 판단 카드</span><b>조건부 매수</b><p>신호 합계 0, 확신도 보통</p></div>
+    <div class="skip"><span class="k">3·3-E·3-F</span><b>해당 없음</b><p>원자재: 실적·재무·추정치 없음</p></div>
   </div>
 </section>
 
 </div></main>
 
 <footer><div class="in">
-  <p>데이터: 모든 가격은 금 현물(XAU/USD) 기준 근사치입니다. COMEX 금 선물 연속물(GC=F) 일봉(yfinance)에서 6달러를 일괄로 뺐습니다. 보도된 현물 값과 비교하면 11/12 저점 3,852(<a href="https://www.fxleaders.com/news/2026/11/13/gold-price-forecast-xau-usd-rebounds-from-3852-ahead-of-ppi-and-weekly-close/">FX Leaders</a>), 11/12 종가 약 3,876입니다. 11/13 공식 현물 종가는 확인하지 못했습니다(장중 3,877~3,915, <a href="https://www.usagold.com/daily-precious-metals-market-report-november-13-2026/">USAGOLD</a>). 11/13 선물 거래량은 11/12와 같은 값으로 나와 판단에 쓰지 않았습니다.</p>
-  <p>여론: last30days v3.31.0로 2026-10-15~11-14 Reddit·YouTube·Hacker News·Polymarket·GitHub를 조사했습니다. X·TikTok·Instagram은 빠졌습니다. Polymarket 금 시장 3개는 확률이 어느 가격 구간인지 표시되지 않아 판단 근거로 쓰지 않았습니다. 커뮤니티 의견은 개인의 견해이며 검증된 사실이 아닙니다.</p>
-  <p>금리 인상 확률은 출처마다 85~91%로 다릅니다(CME FedWatch, Kitco, CNBC). 시나리오 확률과 지지·저항 구간은 차트에 근거한 추정치입니다. 페이퍼 트레이딩 연습용이며 투자 권유가 아닙니다.</p>
+  <p>데이터: 차트와 기술 지표는 COMEX 금 선물 연속물(GC=F, yfinance)이고 11월 말 12월물에서 2월물로 바뀌었습니다. 현물 현재가 3,794.9는 12/4 뉴욕 마감 기준(<a href="https://www.bloomberg.com/quote/XAU:CUR">Bloomberg</a>, <a href="https://thelibraryestate.com/precious-metals-daily-briefing-gold-seals-a-second-weekly-gain-at-3795-into-the-fed-week-dec-5-2026/">The Library</a>)입니다. 선물 정산(오후 1:30)과 현물 마감(오후 5시) 시각이 달라 이날은 현물이 선물보다 높게 끝났습니다. 현물로 거래한다면 가격들을 ±10~40달러 구간으로 보세요. 11/20 급락 원인은 <a href="https://www.cnbc.com/2026/11/19/gold-prices-fall-fed-rates-dollar.html">CNBC</a>와 Kitco 보도를 참고했습니다.</p>
+  <p>여론: last30days v3.31.0로 2026-11-06~12-06 Reddit·YouTube·Hacker News·Polymarket·GitHub를 조사했습니다. X·TikTok·Instagram은 빠졌습니다. Polymarket 금 시장 4개는 확률이 어느 가격 구간인지 표시되지 않아 판단 근거로 쓰지 않았습니다. 커뮤니티 의견은 개인의 견해이며 검증된 사실이 아닙니다.</p>
+  <p>차트 패턴 해석은 notes/chart_bulkkotgi_notes.md(한국 주식 일봉 교재)를 금 선물에 옮겨 적용한 것이라 원래 맥락과 다를 수 있습니다. 시나리오 확률과 지지·저항 구간은 추정치입니다. 페이퍼 트레이딩 연습용이며 투자 권유가 아닙니다.</p>
 </div></footer>
 
 <script>
