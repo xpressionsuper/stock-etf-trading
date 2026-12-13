@@ -11,7 +11,7 @@ base = len(d) - N
 win = d[base:]
 
 # 판단 카드 가격 (선물 차트 기준)
-E, S, T1, T2 = 3710, 3585, 3900, 4040
+E, S, T1, T2 = 3705, 3585, 3880, 4000
 
 # ---------- hero chart ----------
 W, H, L, R, T, B = 1000, 380, 48, 16, 18, 30
@@ -30,10 +30,10 @@ for k, x in enumerate(win):
     seen.add(m)
 # 저항 3835–3905 (11/16·17 저점, 11/17 고점)
 g.append(f'<rect x="{L}" width="{W-L-R}" y="{Y(3905):.1f}" height="{Y(3835)-Y(3905):.1f}" class="h-gap"/>')
-g.append(f'<text x="{X(62):.1f}" y="{Y(3905)-7:.1f}" class="h-lab h-r">1차 저항 3,835–3,905 · 11월 중순 깨진 지지</text>')
+g.append(f'<text x="{X(62):.1f}" y="{Y(3905)-7:.1f}" class="h-lab h-r">1차 저항 3,835–3,905 (12/9 고점 3,881)</text>')
 # 매수 구간 3687–3720 (12/3 장대양봉 시가 기준선 + 5일선)
 g.append(f'<rect x="{L}" width="{W-L-R}" y="{Y(3720):.1f}" height="{Y(3687)-Y(3720):.1f}" class="h-sup"/>')
-g.append(f'<text x="{X(62):.1f}" y="{Y(3720)-7:.1f}" class="h-lab h-g">매수 구간 3,687–3,720 · 12/3 장대양봉 시가 기준선</text>')
+g.append(f'<text x="{X(62):.1f}" y="{Y(3720)-7:.1f}" class="h-lab h-g">매수 구간 3,687–3,720 · 12/11 지지 확인</text>')
 g.append(f'<polyline points="{pts(lambda i: sma(200, i))}" class="h-ma200"/>')
 g.append(f'<polyline points="{pts(lambda i: sma(50, i))}" class="h-ma50"/>')
 g.append(f'<polyline points="{pts(lambda i: c[i])}" class="h-px"/>')
@@ -65,13 +65,13 @@ def band(a, b, cls):
 def level(p, label, sub, cls, dy=0):
     lad.append(f'<line x1="{ax-14}" x2="{ax+34}" y1="{LY(p):.1f}" y2="{LY(p):.1f}" class="l-lv {cls}"/>')
     lad.append(f'<text x="{ax+44}" y="{LY(p)+4+dy:.1f}" class="l-lab {cls}"><tspan class="l-p">{label}</tspan><tspan dx="10" class="l-sub">{sub}</tspan></text>')
-level(4048, "4,048", "60일선", "c-r", -6)
-level(T2, f"{T2:,}", "목표 2 · 60일선 아래", "c-g", 10)
-band(3835, 3905, "l-b-r"); level(T1, f"{T1:,}", "목표 1 · 1차 저항 상단", "c-g", -4)
-level(3840, "3,835–3,905", "1차 저항 (깨진 지지)", "c-r", 6)
-level(3783, "3,771–3,783", "장대양봉 종가 · 20일선 3,778 · 현재", "c-f", 2)
-band(3687, 3720, "l-b-g"); level(E, f"{E:,}", "매수 (FOMC 후 눌림 확인)", "c-a", -4)
-level(3687, "3,687", "장대양봉 시가 기준선", "c-g", 10)
+level(T2, f"{T2:,}", "목표 2 · 60일선 3,998", "c-g")
+band(3835, 3905, "l-b-r"); level(3905, "3,835–3,905", "1차 저항 (12/9 고점 3,881)", "c-r", -6)
+level(T1, f"{T1:,}", "목표 1 · 저항 안쪽", "c-g", 10)
+level(3811, "3,811", "12/9 비석형 중가 기준선", "c-m")
+level(c[-1], f"{c[-1]:,.0f}", "현재 (12/11 선물)", "c-f")
+band(3687, 3720, "l-b-g"); level(E, f"{E:,}", "매수 (재눌림 양봉)", "c-a", -4)
+level(3687, "3,687", "12/3 장대양봉 시가 기준선", "c-g", 12)
 level(S, f"{S:,}", "손절 · 12/2 저점 3,595 아래", "c-r", 4)
 level(3425, "3,425", "11/25 해머 저점", "c-m")
 lad.append(f'<text x="{ax-58}" y="{(LY(E)+LY(S))/2+4:.1f}" class="l-r" text-anchor="end">-1R</text>')
@@ -80,11 +80,11 @@ lad.append(f'<circle cx="{ax}" cy="{LY(c[-1]):.1f}" r="5" class="l-now"/>')
 lad.append('</svg>')
 ladder = "".join(lad)
 
-# ---------- macro bars (2026-12-06 실행분) ----------
-comps = [("시장 집중도", "RSP/SPY", 80, "확산 확정, 1개월 전 골든크로스"),
-         ("수익률 곡선", "10Y–2Y", 61, "스티프닝, 국면과 반대 신호"),
-         ("신용", "HYG/LQD", 51, "신용 조건 조이는 중"),
-         ("규모", "IWM/SPY", 70, "대형주 우위 약해지는 중, 데드크로스"),
+# ---------- macro bars (2026-12-13 실행분) ----------
+comps = [("시장 집중도", "RSP/SPY", 80, "확산 확정, 골든크로스 유지"),
+         ("수익률 곡선", "10Y–2Y", 69, "스티프닝 진행"),
+         ("신용", "HYG/LQD", 56, "신용 조건 조이는 중"),
+         ("규모", "IWM/SPY", 60, "대형주 우위로 이동"),
          ("주식·채권", "SPY/TLT", 60, "리스크 오프"),
          ("섹터 로테이션", "XLY/XLP", 60, "방어주 선호 확정")]
 macro_rows = "".join(
