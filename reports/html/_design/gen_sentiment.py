@@ -247,6 +247,7 @@ drivers = "".join(
     for d in D["mood"]["drivers"])
 cal = "".join(f'<div><span class="d">{E(c["date"])}</span><span class="e"><b>{E(c["event"])}</b><span>{E(c["why"])}</span></span><span class="s">{E(c["sure"])}</span></div>' for c in D["calendar"])
 foot = "".join(f"<p>{E(f)}</p>" for f in D["foot"])
+calls = "".join(f'<div><span>{E(c["k"])}</span><b class="{ {"강세": "g", "약세": "rr"}.get(c.get("tone"), "w") }">{E(c["v"])}</b><p>{E(c["p"])}</p></div>' for c in D.get("calls", []))
 cap = "기간별 표본: " + " · ".join(f'{p["label"]} {p["n"]}건' for p in C["periods"]) + ". 표본이 작아 방향만 보는 용도입니다."
 
 fund = D.get("fundamentals_html", "")
@@ -265,7 +266,7 @@ for k, v in {"{{TB}}": t["bull"], "{{TN}}": t["neutral"], "{{TS}}": t["bear"], "
     html = html.replace(k, str(v))
 for k, v in {"{{LAYERS}}": layers, "{{COT_SVG}}": cot_svg(), "{{OVERLAY_SVG}}": overlay_svg(), "{{CYCLE_SVG}}": cycle_svg(),
              "{{QUOTES}}": quotes, "{{TIMELINE}}": timeline, "{{BULL}}": bull, "{{BEAR}}": bear, "{{FUNDAMENTALS}}": fund,
-             "{{CANDLE_SVG}}": candle_svg(), "{{LESSONS}}": lessons, "{{DRIVERS}}": drivers, "{{CAL}}": cal, "{{FOOT}}": foot}.items():
+             "{{CANDLE_SVG}}": candle_svg(), "{{LESSONS}}": lessons, "{{DRIVERS}}": drivers, "{{CAL}}": cal, "{{FOOT}}": foot, "{{CALLS}}": calls}.items():
     html = html.replace(k, v)
 assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
 open(a.out, "w", encoding="utf-8").write(html)
