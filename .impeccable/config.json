@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "reports/html/_design/sentiment_template.html"
+        ],
+        "createdAt": "2026-12-13T12:58:03.976Z",
+        "reason": "Claude 2026-12-13: all findings mix dark-theme tokens with light surfaces or assume default #000 on dark paper; Edge light/dark renders confirmed readable"
+      }
+    ]
+  }
+}
