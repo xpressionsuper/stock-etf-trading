@@ -65,6 +65,12 @@ p{margin:0}
 .calls span{font-size:.8rem;color:var(--h-muted)}
 .calls b{font-size:1.1rem;font-weight:600}
 .calls p{font-size:.85rem;color:var(--h-muted)}
+.money2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.money2>div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.money2 h4{margin:0;font-size:.95rem}
+.money2 ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.9rem}
+.money2 li span{color:var(--muted)}
+.lyr .na{font-size:.88rem;color:var(--muted);background:var(--sunk);border-radius:6px;padding:6px 10px}
 .calls .g{color:var(--h-good)}.calls .rr{color:var(--h-bad)}.calls .w{color:var(--h-fg)}
 
 /* 섹션 */
@@ -181,7 +187,7 @@ footer p{max-width:95ch}
 
 @media (max-width:760px){
   .lyr{grid-template-columns:1fr}.lyr .rd{grid-column:1}
-  .split2,.sides,.hero-top{grid-template-columns:1fr}
+  .split2,.sides,.hero-top,.money2{grid-template-columns:1fr}
   .quote{text-align:left}
   .quotes,.drivers{grid-template-columns:1fr}
   .cal>div{grid-template-columns:6em minmax(0,1fr)}.cal .s{grid-column:2}
@@ -208,10 +214,10 @@ footer p{max-width:95ch}
     </div>
   </div>
   <p class="lede">{{LEDE}}</p>
-  <div class="thermo" role="img" aria-label="전체 심리 강세 {{TB}}%, 중립 {{TN}}%, 약세 {{TS}}%">
-    <div class="cap"><b>지금 시장 심리</b><span>강세 · 중립 · 약세 비율</span></div>
-    <div class="big"><div class="sb" style="flex:{{TB}}">강세 {{TB}}%</div><div class="sn" style="flex:{{TN}}">{{TN}}%</div><div class="ss" style="flex:{{TS}}">약세 {{TS}}%</div></div>
-    <div class="ends"><span>오를 것으로 보는 쪽</span><span>내릴 것으로 보는 쪽</span></div>
+  <div class="thermo" role="img" aria-label="전체 심리 {{LB}} {{TB}}%, 중립 {{TN}}%, {{LS}} {{TS}}%">
+    <div class="cap"><b>지금 시장 심리</b><span>{{LB}} · 중립 · {{LS}} 비율</span></div>
+    <div class="big"><div class="sb" style="flex:{{TB}}">{{LB}} {{TB}}%</div><div class="sn" style="flex:{{TN}}">{{TN}}%</div><div class="ss" style="flex:{{TS}}">{{LS}} {{TS}}%</div></div>
+    <div class="ends"><span>{{END_B}}</span><span>{{END_S}}</span></div>
     <p class="how">{{THERMO_HOW}}</p>
   </div>
   <div class="calls">{{CALLS}}</div>
@@ -220,29 +226,24 @@ footer p{max-width:95ch}
 <main><div class="in">
 
 <section>
-  <div class="sh"><h2>누가 어느 쪽인가</h2><p>같은 시장을 보는 네 무리의 생각을 나눠서 셌습니다. 막대 길이는 비율, 오른쪽 아래는 표본입니다.</p></div>
-  <div class="legend"><span><i style="background:var(--bull)"></i>강세</span><span><i style="background:var(--neu)"></i>중립</span><span><i style="background:var(--bear)"></i>약세</span></div>
+  <div class="sh"><h2>누가 어느 쪽인가</h2><p>같은 시장을 보는 무리별로 생각을 나눠서 셌습니다. 막대 길이는 비율, 오른쪽 아래는 표본입니다.</p></div>
+  <div class="legend"><span><i style="background:var(--bull)"></i>{{LB}}</span><span><i style="background:var(--neu)"></i>중립</span><span><i style="background:var(--bear)"></i>{{LS}}</span></div>
   <div class="layers">{{LAYERS}}</div>
   <p class="excl">{{EXCLUDED}}</p>
   <div class="callout">
     <h3>{{DIV_TITLE}}</h3>
     <p>{{DIV_BODY}}</p>
-    <div class="fig">{{COT_SVG}}</div>
-    <p class="figcap">선물 투기 자금의 롱(초록)과 숏(붉은색) 계약 수, 매주 화요일 기준. 롱은 크게 줄지 않았지만 숏이 꾸준히 늘었습니다.</p>
+    {{MONEY_FIG}}
   </div>
 </section>
 
 <section>
-  <div class="sh"><h2>가격과 심리를 겹쳐 보기</h2><p>위는 금 선물 종가, 아래는 같은 기간 r/Gold의 강세·중립·약세 비율입니다. 번호는 아래 '무슨 일이 있었나'의 사건입니다.</p></div>
+  <div class="sh"><h2>{{OVERLAY_TITLE}}</h2><p>{{OVERLAY_DESC}}</p></div>
   <div class="fig wide">{{OVERLAY_SVG}}</div>
   <p class="figcap">{{OVERLAY_CAP}}</p>
 </section>
 
-<section>
-  <div class="sh"><h2>심리 사이클에서 지금은 어디쯤인가</h2><p>{{CYCLE_WHY}}</p></div>
-  <div class="fig wide cyc">{{CYCLE_SVG}}</div>
-  <div class="quotes">{{QUOTES}}</div>
-</section>
+{{CYCLE_SECTION}}
 
 <section>
   <div class="sh"><h2>무슨 일이 있었나</h2><p>사건마다 가격이 어떻게 움직였고, 커뮤니티가 어떻게 반응했는지입니다.</p></div>
@@ -252,15 +253,15 @@ footer p{max-width:95ch}
 <section>
   <div class="sh"><h2>양쪽 이야기</h2><p>오를 것으로 보는 쪽과 내릴 것으로 보는 쪽의 근거입니다. 각 근거 아래에 어느 쪽이 맞는지 드러낼 지표를 적었습니다.</p></div>
   <div class="sides">
-    <div class="side"><h3 class="b">오를 것으로 보는 이유</h3>{{BULL}}</div>
-    <div class="side"><h3 class="r">내릴 것으로 보는 이유</h3>{{BEAR}}</div>
+    <div class="side"><h3 class="b">{{SIDE_B}}</h3>{{BULL}}</div>
+    <div class="side"><h3 class="r">{{SIDE_S}}</h3>{{BEAR}}</div>
   </div>
 </section>
 
 {{FUNDAMENTALS}}
 
 <section>
-  <div class="sh"><h2>캔들 교실</h2><p>최근 {{CANDLE_N}}거래일 일봉(선물)에서 교재(차트불꽃기 노트)에 나오는 모양이 실제로 나온 자리만 골랐습니다. 왼쪽 작은 그림은 교재의 이상적인 모양입니다.</p></div>
+  <div class="sh"><h2>캔들 교실</h2><p>{{CANDLE_DESC}}</p></div>
   <div class="fig wide cnd">{{CANDLE_SVG}}</div>
   <div class="lessons">{{LESSONS}}</div>
 </section>

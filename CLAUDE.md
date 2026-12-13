@@ -150,5 +150,10 @@ FMP 무료 키를 `.env`에 `FMP_API_KEY=...`로 둔다(커밋 금지). macro-re
   (data.json, prices, crowd.json, cot.json, drivers.json)를 복사해 채우고 `gen_sentiment.py`를 돌린다.
 - 점검은 `py reports/html/_design/render_full.py <html> <출력폴더>`(전체 페이지 4종 스크린샷).
   impeccable detect의 대비 경고 중 라이트/다크 색을 섞어 계산한 것과 "#000000 on 다크 배경"은 오탐(실제 다크 렌더링 확인).
+- 통화·선물 없는 자산(USD/KRW 등): data.json의 `labels`로 강세/약세를 "환율 상승/환율 하락"처럼 바꾼다(환율 상승 = 달러 강세·원화 약세).
+  CFTC가 없으면 `divergence.money_split`(환율을 올리는 돈 vs 내리는 돈 두 칸)로 대신하고, 개인 표본이 없으면 층에
+  `bull` 대신 `na` 문구를 넣는다(행동 지표: 달러예금·서학개미 순매수). 크라우드 비율이 없으면 `crowd.json` 구간에
+  `pct`를 빼면 가격만 그린다(`overlay_title`로 제목 변경). 심리 사이클 근거가 없으면 `cycle`을 빼면 섹션이 사라진다.
+  영어 Reddit에는 원화 이야기가 거의 없고 한국 커뮤니티는 수집이 안 되니, 개인 심리는 웹 보도의 행동 지표로 본다.
 - last30days: Reddit 일반 검색이 403으로 막히면 `--dedicated-subreddits`만 남기고 다시 돌린다. YouTube는
   yt-dlp 형식 오류가 날 수 있다(2026-12-12 버전으로 올려도 발생) — 실패하면 직전 수집분을 쓰고 각주에 적는다.

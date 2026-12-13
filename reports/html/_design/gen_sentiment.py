@@ -24,6 +24,9 @@ D, P, C = J(a.data), J(a.prices), J(a.crowd)
 COT = J(a.cot) if a.cot else []
 DRV = J(a.drivers) if a.drivers else {}
 B, N, S = "강세", "중립", "약세"
+LBL = {"bull": "강세", "bear": "약세", "end_bull": "오를 것으로 보는 쪽", "end_bear": "내릴 것으로 보는 쪽",
+       "side_bull": "오를 것으로 보는 이유", "side_bear": "내릴 것으로 보는 이유"}
+LBL.update(D.get("labels", {}))
 
 
 def ticks(lo, hi, want=5):
@@ -39,14 +42,21 @@ def ticks(lo, hi, want=5):
 
 def bar(b, n, s, cls="bar"):
     seg = lambda v, c, t: f'<div class="{c}" style="flex:{v}">{t}</div>' if v else ""
-    return (f'<div class="{cls}" role="img" aria-label="강세 {b}%, 중립 {n}%, 약세 {s}%">'
+    return (f'<div class="{cls}" role="img" aria-label="{LBL["bull"]} {b}%, 중립 {n}%, {LBL["bear"]} {s}%">'
             + seg(b, "sb", f"{b}%") + seg(n, "sn", f"{n}%" if n >= 8 else "") + seg(s, "ss", f"{s}%") + "</div>")
 
 
 # ---------- 층별 막대 ----------
+def layer_viz(l):
+    # 비율을 낼 표본이 없는 층은 막대 대신 이유를 적는다
+    if l.get("bull") is None:
+        return f'<p class="na">{E(l.get("na", "비율을 낼 표본이 없습니다"))}</p>'
+    return bar(l["bull"], l["neutral"], l["bear"])
+
+
 layers = "".join(
     f'<div class="lyr"><div class="nm"><b>{E(l["name"])}</b><span>{E(l["sub"])}</span></div>'
-    f'<div class="viz">{bar(l["bull"], l["neutral"], l["bear"])}<span class="cnt">{E(l["n"])}</span></div>'
+    f'<div class="viz">{layer_viz(l)}<span class="cnt">{E(l["n"])}</span></div>'
     f'<p class="rd">{E(l["read"])}</p></div>' for l in D["layers"])
 
 # ---------- COT 롱/숏 막대 ----------
@@ -75,9 +85,10 @@ def overlay_svg():
     per = C["periods"]
     start = per[0]["start"]
     px = [p for p in P if p["date"] >= start]
-    W, H, L, R = 1000, 430, 56, 16
-    T1, B1 = 16, 270           # 가격 패널
-    T2, B2 = 312, 372          # 심리 패널
+    has = any(p.get("pct") for p in per)
+    W, H, L, R = 1000, (430 if has else 300), 56, 16
+    T1, B1 = 16, (270 if has else 270)   # 가격 패널
+    T2, B2 = 312, 372                    # 심리 패널
     n = len(px)
     lo = min(p["low"] for p in px); hi = max(p["high"] for p in px)
     pad = (hi - lo) * 0.06; lo -= pad; hi += pad
@@ -94,8 +105,10 @@ def overlay_svg():
     for k, p in enumerate(per):
         x0 = X(xi(p["start"])) - (2 if k else 0); x1 = X(xe(p["end"])) + 2 if k < len(per) - 1 else W - R
         if k % 2 == 0:
-            g.append(f'<rect x="{x0:.1f}" y="{T1}" width="{x1-x0:.1f}" height="{B2-T1}" class="band"/>')
+            g.append(f'<rect x="{x0:.1f}" y="{T1}" width="{x1-x0:.1f}" height="{(B2 if has else B1)-T1}" class="band"/>')
         g.append(f'<text x="{(x0+x1)/2:.1f}" y="{T1+14}" class="lbl-m" text-anchor="middle">{E(p["name"])}</text>')
+        if not p.get("pct"):
+            continue
         # 심리 막대(세로 100% 누적)
         bw = min(x1 - x0 - 16, 140); bx = (x0 + x1) / 2 - bw / 2; y = T2
         for key, cls in ((B, "fb"), (N, "fn"), (S, "fs")):
@@ -103,12 +116,20 @@ def overlay_svg():
             if h > 0:
                 g.append(f'<rect x="{bx:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{h:.1f}" class="{cls}"/>')
             y += h
-        g.append(f'<text x="{(x0+x1)/2:.1f}" y="{B2+16}" class="lbl" text-anchor="middle">강세 {p["pct"][B]}% · 약세 {p["pct"][S]}%</text>')
+        g.append(f'<text x="{(x0+x1)/2:.1f}" y="{B2+16}" class="lbl" text-anchor="middle">{LBL["bull"]} {p["pct"][B]}% · {LBL["bear"]} {p["pct"][S]}%</text>')
         g.append(f'<text x="{(x0+x1)/2:.1f}" y="{B2+32}" class="lbl-m" text-anchor="middle">{E(p["label"])} · {p["n"]}건</text>')
     for v in ticks(lo, hi):
         g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid" opacity=".6"/><text x="{L-8}" y="{Y(v)+4:.1f}" class="ax" text-anchor="end">{v:,.0f}</text>')
-    g.append(f'<text x="{L-8}" y="{(T2+B2)/2+4:.1f}" class="ax" text-anchor="end">심리</text>')
+    if has:
+        g.append(f'<text x="{L-8}" y="{(T2+B2)/2+4:.1f}" class="ax" text-anchor="end">심리</text>')
+    else:
+        for k, p in enumerate(per):
+            pass
     g.append('<polyline points="' + " ".join(f"{X(i):.1f},{Y(p['close']):.1f}" for i, p in enumerate(px)) + '" class="px"/>')
+    if not has:
+        for i, p in enumerate(px):
+            if i % 10 == 0 or i == n - 1:
+                g.append(f'<text x="{X(i):.1f}" y="{B1+20}" class="ax" text-anchor="middle">{int(p["date"][5:7])}/{int(p["date"][8:10])}</text>')
     for pin in D["pins"]:
         if pin["date"] < start:
             continue
@@ -148,7 +169,22 @@ def cycle_svg():
     g.append("</svg>")
     return "".join(g)
 
-quotes = "".join(f'<blockquote><q>{E(q["q"])}</q><cite><a href="{E(q["url"])}">{E(q["who"])}</a></cite></blockquote>' for q in D["cycle"]["quotes"])
+def cycle_section():
+    if not D.get("cycle"):
+        return ""
+    qs = "".join(f'<blockquote><q>{E(q["q"])}</q><cite><a href="{E(q["url"])}">{E(q["who"])}</a></cite></blockquote>' for q in D["cycle"]["quotes"])
+    return (f'<section>\n  <div class="sh"><h2>심리 사이클에서 지금은 어디쯤인가</h2><p>{E(D["cycle"]["why"])}</p></div>\n'
+            f'  <div class="fig wide cyc">{cycle_svg()}</div>\n  <div class="quotes">{qs}</div>\n</section>')
+
+def money_fig():
+    dv = D["divergence"]
+    if COT:
+        return f'<div class="fig">{cot_svg()}</div>\n    <p class="figcap">{E(dv.get("figcap", ""))}</p>'
+    ms = dv.get("money_split")
+    if not ms:
+        return ""
+    col = lambda t, xs, c: (f'<div><h4 class="{c}">{E(t)}</h4><ul>' + "".join(f'<li>{E(x["t"])} <span>{E(x["b"])}</span></li>' for x in xs) + '</ul></div>')
+    return '<div class="money2">' + col(ms["up_title"], ms["up"], "b") + col(ms["down_title"], ms["down"], "r") + '</div>' + (f'<p class="figcap">{E(dv["figcap"])}</p>' if dv.get("figcap") else "")
 timeline = "".join(
     f'<div class="ev"><span class="no">{e["n"]}</span><span class="dt">{E(e["date"])}</span>'
     f'<div class="tx"><b>{E(e["event"])}</b><span>시장 · {E(e["market"])}</span><span>여론 · {E(e["crowd"])}</span></div></div>'
@@ -212,6 +248,9 @@ def schematic(shape):
         c(40, 64, 56, 76, 50, None, 14); c(78, 40, 32, 102, 90, None, 24)
     elif shape == "bullengulf":
         c(40, 50, 44, 72, 64, None, 14); c(78, 92, 30, 98, 38, None, 24)
+    elif shape == "invhammer":
+        g.append('<polyline points="8,30 30,58 52,86" class="ghost"/>')
+        c(78, 104, 20, 110, 98)
     elif shape == "doji":
         c(60, 64, 20, 110, 63)
     else:
@@ -243,12 +282,12 @@ def tagcls(t):
 
 drivers = "".join(
     f'<div class="drv"><div class="hd"><b>{E(d["name"])}</b><span class="num">{E(d["now"])}</span></div>'
-    f'{spark(DRV.get(d["key"], []))}<span class="tag {tagcls(d["dir"])}">금에 {E(d["dir"])}</span><p>{E(d["text"])}</p></div>'
+    f'{spark(DRV.get(d["key"], []))}<span class="tag {d.get("tone") or tagcls(d["dir"])}">{E(D["mood"].get("tag_prefix", "금에"))} {E(d["dir"])}</span><p>{E(d["text"])}</p></div>'
     for d in D["mood"]["drivers"])
 cal = "".join(f'<div><span class="d">{E(c["date"])}</span><span class="e"><b>{E(c["event"])}</b><span>{E(c["why"])}</span></span><span class="s">{E(c["sure"])}</span></div>' for c in D["calendar"])
 foot = "".join(f"<p>{E(f)}</p>" for f in D["foot"])
 calls = "".join(f'<div><span>{E(c["k"])}</span><b class="{ {"강세": "g", "약세": "rr"}.get(c.get("tone"), "w") }">{E(c["v"])}</b><p>{E(c["p"])}</p></div>' for c in D.get("calls", []))
-cap = "기간별 표본: " + " · ".join(f'{p["label"]} {p["n"]}건' for p in C["periods"]) + ". 표본이 작아 방향만 보는 용도입니다."
+cap = D.get("overlay_cap") or ("기간별 표본: " + " · ".join(f'{p["label"]} {p["n"]}건' for p in C["periods"]) + ". 표본이 작아 방향만 보는 용도입니다.")
 
 fund = D.get("fundamentals_html", "")
 t = D["thermo"]
@@ -257,15 +296,16 @@ rep = {
     "{{PRICE_UNIT}}": D["price"]["unit"], "{{PRICE_NOTE}}": D["price"]["note"], "{{HEADLINE}}": D["headline"],
     "{{LEDE}}": D["lede"], "{{THERMO_HOW}}": t["how"], "{{EXCLUDED}}": D.get("excluded_layer", ""),
     "{{DIV_TITLE}}": D["divergence"]["title"], "{{DIV_BODY}}": D["divergence"]["body"],
-    "{{CYCLE_WHY}}": D["cycle"]["why"], "{{MOOD}}": D["mood"]["sentence"], "{{OVERLAY_CAP}}": cap,
+    "{{MOOD}}": D["mood"]["sentence"], "{{OVERLAY_CAP}}": cap, "{{OVERLAY_DESC}}": D["overlay_desc"], "{{OVERLAY_TITLE}}": D.get("overlay_title", "가격과 심리를 겹쳐 보기"),
+    "{{CANDLE_DESC}}": D["candles"]["desc"], "{{LB}}": LBL["bull"], "{{LS}}": LBL["bear"], "{{END_B}}": LBL["end_bull"],
+    "{{END_S}}": LBL["end_bear"], "{{SIDE_B}}": LBL["side_bull"], "{{SIDE_S}}": LBL["side_bear"],
 }
 html = open(a.template, encoding="utf-8").read()
 for k, v in rep.items():
     html = html.replace(k, E(v))
 for k, v in {"{{TB}}": t["bull"], "{{TN}}": t["neutral"], "{{TS}}": t["bear"], "{{CANDLE_N}}": D["candles"]["lookback"]}.items():
     html = html.replace(k, str(v))
-for k, v in {"{{LAYERS}}": layers, "{{COT_SVG}}": cot_svg(), "{{OVERLAY_SVG}}": overlay_svg(), "{{CYCLE_SVG}}": cycle_svg(),
-             "{{QUOTES}}": quotes, "{{TIMELINE}}": timeline, "{{BULL}}": bull, "{{BEAR}}": bear, "{{FUNDAMENTALS}}": fund,
+for k, v in {"{{LAYERS}}": layers, "{{MONEY_FIG}}": money_fig(), "{{OVERLAY_SVG}}": overlay_svg(), "{{CYCLE_SECTION}}": cycle_section(), "{{TIMELINE}}": timeline, "{{BULL}}": bull, "{{BEAR}}": bear, "{{FUNDAMENTALS}}": fund,
              "{{CANDLE_SVG}}": candle_svg(), "{{LESSONS}}": lessons, "{{DRIVERS}}": drivers, "{{CAL}}": cal, "{{FOOT}}": foot, "{{CALLS}}": calls}.items():
     html = html.replace(k, v)
 assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
