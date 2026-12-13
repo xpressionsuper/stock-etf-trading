@@ -1,0 +1,507 @@
+<title>USD/KRW 반등 달러 숏 점검</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* 레이아웃: 어두운 '장 마감 후' 히어로 밴드에 주석 차트를 크게 깔고, 아래는 근거 → 실행 → 점검 순서의 리서치 노트 */
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --sunk:#e4e9f0; --ink:#0f1a2a; --muted:#536075; --line:#d3dae4;
+  --accent:#1f4f8a; --good:#137044; --bad:#b8352a; --warn:#9a5f0c;
+  --good-t:rgba(19,112,68,.13); --bad-t:rgba(184,53,42,.11); --accent-t:rgba(31,79,138,.10);
+  /* 히어로는 두 테마 모두 '야간 시장' 톤으로 고정 */
+  --h-bg:#0c1522; --h-bg2:#13233a; --h-fg:#eef2f8; --h-muted:#9aa8bd; --h-line:rgba(154,168,189,.18);
+  --h-good:#5fd39a; --h-bad:#ff8b7b; --h-warn:#f2b45a; --h-accent:#8fbaf3;
+  --display:"Nanum Myeongjo","Batang",serif;
+  --sans:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a0f17; --surface:#111a26; --sunk:#0d1520; --ink:#e7ecf3; --muted:#95a2b6; --line:#223042;
+  --accent:#86b2ee; --good:#55c98d; --bad:#f2806f; --warn:#e9ad52;
+  --good-t:rgba(85,201,141,.15); --bad-t:rgba(242,128,111,.14); --accent-t:rgba(134,178,238,.12);
+  --h-bg:#070c14; --h-bg2:#0f1c2f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0f17; --surface:#111a26; --sunk:#0d1520; --ink:#e7ecf3; --muted:#95a2b6; --line:#223042;
+  --accent:#86b2ee; --good:#55c98d; --bad:#f2806f; --warn:#e9ad52;
+  --good-t:rgba(85,201,141,.15); --bad-t:rgba(242,128,111,.14); --accent-t:rgba(134,178,238,.12);
+  --h-bg:#070c14; --h-bg2:#0f1c2f; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+::selection{background:var(--accent);color:var(--surface)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.num,td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- 히어로 ---------- */
+.hero{background:radial-gradient(120% 90% at 85% 0%,var(--h-bg2),var(--h-bg) 60%);color:var(--h-fg)}
+.hero .in{padding-block:44px 28px;display:grid;gap:26px}
+.hero-top{display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:end}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4.4vw,3.3rem);line-height:1.22;letter-spacing:-.01em;max-width:18ch}
+.hero h1 em{font-style:normal;color:var(--h-bad)}
+.meta{color:var(--h-muted);font-size:.9rem;margin-top:14px}
+.meta b{color:var(--h-fg);font-weight:600}
+.quote{text-align:right;display:grid;gap:2px}
+.quote .px{font-family:var(--mono);font-size:clamp(2.4rem,5.5vw,4rem);font-weight:500;line-height:1;letter-spacing:-.03em}
+.quote .chg{font-family:var(--mono);color:var(--h-bad);font-size:1rem}
+.quote small{color:var(--h-muted);font-size:.8rem}
+.readout{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.82rem;color:var(--h-muted)}
+.readout b{font-family:var(--mono);color:var(--h-fg);font-weight:500}
+.readout i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.hchart{overflow-x:auto;margin-inline:-6px}
+.hchart svg:focus-visible{outline:2px solid var(--h-accent);outline-offset:4px}
+.hchart svg{display:block;width:100%;min-width:640px;height:auto;touch-action:pan-y}
+.h-grid{stroke:var(--h-line)}
+.h-ax{fill:var(--h-muted);font-family:var(--mono);font-size:11px}
+.h-lab{font-family:var(--sans);font-size:12.5px;font-weight:500}
+.h-g{fill:var(--h-good)}.h-r{fill:var(--h-bad)}
+.h-px{fill:none;stroke:var(--h-fg);stroke-width:2.2;stroke-linejoin:round}
+.h-ma50{fill:none;stroke:var(--h-accent);stroke-width:1.5}
+.h-ma200{fill:none;stroke:var(--h-warn);stroke-width:1.5;stroke-dasharray:6 4}
+.h-sup{fill:rgba(95,211,154,.17)}
+.h-gap{fill:rgba(255,139,123,.16);stroke:rgba(255,139,123,.5);stroke-dasharray:3 3}
+.h-trig{stroke:var(--h-good);stroke-dasharray:2 4}
+.h-stop{stroke:var(--h-bad);stroke-dasharray:2 4}
+.h-cross{stroke:var(--h-muted);stroke-width:1}
+.h-end{fill:var(--h-bad);stroke:var(--h-bg);stroke-width:2}
+
+.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--h-line)}
+.calls>div{padding:18px 20px 4px 0;display:grid;gap:4px;min-width:0}
+.calls>div+div{padding-left:20px;border-left:1px solid var(--h-line)}
+.calls span{font-size:.8rem;color:var(--h-muted)}
+.calls b{font-size:1.15rem;font-weight:600}
+.calls p{font-size:.85rem;color:var(--h-muted)}
+
+/* ---------- 본문 ---------- */
+main .in{display:grid;gap:72px;padding-block:56px 72px}
+section{display:grid;gap:22px;min-width:0}
+.sh{display:grid;gap:8px;max-width:68ch}
+.sh h2{font-family:var(--display);font-weight:800;font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.3}
+.sh p{color:var(--muted)}
+.lede{font-size:1.08rem;max-width:62ch}
+.lede strong{font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-g{color:var(--good);background:var(--good-t)}.p-r{color:var(--bad);background:var(--bad-t)}
+.p-w{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}.p-a{color:var(--accent);background:var(--accent-t)}
+.g{color:var(--good)}.r{color:var(--bad)}.w{color:var(--warn)}.m{color:var(--muted)}
+
+/* 판단 블록 */
+.verdict{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+.holder{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:grid;gap:8px}
+.holder h3{font-size:1rem}
+.holder p{color:var(--muted);font-size:.93rem}
+
+/* 기술 + 사다리 */
+.tech{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px;align-items:start}
+.facts{display:grid;gap:18px}
+.fact{display:grid;grid-template-columns:5.5em 1fr;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}
+.fact dt{font-weight:700}
+.fact dd{margin:0;color:var(--muted)}
+.fact dd .num{color:var(--ink)}
+.ladder{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 8px;overflow-x:auto}
+.ladder svg{display:block;width:100%;min-width:420px;height:auto}
+.l-axis{stroke:var(--line);stroke-width:2}
+.l-tick{stroke:var(--muted)}
+.l-ax{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.l-risk{fill:var(--bad-t)}.l-rew{fill:var(--good-t)}
+.l-b-g{fill:var(--good)}.l-b-r{fill:var(--bad)}
+.l-lv{stroke-width:1.5}
+.l-lab{font-size:13px}
+.l-p{font-family:var(--mono);font-weight:600}
+.l-sub{fill:var(--muted)}
+.c-g{stroke:var(--good);fill:var(--good)}.c-r{stroke:var(--bad);fill:var(--bad)}.c-a{stroke:var(--accent);fill:var(--accent)}
+.c-f{stroke:var(--ink);fill:var(--ink)}.c-m{stroke:var(--muted);fill:var(--muted)}
+.l-r{fill:var(--bad);font-family:var(--mono);font-size:12px;font-weight:600}
+.l-w{fill:var(--good);font-family:var(--mono);font-size:12px;font-weight:600}
+.l-now{fill:var(--ink);stroke:var(--surface);stroke-width:2}
+
+/* 매크로 */
+.gauge{display:grid;gap:10px;max-width:760px}
+.gtrack{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--bad-t),var(--sunk) 45%,var(--good-t))}
+.gmark{position:absolute;top:-6px;width:3px;height:26px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.gmark.prev{background:var(--muted);opacity:.55}
+.gmark span{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;color:var(--muted)}
+.gmark.now span{color:var(--ink);font-weight:600}
+.gscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.75rem;color:var(--muted);padding-top:22px}
+.mtable{display:grid;gap:0;border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:11em minmax(80px,1fr) 2.5em minmax(0,15em);gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.mname{display:grid}
+.mname span{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.mtrack{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.mtrack i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.mval{text-align:right;font-weight:600}
+.mnote{color:var(--muted);font-size:.88rem}
+
+/* 시나리오 */
+.split{display:flex;height:46px;border-radius:8px;overflow:hidden;font-family:var(--mono);font-weight:600}
+.split>div{display:flex;align-items:center;padding-inline:14px;color:var(--surface)}
+.s-bear{flex:35;background:var(--bad)}.s-base{flex:40;background:var(--warn)}.s-bull{flex:25;background:var(--good)}
+.scen{display:grid;grid-template-columns:35fr 40fr 25fr;gap:0}
+.scen article{padding:14px 18px 0 0;display:grid;gap:6px;align-content:start}
+.scen article+article{padding-left:18px;border-left:1px solid var(--line)}
+.scen h3{font-size:1rem}
+.scen p{color:var(--muted);font-size:.92rem}
+.axisnote{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+
+/* 가설 표 */
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:.8rem}
+tr:last-child td{border-bottom:0}
+tr.pick td{background:var(--good-t)}
+td.n{white-space:nowrap}
+.kill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kill div{border-top:2px solid var(--bad);padding-top:10px;display:grid;gap:2px}
+.kill b{font-size:.95rem}
+.kill span{color:var(--muted);font-size:.88rem}
+
+/* 주문표 */
+.exec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.ticket{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 12px 32px -18px rgba(15,26,42,.35)}
+.ticket header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;background:var(--sunk);font-size:.82rem;color:var(--muted)}
+.ticket header b{color:var(--ink);font-family:var(--mono)}
+.ticket dl{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:.93rem}
+.ticket dt,.ticket dd{padding:10px 20px;border-top:1px solid var(--line);margin:0}
+.ticket dt{color:var(--muted)}
+.ticket dd{font-variant-numeric:tabular-nums;text-align:right;font-weight:500}
+.ticket .tot{font-weight:700}
+.rules{display:grid;gap:14px}
+.rules p{color:var(--muted)}
+.rules strong{color:var(--ink)}
+
+/* 루프 */
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.loop>div{background:var(--surface);padding:16px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.loop .k{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.loop .pill{justify-self:start}
+.loop b{font-size:.95rem}
+.loop p{font-size:.84rem;color:var(--muted)}
+.loop .skip{background:var(--sunk)}
+
+footer{border-top:1px solid var(--line)}
+footer .in{padding-block:28px 40px;display:grid;gap:8px;font-size:.83rem;color:var(--muted);max-width:1080px}
+footer p{max-width:90ch}
+
+@media (max-width:860px){
+  .hero-top,.verdict,.tech,.exec{grid-template-columns:1fr}
+  .quote{text-align:left}
+  .loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mrow{grid-template-columns:8.5em minmax(60px,1fr) 2.2em}
+  .mnote{grid-column:1/-1;margin-top:-6px}
+}
+@media (max-width:560px){
+  .calls{grid-template-columns:1fr}
+  .calls>div+div{padding-left:0;border-left:0;border-top:1px solid var(--h-line)}
+  .calls>div{padding-bottom:14px}
+  .scen,.kill{grid-template-columns:1fr}
+  .scen article+article{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .scen article{padding-bottom:12px}
+  .split>div{padding-inline:8px;font-size:.85rem}
+  .loop{grid-template-columns:1fr}
+}
+</style>
+
+<style>
+.senti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.senti article{padding:16px 20px 0 0;display:grid;gap:8px;align-content:start;min-width:0}
+.senti article+article{padding-left:20px;border-left:1px solid var(--line)}
+.senti .when{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.senti h3,.bear h3{font-size:1rem}
+.senti p,.bear p{color:var(--muted);font-size:.92rem}
+.senti a,.camps a,.lede a,.bear a,.facts a,.voices a,footer a{color:var(--accent)}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.voices blockquote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px;align-content:space-between}
+.voices p{font-size:.95rem;line-height:1.6;margin:0}
+.voices cite{font-style:normal;font-size:.8rem;color:var(--muted)}
+.voices cite a{color:var(--muted)}
+.camps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.camps>div{display:grid;gap:10px;align-content:start}
+.camps h3{font-size:1rem}
+.camps ul{margin:0;padding-left:1.1em;display:grid;gap:8px;color:var(--muted);font-size:.93rem}
+.bear{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bear article{display:grid;gap:6px;align-content:start;border-top:2px solid var(--bad);padding-top:12px}
+.bear .tell{font-size:.85rem;color:var(--ink)}
+.bias{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;display:grid;gap:8px}
+.bias h3{font-size:1rem}
+.bias ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--muted);font-size:.92rem}
+.pattern{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.pattern h3{font-size:1rem}
+.pattern ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--muted);font-size:.92rem}
+.pattern b{color:var(--ink)}
+.verdict-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.verdict-line b{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.7rem)}
+.score td:nth-child(2){white-space:nowrap}
+.score tfoot td{font-weight:700;border-top:1px solid var(--line)}
+.prior{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;display:grid;gap:6px;max-width:760px}
+.prior p{color:var(--muted);font-size:.93rem}
+@media (max-width:860px){.voices,.camps,.bear{grid-template-columns:1fr}}
+@media (max-width:560px){.senti{grid-template-columns:1fr}.senti article+article{padding-left:0;border-left:0;border-top:1px solid var(--line)}.senti article{padding-bottom:12px}}
+</style>
+
+<div class="hero">
+  <div class="in">
+    <div class="hero-top">
+      <div>
+        <h1>달러는 강한데 <em>원화</em>가 더 강하다. 반등이 오면 다시 판다</h1>
+        <p class="meta"><b>USD/KRW</b> 원/달러 환율 · 2026-12-11 종가 기준 · 페이퍼 트레이딩 리포트</p>
+      </div>
+      <div class="quote">
+        <div class="px">1,325.9</div>
+        <div class="chg" style="color:var(--h-warn)">주간 +0.7% · 1개월 −0.8%</div>
+        <small>52주 저점 1,308.6(12/7) · 7월 고점 1,587.7 대비 −16.5%</small>
+      </div>
+    </div>
+    <div class="readout" aria-live="polite">
+      <span><b id="rd">2026-12-11 · 1325.9</b></span>
+      <span><i style="background:var(--h-fg)"></i>종가</span>
+      <span><i style="background:var(--h-accent)"></i>20일선 1,330</span>
+      <span><i style="background:var(--h-warn)"></i>60일선 1,339</span>
+    </div>
+    <div class="hchart"><svg id="hc" tabindex="0" viewBox="0 0 1000 380" role="img" aria-label="USD/KRW 최근 90거래일 종가 차트. 좌우 화살표 키로 날짜별 종가를 확인합니다"><line x1="48" x2="984" y1="326.3" y2="326.3" class="h-grid"/><text x="40" y="330.3" class="h-ax" text-anchor="end">1,300</text><line x1="48" x2="984" y1="278.9" y2="278.9" class="h-grid"/><text x="40" y="282.9" class="h-ax" text-anchor="end">1,320</text><line x1="48" x2="984" y1="231.4" y2="231.4" class="h-grid"/><text x="40" y="235.4" class="h-ax" text-anchor="end">1,340</text><line x1="48" x2="984" y1="184.0" y2="184.0" class="h-grid"/><text x="40" y="188.0" class="h-ax" text-anchor="end">1,360</text><line x1="48" x2="984" y1="136.6" y2="136.6" class="h-grid"/><text x="40" y="140.6" class="h-ax" text-anchor="end">1,380</text><line x1="48" x2="984" y1="89.1" y2="89.1" class="h-grid"/><text x="40" y="93.1" class="h-ax" text-anchor="end">1,400</text><line x1="48" x2="984" y1="41.7" y2="41.7" class="h-grid"/><text x="40" y="45.7" class="h-ax" text-anchor="end">1,420</text><text x="216.3" y="372" class="h-ax" text-anchor="middle">9월</text><text x="447.6" y="372" class="h-ax" text-anchor="middle">10월</text><text x="679.0" y="372" class="h-ax" text-anchor="middle">11월</text><text x="899.9" y="372" class="h-ax" text-anchor="middle">12월</text><rect x="48" width="936" y="231.4" height="11.9" class="h-gap"/><text x="90.1" y="224.4" class="h-lab h-r">달러 숏 구간 1,335–1,340 · 20일선과 60일선 사이</text><rect x="48" width="936" y="297.8" height="16.6" class="h-sup"/><text x="363.5" y="329.4" class="h-lab h-g">52주 저점 1,308.6 (12/7 해머)</text><polyline points="353.0,113.3 721.1,172.8 836.8,204.6" class="h-trig" fill="none"/><text x="513.0" y="60.7" class="h-lab h-r">낮아지는 고점 1,390 → 1,365 → 1,351</text><polyline points="48.0,-148.3 58.5,-145.3 69.0,-141.6 79.6,-138.3 90.1,-134.8 100.6,-131.0 111.1,-127.0 121.6,-123.4 132.1,-118.9 142.7,-114.7 153.2,-109.9 163.7,-104.8 174.2,-99.4 184.7,-93.6 195.2,-87.6 205.8,-80.6 216.3,-74.2 226.8,-68.1 237.3,-61.5 247.8,-55.1 258.3,-48.6 268.9,-41.9 279.4,-35.2 289.9,-27.8 300.4,-20.3 310.9,-12.9 321.4,-5.3 332.0,1.5 342.5,8.1 353.0,14.7 363.5,20.6 374.0,27.3 384.5,35.1 395.1,42.6 405.6,49.5 416.1,56.5 426.6,63.1 437.1,69.8 447.6,75.6 458.2,81.4 468.7,87.5 479.2,93.6 489.7,99.5 500.2,105.3 510.7,110.7 521.3,116.5 531.8,122.0 542.3,127.5 552.8,132.9 563.3,138.2 573.8,143.1 584.4,148.4 594.9,153.5 605.4,158.1 615.9,161.9 626.4,166.4 636.9,170.5 647.5,174.5 658.0,177.7 668.5,181.0 679.0,184.2 689.5,187.1 700.0,189.8 710.6,192.9 721.1,195.3 731.6,197.3 742.1,200.1 752.6,203.0 763.1,205.1 773.7,207.3 784.2,209.4 794.7,211.2 805.2,213.1 815.7,215.2 826.2,217.0 836.8,218.3 847.3,219.3 857.8,220.5 868.3,221.1 878.8,221.6 889.3,222.1 899.9,222.9 910.4,223.3 920.9,223.9 931.4,225.1 941.9,226.3 952.4,227.6 963.0,229.4 973.5,231.8 984.0,233.9" class="h-ma200"/><polyline points="48.0,-44.1 58.5,-34.6 69.0,-25.6 79.6,-17.4 90.1,-10.0 100.6,-1.5 111.1,5.7 121.6,13.5 132.1,23.8 142.7,33.6 153.2,42.3 163.7,52.2 174.2,60.7 184.7,67.7 195.2,72.4 205.8,79.4 216.3,86.7 226.8,93.3 237.3,100.7 247.8,108.7 258.3,116.0 268.9,124.8 279.4,133.4 289.9,142.6 300.4,150.7 310.9,159.1 321.4,167.3 332.0,173.2 342.5,174.8 353.0,176.1 363.5,176.1 374.0,176.9 384.5,180.6 395.1,183.1 405.6,184.7 416.1,187.4 426.6,188.2 437.1,190.8 447.6,191.0 458.2,190.4 468.7,190.7 479.2,190.7 489.7,190.6 500.2,190.6 510.7,191.3 521.3,191.7 531.8,193.1 542.3,195.8 552.8,200.2 563.3,204.8 573.8,210.9 584.4,216.1 594.9,219.2 605.4,223.6 615.9,228.5 626.4,232.4 636.9,236.5 647.5,239.3 658.0,241.3 668.5,244.0 679.0,246.0 689.5,245.9 700.0,245.5 710.6,245.4 721.1,243.8 731.6,241.2 742.1,240.0 752.6,239.8 763.1,240.2 773.7,241.1 784.2,241.1 794.7,240.4 805.2,239.3 815.7,238.8 826.2,237.7 836.8,235.0 847.3,233.1 857.8,231.2 868.3,230.9 878.8,230.3 889.3,229.6 899.9,232.0 910.4,233.9 920.9,235.6 931.4,240.3 941.9,245.9 952.4,249.7 963.0,252.6 973.5,254.9 984.0,255.8" class="h-ma50"/><polyline points="48.0,72.5 58.5,48.1 69.0,60.3 79.6,50.1 90.1,49.2 100.6,52.7 111.1,54.2 121.6,56.9 132.1,114.3 142.7,111.0 153.2,124.8 163.7,134.8 174.2,133.0 184.7,128.3 195.2,135.5 205.8,143.4 216.3,168.3 226.8,153.5 237.3,187.8 247.8,194.9 258.3,219.4 268.9,223.0 279.4,233.3 289.9,233.4 300.4,212.1 310.9,220.4 321.4,218.1 332.0,175.5 342.5,144.6 353.0,137.7 363.5,125.0 374.0,151.6 384.5,206.9 395.1,178.1 405.6,166.5 416.1,197.0 426.6,185.0 437.1,206.5 447.6,191.5 458.2,182.6 468.7,225.4 479.2,222.5 489.7,232.0 500.2,233.6 510.7,224.3 521.3,229.4 531.8,245.3 542.3,230.7 552.8,233.0 563.3,229.2 573.8,247.0 584.4,255.1 594.9,269.5 605.4,265.6 615.9,264.7 626.4,274.7 636.9,267.5 647.5,262.7 658.0,230.6 668.5,236.2 679.0,265.8 689.5,220.0 700.0,224.6 710.6,231.3 721.1,192.7 731.6,177.6 742.1,222.3 752.6,226.9 763.1,240.3 773.7,246.2 784.2,247.4 794.7,241.7 805.2,248.0 815.7,254.2 826.2,243.8 836.8,221.2 847.3,229.0 857.8,225.1 868.3,224.4 878.8,223.1 889.3,251.7 899.9,269.4 910.4,261.1 920.9,265.6 931.4,287.4 941.9,288.6 952.4,298.5 963.0,285.4 973.5,285.7 984.0,264.8" class="h-px"/><line x1="679.0" x2="984" y1="203.0" y2="203.0" class="h-stop"/><text x="673.0" y="207.0" class="h-lab h-r" text-anchor="end">손절 1,352</text><line id="hx" x1="0" x2="0" y1="18" y2="350" class="h-cross" visibility="hidden"/><circle id="hd" cx="984.0" cy="264.8" r="5" class="h-end"/><rect x="48" y="18" width="936" height="332" fill="transparent" id="hz"/></svg></div>
+    <div class="calls">
+      <div><span>지금</span><b>신규 진입 보류, 반등 대기</b><p>1,326은 1,308~1,352 박스 한가운데</p></div>
+      <div><span>진입 조건</span><b class="num" style="color:var(--h-good)">1,335–1,340 반등 시 달러 숏</b><p>20일선 위 반등이 막히면 1,337, 12/31까지</p></div>
+      <div><span>손절 · 무효화</span><b class="num" style="color:var(--h-bad)">1,352 (+1.1%)</b><p>종가 기준. 11/23 고점 위면 낮아지는 고점 구조가 깨짐</p></div>
+    </div>
+  </div>
+</div>
+
+<main><div class="in">
+
+<section class="verdict">
+  <div class="sh">
+    <h2>원화 강세 흐름은 살아 있습니다. 다만 지금 자리는 쫓아가 팔 곳이 아니라 반등을 기다릴 곳입니다</h2>
+    <p class="lede">달러지수는 3개월 동안 <strong>+5.9%</strong> 올랐고 엔화는 달러당 161엔대까지 밀렸는데, 원/달러는 같은 기간 <strong>−2.8%</strong> 내렸습니다. 반도체 수출로 매달 400억 달러가 넘는 무역흑자가 쌓이고(<a href="https://www.segye.com/newsView/20261213501666">세계일보</a>), 한국은행이 11/26 기준금리를 3.25%로 올린 영향입니다(<a href="https://www.fntimes.com/html/view.php?ud=202611260950348434179ad43907_18">한국금융신문</a>). 차트도 같은 말을 합니다. 9월 이후 고점이 <strong>1,390 → 1,365 → 1,351</strong>로 낮아졌고, 12/7에는 52주 저점 1,308.6을 찍었습니다. 그런데 20일 실현변동성이 6.5%로 1년 중 가장 낮은 수준까지 눌려 있어 곧 한쪽으로 크게 움직일 수 있고, 지금 가격은 박스 한가운데입니다. 그래서 여기서 쫓아 팔지 않고, <strong>20일선(1,330)과 60일선(1,339) 사이로 반등했다가 막히면 1,337에 달러를 팝니다</strong>.</p>
+  </div>
+  <div class="holder">
+    <span><span class="pill p-w">이미 보유 중이라면</span></span>
+    <h3>11/23 달러 숏 남은 절반: 손절을 1,342로 낮추고 1,310·1,290에서 정리</h3>
+    <p>지난 계획(평균 약 1,347)의 절반은 목표 1(1,322)에서 이미 정리됐습니다. 남은 절반은 손절을 본전 근처인 1,342 종가로 내리고, 1,310에서 절반, 1,290에서 나머지를 정리합니다. 달러를 들고 있는 사람은 1,352 종가 돌파 전까지 달러를 더 사지 않고, 1,305 종가 이탈 때 비중을 줄이는 쪽을 권합니다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sh">
+    <h2>기술적 현황과 가격 사다리</h2>
+    <p>가격은 yfinance KRW=X 일봉 종가입니다. 서울 외환시장 종가와 몇 원 차이가 날 수 있습니다. 빨간 구간은 1,337 달러 숏 후 감수하는 리스크(1R), 초록 구간은 목표 2까지의 보상입니다.</p>
+  </div>
+  <div class="tech">
+    <dl class="facts">
+      <div class="fact"><dt>추세</dt><dd>5·20·60·120·200일선(<span class="num">1,318 / 1,330 / 1,339 / 1,385 / 1,430</span>)이 모두 내려가는 역배열입니다. 가격은 5일선만 위에 있습니다. 큰 추세는 하락(원화 강세), 단기는 바닥 다지기입니다.</dd></div>
+      <div class="fact"><dt>캔들</dt><dd>12/7 52주 저점에서 해머(아래꼬리 <span class="num">6.1</span>, 몸통 <span class="num">1.2</span>원)가 나왔지만 다음 날 종가가 더 낮아 확인은 실패했습니다. 12/10 역망치(윗꼬리 <span class="num">14.6</span>원), 12/11 갭 상승 뒤 20일선 위 <span class="num">1,335</span>에서 밀려 윗꼬리 <span class="num">9.3</span>원으로 마감했습니다.</dd></div>
+      <div class="fact"><dt>주봉</dt><dd>최근 10주 종가가 <span class="num">1,316~1,356</span> 박스에 갇혀 있습니다. 10주선 <span class="num">1,336</span>, 40주선 <span class="num">1,429</span> 아래입니다. 6개월 <span class="num">−13.1%</span>, 1년 <span class="num">−10.0%</span>.</dd></div>
+      <div class="fact"><dt>모멘텀</dt><dd>MACD <span class="num">−5.8</span>가 시그널 <span class="num">−4.8</span> 아래지만 히스토그램이 줄어드는 중(<span class="num">−2.6 → −1.0</span>). RSI <span class="num">46.7</span>로 중립입니다. 볼린저 밴드 <span class="num">1,310~1,350</span>.</dd></div>
+      <div class="fact"><dt>변동성·낙폭</dt><dd>historical-risk 기준 20일 실현변동성 <span class="num">6.5%</span>(1년 중 하위 <span class="num">2%</span>), 60일 <span class="num">9.4%</span>, 1년 <span class="num">10.6%</span>. ATR <span class="num">12.2</span>원. 원/달러 옵션 내재변동성은 무료 데이터가 없어 비교하지 못했고, 위험 선호 지표로 VIX <span class="num">23.3</span>(1개월 <span class="num">+24%</span>)을 봤습니다. 손절 폭은 ATR 1.2배(<span class="num">15</span>원)로 잡았습니다.</dd></div>
+      <div class="fact"><dt>상관관계</dt><dd>26주 주간 수익률 기준 달러지수 <span class="num">0.51</span>, 위안 <span class="num">0.47</span>, 엔 <span class="num">0.33</span>, 미 10년물 <span class="num">−0.39</span>. 60일 베타는 위안 <span class="num">0.91</span>, 달러지수 <span class="num">−0.12</span>. 원래 달러지수와 같이 움직이는데 최근 3개월은 정반대로 갔습니다. 업종 문제가 아니라 원화만의 수급(반도체 달러) 이야기라는 뜻입니다.</dd></div>
+      <div class="fact"><dt>정책 금리</dt><dd>한국은행 <span class="num">3.25%</span>(11/26 인상, 동결 의견 2명), 미 연준 <span class="num">4.00~4.25%</span>(12/9 인상, 2027 점도표 <span class="num">4.6%</span>, <a href="https://www.vlsi.kr/en/fomc-december-2026-en/">vlsi.kr</a>). 둘 다 올리는 중이라 금리차는 <span class="num">0.75~1.0%p</span>에서 크게 변하지 않았습니다.</dd></div>
+    </dl>
+    <div class="ladder"><svg viewBox="0 0 520 620" role="img" aria-label="환율 가격 사다리: 달러 숏 1,337, 손절 1,352, 목표 1,310과 1,290, 주요 지지와 저항"><rect x="98" width="28" y="252.0" height="72.5" class="l-risk"/><rect x="98" width="28" y="324.5" height="227.2" class="l-rew"/><line x1="112" x2="112" y1="20" y2="600" class="l-axis"/><line x1="108" x2="116" y1="600.0" y2="600.0" class="l-tick"/><text x="90" y="604.0" class="l-ax" text-anchor="end">1,280</text><line x1="108" x2="116" y1="551.7" y2="551.7" class="l-tick"/><text x="90" y="555.7" class="l-ax" text-anchor="end">1,290</text><line x1="108" x2="116" y1="503.3" y2="503.3" class="l-tick"/><text x="90" y="507.3" class="l-ax" text-anchor="end">1,300</text><line x1="108" x2="116" y1="455.0" y2="455.0" class="l-tick"/><text x="90" y="459.0" class="l-ax" text-anchor="end">1,310</text><line x1="108" x2="116" y1="406.7" y2="406.7" class="l-tick"/><text x="90" y="410.7" class="l-ax" text-anchor="end">1,320</text><line x1="108" x2="116" y1="358.3" y2="358.3" class="l-tick"/><text x="90" y="362.3" class="l-ax" text-anchor="end">1,330</text><line x1="108" x2="116" y1="310.0" y2="310.0" class="l-tick"/><text x="90" y="314.0" class="l-ax" text-anchor="end">1,340</text><line x1="108" x2="116" y1="261.7" y2="261.7" class="l-tick"/><text x="90" y="265.7" class="l-ax" text-anchor="end">1,350</text><line x1="108" x2="116" y1="213.3" y2="213.3" class="l-tick"/><text x="90" y="217.3" class="l-ax" text-anchor="end">1,360</text><line x1="108" x2="116" y1="165.0" y2="165.0" class="l-tick"/><text x="90" y="169.0" class="l-ax" text-anchor="end">1,370</text><line x1="108" x2="116" y1="116.7" y2="116.7" class="l-tick"/><text x="90" y="120.7" class="l-ax" text-anchor="end">1,380</text><line x1="108" x2="116" y1="68.3" y2="68.3" class="l-tick"/><text x="90" y="72.3" class="l-ax" text-anchor="end">1,390</text><line x1="108" x2="116" y1="20.0" y2="20.0" class="l-tick"/><text x="90" y="24.0" class="l-ax" text-anchor="end">1,400</text><line x1="98" x2="146" y1="92.5" y2="92.5" class="l-lv c-r"/><text x="156" y="96.5" class="l-lab c-r"><tspan class="l-p">1,385</tspan><tspan dx="10" class="l-sub">120일선 (달러 롱 전환 목표)</tspan></text><line x1="98" x2="146" y1="190.6" y2="190.6" class="l-lv c-r"/><text x="156" y="194.6" class="l-lab c-r"><tspan class="l-p">1,364.7</tspan><tspan dx="10" class="l-sub">11/6 고점</tspan></text><line x1="98" x2="146" y1="252.0" y2="252.0" class="l-lv c-r"/><text x="156" y="252.0" class="l-lab c-r"><tspan class="l-p">1,352</tspan><tspan dx="10" class="l-sub">손절 · 11/23 고점 1,351 위 종가</tspan></text><rect x="130" width="10" y="310.0" height="24.2" class="l-b-r"/><line x1="98" x2="146" y1="324.5" y2="324.5" class="l-lv c-a"/><text x="156" y="322.5" class="l-lab c-a"><tspan class="l-p">1,337</tspan><tspan dx="10" class="l-sub">달러 숏 (20·60일선 사이 반등)</tspan></text><line x1="98" x2="146" y1="358.3" y2="358.3" class="l-lv c-m"/><text x="156" y="370.3" class="l-lab c-m"><tspan class="l-p">1,330</tspan><tspan dx="10" class="l-sub">20일선</tspan></text><line x1="98" x2="146" y1="378.1" y2="378.1" class="l-lv c-f"/><text x="156" y="388.1" class="l-lab c-f"><tspan class="l-p">1,325.9</tspan><tspan dx="10" class="l-sub">현재 (12/11)</tspan></text><line x1="98" x2="146" y1="418.3" y2="418.3" class="l-lv c-m"/><text x="156" y="428.3" class="l-lab c-m"><tspan class="l-p">1,317.6</tspan><tspan dx="10" class="l-sub">5일선</tspan></text><rect x="130" width="10" y="445.3" height="33.8" class="l-b-g"/><line x1="98" x2="146" y1="455.0" y2="455.0" class="l-lv c-g"/><text x="156" y="453.0" class="l-lab c-g"><tspan class="l-p">1,310</tspan><tspan dx="10" class="l-sub">목표 1 · 52주 저점 앞</tspan></text><line x1="98" x2="146" y1="461.8" y2="461.8" class="l-lv c-g"/><text x="156" y="475.8" class="l-lab c-g"><tspan class="l-p">1,308.6</tspan><tspan dx="10" class="l-sub">52주 저점 (12/7)</tspan></text><line x1="98" x2="146" y1="551.7" y2="551.7" class="l-lv c-g"/><text x="156" y="555.7" class="l-lab c-g"><tspan class="l-p">1,290</tspan><tspan dx="10" class="l-sub">목표 2 · 1,300 아래 첫 구간</tspan></text><text x="54" y="292.2" class="l-r" text-anchor="end">-1R</text><text x="54" y="442.1" class="l-w" text-anchor="end">+3.13R</text><circle cx="112" cy="378.1" r="5" class="l-now"/></svg></div>
+  </div>
+  <div class="pattern">
+    <h3>차트 패턴 대조 (차트불꽃기 노트)</h3>
+    <ul>
+      <li><b>적용 패턴: 해머형 → 쌍바닥 후보</b> (근거: 12/7 볼린저 하단 1,310 부근 해머 + 12/8 저점 1,311 재시험 + 일변동폭 평균 수준). 노트의 "다음 날 전일 종가 위 유지" 조건은 실패해, 바닥 확정이 아니라 후보로만 봅니다. 외환은 거래량이 없어 일변동폭(ATR)으로 대신했습니다.</li>
+      <li><b>적용 패턴: 20일선 저항 (돌파 실패)</b> (근거: 12/11 갭 상승 후 20일선 1,330 위 1,335에서 윗꼬리 + 종가 20일선 아래 + 20일선 하락 기울기). "20일선 돌파 기법"의 돌파 → 지지 → 재돌파 중 첫 단계도 성립하지 않았습니다. 달러 숏 진입 구간을 20·60일선 사이로 잡은 근거입니다.</li>
+      <li><b>대기 중: 20선 장기쌍바닥</b>. 5일선(<span class="num">1,318</span>)이 20일선(<span class="num">1,330</span>)을 넘는 골든크로스와 양봉 돌파가 나오면 달러 롱 쪽 신호가 됩니다. 판단을 바꿀 신호에 넣었습니다.</li>
+      <li><b>핵심 원칙 점검 (달러 롱 기준)</b>: 기준선 ✓(52주 저점 1,308.6) · 돌파·지지·재돌파 ✗ · 변동폭 동반 ✗(12/10~11 일변동 13~17원, 평균 수준) · 이평 기울기 ✗(5·20·60 모두 하락) · 손절 기준 ✓. 다섯 중 둘만 맞아 달러를 살 근거는 아직 없습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sh">
+    <h2>매크로 국면: Contraction</h2>
+    <p>종합 66.2/100, 신뢰도 높음, 국면 전환 확률 70~90%. 12/6의 65.3에서 소폭 올랐고 여섯 지표가 모두 전환 신호를 냅니다. 신용이 조여지고 방어주와 채권이 선호되는 후기 사이클입니다.</p>
+  </div>
+  <div class="gauge" role="img" aria-label="매크로 종합 점수 66.2, 12월 6일 65.3">
+    <div class="gtrack">
+      <div class="gmark prev" style="left:65.3%"><span>12/6 · 65.3</span></div>
+      <div class="gmark now" style="left:66.2%"><span>현재 · 66.2</span></div>
+    </div>
+    <div class="gscale"><span>0</span><span>50</span><span>100</span></div>
+  </div>
+  <div class="mtable"><div class="mrow"><div class="mname"><b>시장 집중도</b><span>RSP/SPY</span></div><div class="mtrack"><i style="width:80%"></i></div><div class="mval num">80</div><div class="mnote">확산 확정, 골든크로스 유지</div></div><div class="mrow"><div class="mname"><b>수익률 곡선</b><span>10Y–2Y</span></div><div class="mtrack"><i style="width:69%"></i></div><div class="mval num">69</div><div class="mnote">스티프닝 진행</div></div><div class="mrow"><div class="mname"><b>신용</b><span>HYG/LQD</span></div><div class="mtrack"><i style="width:56%"></i></div><div class="mval num">56</div><div class="mnote">신용 조건 조이는 중</div></div><div class="mrow"><div class="mname"><b>규모</b><span>IWM/SPY</span></div><div class="mtrack"><i style="width:60%"></i></div><div class="mval num">60</div><div class="mnote">대형주 우위로 이동</div></div><div class="mrow"><div class="mname"><b>주식·채권</b><span>SPY/TLT</span></div><div class="mtrack"><i style="width:60%"></i></div><div class="mval num">60</div><div class="mnote">리스크 오프</div></div><div class="mrow"><div class="mname"><b>섹터 로테이션</b><span>XLY/XLP</span></div><div class="mtrack"><i style="width:60%"></i></div><div class="mval num">60</div><div class="mnote">방어주 선호</div></div></div>
+  <p class="m" style="max-width:68ch">환율에 주는 의미: 수축·리스크 오프 국면에서는 보통 외국인이 한국 주식을 팔고 달러가 강해져 원/달러가 오릅니다. 실제로 코스피는 3개월 −24.6%, S&amp;P500은 1개월 −6.9%입니다. 그런데도 환율이 내린 것은 반도체 수출 달러가 그 압력을 이기고 있어서입니다. 국면 자체는 원화에 불리한 쪽으로 봅니다.</p>
+</section>
+
+<section>
+  <div class="sh">
+    <h2>최근 30일 여론: 1200원대 전망으로 쏠리는 중</h2>
+    <p>11/13~12/13 last30days로 Reddit·Hacker News·Polymarket·GitHub를 조사했지만 환율을 직접 다룬 커뮤니티 글은 적었습니다(Reddit 대부분 차단, YouTube 오류, X 미포함). 그래서 국내 기사 10건으로 흐름을 보충했습니다.</p>
+  </div>
+  <div class="senti">
+    <article><span class="when">11/13 ~ 11/26 · 박스 상단</span><h3 class="w">한은 인상, 1,340대에서 막힘</h3><p>11/23 장중 1,351까지 반등했지만 60일선에서 밀렸습니다. 11/26 한은이 기준금리를 3.25%로 올렸고(2명은 동결 의견), 성장률 전망은 올해 3.9%, 내년 4.1%였습니다(<a href="https://www.news1.kr/economy/trend/6366779">뉴스1</a>).</p></article>
+    <article><span class="when">11/30 ~ 12/7 · 연저점</span><h3 class="g">"달러 강세에도 원화 강세"</h3><p>12/7 장중 1,313원 연저점 기사(<a href="https://www.g-enews.com/article/Economy/2026/12/202612071504263245bb91c46fcd_1">글로벌이코노믹</a>)와 함께, r/korea에서는 <a href="https://www.reddit.com/r/korea/comments/1ybq9jb/japan_becomes_bargain_for_korean_travelers_as_yen/">엔화가 원화 대비 19년 최저라 일본 여행이 싸졌다는 글</a>이 320점을 받았습니다.</p></article>
+    <article><span class="when">12/8 ~ 12/12 · 전망 대반전</span><h3 class="g">"1500원 넘던 게 엊그제"</h3><p>FOMC가 인상했는데도 달러는 되돌렸고(<a href="https://www.babypips.com/news/headline-hawkish-hike-weaker-dollar-inside-fed-day-reversal-2026-12-10">Babypips</a>), <a href="https://www.hankyung.com/article/2026121144836">한국경제</a>는 환율 전망이 크게 뒤집혔다고 썼습니다. 증권사들이 내년 1200원대 전망을 잇달아 냈습니다.</p></article>
+  </div>
+  <div class="voices">
+    <blockquote><p>엔화가 원화 대비 19년 만에 가장 싸져 일본 여행이 한국인에게 "바겐세일"이 됐다는 기사 공유 글.</p><cite><a href="https://www.reddit.com/r/korea/comments/1ybq9jb/japan_becomes_bargain_for_korean_travelers_as_yen/">r/korea · 320점 · 댓글 31개 (요약)</a></cite></blockquote>
+    <blockquote><p>iM증권 박상현 연구원: 연말 환전 수요와 엔화 반등이 겹치면 이르면 내년 초 1200원대에 다시 들어가고, 2027년에는 1200원대에 자리 잡을 것.</p><cite><a href="https://www.m-i.kr/news/articleView.html?idxno=2028266">매일일보 · 12월 기획 (요약)</a></cite></blockquote>
+    <blockquote><p>고환율 때 미국 주식을 산 개인 투자자들이 원화 강세로 환차손을 보기 시작했다는 보도.</p><cite><a href="https://www.m-i.kr/news/articleView.html?idxno=2028966">매일일보 · 서학개미 환차손 (요약)</a></cite></blockquote>
+  </div>
+  <div class="camps">
+    <div><h3 class="g">원화 강세(환율 하락) 쪽 논리</h3><ul>
+      <li>반도체 수출 호황으로 9월 이후 월 400억 달러 이상 무역흑자, 수출기업 달러 매도(네고)가 상승을 누름(<a href="https://www.segye.com/newsView/20261213501666">세계일보</a>).</li>
+      <li>한은 추가 인상 신호, 내년 상반기 50bp 더 예상(<a href="https://finscans.com/news/2026/12/10/usdkrw-grinds-lower-to-1319-as-bok-signals-further-rate">FinScans</a>).</li>
+      <li>증권사 내년 말 전망: 바클레이즈 1,230, 삼성 1,250, 한화 1,270, iM 1,280(<a href="https://www.fnnews.com/news/202612050701043772">파이낸셜뉴스</a>). Crédit Agricole 2027년 1,270(<a href="https://www.exchangerates.org.uk/news/47615/2026-10-30-korean-won-credit-agricole-sees-usd-krw-at-1-270-in-2027.html">exchangerates.org.uk</a>).</li>
+    </ul></div>
+    <div><h3 class="r">원화 약세(환율 상승) 쪽 논리</h3><ul>
+      <li>연준도 올리는 중이고 2027 점도표가 4.6%로 올라감. 워시 연준 의장은 긴축이 달러 가치를 올린다고 언급(<a href="https://www.vlsi.kr/en/fomc-december-2026-en/">vlsi.kr</a>).</li>
+      <li>외국인 코스피 순매도(12/5 하루 9,330억 원), 활발한 해외 주식 투자가 달러 수요(<a href="https://www.m-i.kr/news/articleView.html?idxno=2028966">매일일보</a>).</li>
+      <li>미국의 최대 15~25% 관세 제안, 외국인 주식 자금 유출이 원화 강세를 늦출 수 있음(<a href="https://finscans.com/news/2026/12/10/usdkrw-grinds-lower-to-1319-as-bok-signals-further-rate">FinScans</a>). 한국투자증권은 내년 평균 1,320원에 범위 1,210~1,410원으로 넓게 봄.</li>
+    </ul></div>
+  </div>
+  <p class="lede" style="font-size:1rem">매매에 주는 의미: 원화 강세의 이유(반도체 달러, 한은 인상)는 기사로 확인되고 가격도 따라왔습니다. 다만 국내 언론과 증권사 전망이 거의 한쪽(1200원대)으로 모였습니다. 모두가 같은 방향을 볼 때는 반대쪽으로 짧고 세게 튀는 경우가 많아서, 쫓아 팔지 않고 반등에서만 팝니다.</p>
+</section>
+
+<section>
+  <div class="sh">
+    <h2>반대 논리: 달러를 팔면 안 된다는 주장</h2>
+    <p>달러 숏 결론과 반대인 논리를 같은 강도로 세우고, 맞다면 어떤 신호로 드러나는지 적었습니다.</p>
+  </div>
+  <div class="bear">
+    <article><h3>달러·엔과의 괴리는 결국 좁혀진다</h3><p>달러지수 3개월 +5.9%, 달러/엔 161.6. 26주 상관계수 0.51로 원래 같이 움직이는 짝입니다. 연말 수출 네고가 끝나는 1월에 따라잡기 상승이 나올 수 있습니다.</p><p class="tell">드러나는 신호: 1,352 종가 돌파, 달러지수 106 위</p></article>
+    <article><h3>하락 쐐기와 변동성 압축</h3><p>고점은 9월 이후 39원 내렸는데 저점은 11원만 내려 아래로 미는 힘이 약해지고 있습니다. 실현변동성이 1년 최저라 곧 크게 움직이고, 하락 쐐기는 위로 깨지는 경우가 많습니다.</p><p class="tell">드러나는 신호: 1,340 위 종가 + 일변동 15원 이상</p></article>
+    <article><h3>주식 자금이 빠져나간다</h3><p>코스피 3개월 −24.6%, VIX 23. 반도체 달러가 들어와도 외국인 주식 매도와 개인 해외투자로 나가는 달러가 더 커지면 환율이 오릅니다.</p><p class="tell">드러나는 신호: 코스피 5,000 이탈 + 외국인 연속 순매도</p></article>
+  </div>
+  <div class="bias">
+    <h3>판단 편향 점검 (finance-psychology)</h3>
+    <ul>
+      <li><b style="color:var(--ink)">최근 성공 뒤 과신:</b> 지난 달러 숏 계획이 목표 1을 맞혀 같은 방향을 쉽게 믿게 됩니다. 그래서 확신도를 "낮음"으로 두고, 박스 한가운데서 추격하지 않게 했습니다.</li>
+      <li><b style="color:var(--ink)">앵커링:</b> 지난 트리거 1,349가 머릿속에 남아 있지만, 60일선이 1,339로 내려왔습니다. 진입 구간을 지금 이평선 기준으로 다시 계산했습니다.</li>
+      <li><b style="color:var(--ink)">확증·군중 편향:</b> 찾은 기사 대부분이 1200원대를 말합니다. 원화 약세 논리 세 개와 무효화 가격을 먼저 적었습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sh">
+    <h2>향후 2~6주 시나리오</h2>
+    <p>환율 방향 순서로 놓았습니다. 왼쪽이 환율 하락(원화 강세), 오른쪽이 환율 상승입니다. 갈림길은 박스 양끝 1,305와 1,352입니다.</p>
+  </div>
+  <div style="display:grid;gap:8px">
+    <div class="split" role="img" aria-label="환율 하락 35%, 박스 45%, 환율 상승 20%">
+      <div class="s-bear" style="flex:35;background:var(--good)">35%</div><div class="s-base" style="flex:45">45%</div><div class="s-bull" style="flex:20;background:var(--bad)">20%</div>
+    </div>
+    <div class="axisnote"><span>← 1,280~1,305</span><span>1,308~1,352 박스</span><span>1,365~1,385 →</span></div>
+  </div>
+  <div class="scen">
+    <article><h3 class="g">환율 하락 · 1,300 아래로</h3><p>연말 수출 네고와 엔화 반등이 겹쳐 52주 저점 1,308을 깨고 1,280~1,290까지. 반등 없이 내려가면 숏은 체결되지 않고, 아래 돌파 계획으로 갈아탑니다.</p></article>
+    <article><h3 class="w">기본 · 박스 다지기</h3><p>1,308~1,352에서 오가며 20·60일선 사이 반등이 한 번 나와 1,337 숏이 체결되고, 목표 1(1,310)로 내려오는 그림입니다.</p></article>
+    <article><h3 class="r">환율 상승 · 쐐기 위로 돌파</h3><p>외국인 주식 매도가 커지거나 달러지수가 106을 넘으면 1,352를 뚫고 11/6 고점 1,365, 120일선 1,385까지. 숏은 손절됩니다.</p></article>
+  </div>
+</section>
+
+<section>
+  <div class="sh">
+    <h2>판단 카드</h2>
+    <p>신호 점수는 +1(환율 하락·달러 숏에 유리) / 0 / −1(환율 상승에 유리)입니다. 합계는 참고용입니다.</p>
+  </div>
+  <div class="verdict-line"><b>조건부 달러 숏 (1,335~1,340 반등 시)</b><span class="pill p-w">확신도 낮음</span><span class="m">다음 점검: 12/18, 그다음 연말 마감 12/30</span></div>
+  <div class="tbl"><table class="score">
+    <thead><tr><th>신호</th><th>점수</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>매크로 국면</td><td><span class="pill p-r">−1</span></td><td>Contraction 66.2, 리스크 오프. 보통은 원화 약세 요인</td></tr>
+      <tr><td>추세</td><td><span class="pill p-g">+1</span></td><td>5·20·60·120·200일선 모두 하락, 고점이 계속 낮아짐</td></tr>
+      <tr><td>모멘텀</td><td><span class="pill p-w">0</span></td><td>MACD 시그널 아래지만 히스토그램 축소, RSI 46.7, 52주 저점 해머</td></tr>
+      <tr><td>변동성·리스크</td><td><span class="pill p-w">0</span></td><td>실현변동성 1년 하위 2%. 곧 큰 움직임이 오지만 방향은 모름</td></tr>
+      <tr><td>정책 금리</td><td><span class="pill p-w">0</span></td><td>한은·연준 모두 인상 중, 금리차 0.75~1.0%p 유지</td></tr>
+      <tr><td>무역 수급(반도체 달러)</td><td><span class="pill p-g">+1</span></td><td>월 400억 달러 이상 흑자, 연말 수출 네고</td></tr>
+      <tr><td>자본 흐름</td><td><span class="pill p-r">−1</span></td><td>코스피 3개월 −24.6%, 외국인 매도, 개인 해외투자</td></tr>
+      <tr><td>달러·엔 동조</td><td><span class="pill p-r">−1</span></td><td>달러지수 3개월 +5.9%와 반대로 감. 괴리가 커서 되돌림 위험</td></tr>
+      <tr><td>여론·뉴스</td><td><span class="pill p-w">0</span></td><td>원화 강세 근거는 확인되나 전망이 1200원대로 쏠림</td></tr>
+      <tr><td>이벤트</td><td><span class="pill p-w">0</span></td><td>FOMC 소화 완료. 연말 결제·네고 수요는 양방향</td></tr>
+      <tr><td>펀더멘털·밸류에이션·추정치·내부자</td><td><span class="m">해당 없음</span></td><td>환율이라 재무제표·추정치·내부자 거래가 없음</td></tr>
+      <tr><td>반대 논리</td><td><span class="pill p-w">0</span></td><td>약세 논리 셋 모두 타당. 손절 1,352와 무효화 신호로 관리</td></tr>
+    </tbody>
+    <tfoot><tr><td>합계</td><td class="n">−1</td><td>점수는 오히려 환율 상승 쪽입니다. 그래도 3개월간 가격이 거시 요인을 이겨 왔고 추세가 하락이라 숏을 택하되, 반등 확인 때만, 확신도 낮음으로 들어갑니다</td></tr></tfoot>
+  </table></div>
+  <div class="exec">
+    <div class="ticket">
+      <header><span>아직 안 산 사람</span><b>반등 달러 숏 계획 (주)</b></header>
+      <dl>
+        <dt>조건</dt><dd>1,335~1,340 반등 후 윗꼬리·음봉</dd>
+        <dt>달러 숏</dt><dd class="g num">1,337</dd>
+        <dt>손절</dt><dd class="r num">1,352 종가 (+1.1%, ATR 1.2배)</dd>
+        <dt>목표 1</dt><dd class="g num">1,310 (−2.0%, 1.80R)</dd>
+        <dt>목표 2</dt><dd class="g num">1,290 (−3.5%, 3.13R)</dd>
+        <dt>유효 기간</dt><dd class="num">2026-12-31</dd>
+        <dt class="tot">취소 조건</dt><dd class="tot">체결 전 종가 1,305 미만 · 종가 1,352 초과</dd>
+      </dl>
+    </div>
+    <div class="rules">
+      <p><strong>반등 없이 내려갈 때 (보조 계획):</strong> 종가가 1,305 아래(52주 저점 이탈)로 나오면 다음 날 1,303 부근 달러 숏, 손절 1,318 종가(5일선 위, +1.2%), 목표 1,280. 손익비 약 1.5R로 낮아 주 계획보다 비중을 줄이는 쪽을 권합니다.</p>
+      <p><strong>이미 보유한 사람:</strong> 11/23 달러 숏 남은 절반은 손절을 1,342 종가로 내리고 1,310에서 절반, 1,290에서 나머지 정리. 달러 보유자는 1,352 돌파 전 추가 매수 보류, 1,305 종가 이탈 시 비중 축소.</p>
+      <p><strong>판단을 바꿀 신호 (위로, 달러 강세):</strong> 1,352 위 종가 · 5일선이 20일선 위로 골든크로스 + 양봉 돌파 · 달러지수 106 위.</p>
+      <p><strong>판단을 바꿀 신호 (아래로, 원화 강세 가속):</strong> 종가 1,305 미만 · 달러/엔 155 아래로 엔화 급반등 · 한은 1월 추가 인상 시사.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh">
+    <h2>지난 계획의 결과</h2>
+    <p>11/15 리포트의 조건부 달러 숏 계획을 실제 가격에 맞춰 확인했습니다.</p>
+  </div>
+  <div class="prior">
+    <p><strong style="color:var(--ink)">1,345~1,349 분할 숏 → 11/23 체결, 12/1 목표 1 도달.</strong> 11/23 장중 1,351.3까지 올라 두 단 모두 체결됐고(평균 약 1,347), 최고 종가는 1,344.3이라 손절(1,355 종가)은 나오지 않았습니다. 12/1 장중 1,321.0으로 목표 1(1,322)에 닿아 절반을 약 +25원(약 3.1R)에 정리했습니다. 목표 2(1,300)는 12/7 저점 1,308.6에서 멈춰 아직입니다. 남은 절반은 현재 약 +21원입니다.</p>
+    <p>이번에 바꾼 점: 지난 손절 폭 8원은 ATR(12원)의 0.65배라, 11/23 장중 1,351까지 올랐을 때 손절선 4원 앞까지 갔습니다. 이번에는 ATR 1.2배(15원)로 넓혔습니다. 또 박스 한가운데에서는 진입하지 않는다는 조건을 넣었습니다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sh">
+    <h2>분석 단계 요약</h2>
+    <p>CLAUDE.md 순서를 따랐습니다. 환율이라 재무·실적 단계는 빠졌습니다.</p>
+  </div>
+  <div class="loop">
+    <div><span class="k">1 · 매크로 국면</span><b>Contraction 66.2</b><p>12/6 65.3에서 소폭 상승, 전환 확률 70~90%</p></div>
+    <div><span class="k">2 · 기술적 분석</span><b>역배열 + 낮아지는 고점</b><p>52주 저점 해머, 20일선 돌파 실패</p></div>
+    <div><span class="k">2 보강 · 리스크·상관</span><b>변동성 1년 최저, 달러와 괴리</b><p>historical-risk · stock-correlation, 내재변동성은 데이터 없음</p></div>
+    <div><span class="k">3-S · 여론·뉴스</span><b>1200원대 전망 쏠림</b><p>last30days(커뮤니티 얇음) + 국내 기사 10건</p></div>
+    <div><span class="k">3-B · 반대 논리·편향</span><b>약세 논리 3개, 편향 3개</b><p>finance-psychology 점검</p></div>
+    <div><span class="k">4 · 판단 카드</span><b>조건부 달러 숏</b><p>신호 합계 −1, 확신도 낮음</p></div>
+    <div><span class="k">이벤트 · FOMC 소화</span><b>연준 25bp 인상, 달러 되돌림</b><p>한은 11/26 인상과 맞물려 금리차 유지</p></div>
+    <div class="skip"><span class="k">3·3-E·3-F</span><b>해당 없음</b><p>환율: 실적·재무·추정치 없음</p></div>
+  </div>
+</section>
+
+</div></main>
+
+<footer><div class="in">
+  <p>데이터: 차트와 기술 지표는 yfinance KRW=X 일봉(2024-12~2026-12-11)으로 계산했습니다. 12/13(일요일) 값은 주말 호가라 뺐습니다. 이 종가는 서울 외환시장 종가와 몇 원 다를 수 있습니다. 예를 들어 12/7 저점은 이 데이터에서 1,308.6, 기사에서는 장중 1,312.8원입니다. 상관관계는 달러지수(DX-Y.NYB)·엔·위안·코스피·S&amp;P500·미 10년물의 1년 일봉으로 계산했고, 시장 마감 시각이 달라 일간 상관은 낮게 나오므로 26주 주간 값을 썼습니다.</p>
+  <p>여론: last30days v3.31.0로 2026-11-13~12-13 Reddit·Hacker News·Polymarket·GitHub를 조사했습니다. Reddit은 대부분 차단돼 일부만 수집됐고, YouTube는 오류, X·TikTok·Instagram은 빠졌습니다. 환율을 다룬 커뮤니티 댓글을 확보하지 못해 의견 카드는 인용이 아닌 요약입니다. Polymarket "Will USD/KRW hit __ in 2026?" 시장의 49%는 어느 가격 구간인지 분명하지 않아 판단 근거로 쓰지 않았습니다. 커뮤니티와 증권사 의견은 견해이며 검증된 사실이 아닙니다.</p>
+  <p>차트 패턴 해석은 notes/chart_bulkkotgi_notes.md(한국 주식 일봉 교재)를 외환에 옮겨 적용한 것이라 원래 맥락과 다를 수 있고, 거래량 대신 일변동폭을 썼습니다. 시나리오 확률과 지지·저항 구간은 추정치입니다. 페이퍼 트레이딩 연습용이며 투자 권유가 아닙니다.</p>
+</div></footer>
+
+<script>
+(function(){
+  var S=[["2026-08-10", 1407.0], ["2026-08-11", 1417.3], ["2026-08-12", 1412.2], ["2026-08-13", 1416.5], ["2026-08-14", 1416.8], ["2026-08-17", 1415.4], ["2026-08-18", 1414.7], ["2026-08-19", 1413.6], ["2026-08-20", 1389.4], ["2026-08-21", 1390.8], ["2026-08-24", 1385.0], ["2026-08-25", 1380.8], ["2026-08-26", 1381.5], ["2026-08-27", 1383.5], ["2026-08-28", 1380.4], ["2026-08-31", 1377.1], ["2026-09-01", 1366.6], ["2026-09-02", 1372.9], ["2026-09-03", 1358.4], ["2026-09-04", 1355.4], ["2026-09-07", 1345.1], ["2026-09-08", 1343.6], ["2026-09-09", 1339.2], ["2026-09-10", 1339.2], ["2026-09-11", 1348.2], ["2026-09-14", 1344.6], ["2026-09-15", 1345.6], ["2026-09-16", 1363.6], ["2026-09-17", 1376.6], ["2026-09-18", 1379.5], ["2026-09-21", 1384.9], ["2026-09-22", 1373.7], ["2026-09-23", 1350.4], ["2026-09-24", 1362.5], ["2026-09-25", 1367.4], ["2026-09-28", 1354.5], ["2026-09-29", 1359.6], ["2026-09-30", 1350.5], ["2026-10-01", 1356.8], ["2026-10-02", 1360.6], ["2026-10-05", 1342.6], ["2026-10-06", 1343.8], ["2026-10-07", 1339.7], ["2026-10-08", 1339.1], ["2026-10-09", 1343.0], ["2026-10-12", 1340.8], ["2026-10-13", 1334.1], ["2026-10-14", 1340.3], ["2026-10-15", 1339.3], ["2026-10-16", 1340.9], ["2026-10-19", 1333.4], ["2026-10-20", 1330.0], ["2026-10-21", 1323.9], ["2026-10-22", 1325.6], ["2026-10-23", 1326.0], ["2026-10-26", 1321.8], ["2026-10-27", 1324.8], ["2026-10-28", 1326.8], ["2026-10-29", 1340.3], ["2026-10-30", 1338.0], ["2026-11-02", 1325.5], ["2026-11-03", 1344.8], ["2026-11-04", 1342.9], ["2026-11-05", 1340.1], ["2026-11-06", 1356.3], ["2026-11-09", 1362.7], ["2026-11-10", 1343.8], ["2026-11-11", 1341.9], ["2026-11-12", 1336.3], ["2026-11-13", 1333.8], ["2026-11-16", 1333.2], ["2026-11-17", 1335.7], ["2026-11-18", 1333.0], ["2026-11-19", 1330.4], ["2026-11-20", 1334.8], ["2026-11-23", 1344.3], ["2026-11-24", 1341.0], ["2026-11-25", 1342.7], ["2026-11-26", 1343.0], ["2026-11-27", 1343.5], ["2026-11-30", 1331.5], ["2026-12-01", 1324.0], ["2026-12-02", 1327.5], ["2026-12-03", 1325.6], ["2026-12-04", 1316.4], ["2026-12-07", 1315.9], ["2026-12-08", 1311.7], ["2026-12-09", 1317.3], ["2026-12-10", 1317.1], ["2026-12-11", 1325.9]], G={"W": 1000, "L": 48, "R": 16, "T": 18, "B": 30, "H": 380, "lo": 1290, "hi": 1430, "N": 90};
+  var svg=document.getElementById('hc'), zone=document.getElementById('hz'),
+      cx=document.getElementById('hx'), dot=document.getElementById('hd'), rd=document.getElementById('rd');
+  if(!svg) return;
+  var X=function(k){return G.L+(G.W-G.L-G.R)*k/(G.N-1)},
+      Y=function(p){return G.T+(G.H-G.T-G.B)*(G.hi-p)/(G.hi-G.lo)};
+  function show(k){
+    var p=S[k]; cx.setAttribute('x1',X(k)); cx.setAttribute('x2',X(k)); cx.setAttribute('visibility','visible');
+    dot.setAttribute('cx',X(k)); dot.setAttribute('cy',Y(p[1])); rd.textContent=p[0]+' · '+p[1].toFixed(1);
+  }
+  function reset(){ cx.setAttribute('visibility','hidden'); show(G.N-1); cx.setAttribute('visibility','hidden'); }
+  zone.addEventListener('pointermove',function(e){
+    var r=svg.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*G.W;
+    show(Math.max(0,Math.min(G.N-1,Math.round((x-G.L)/(G.W-G.L-G.R)*(G.N-1)))));
+  });
+  zone.addEventListener('pointerleave',reset);
+  var cur=G.N-1;
+  svg.addEventListener('keydown',function(e){
+    var d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0; if(!d) return;
+    e.preventDefault(); cur=Math.max(0,Math.min(G.N-1,cur+d)); show(cur);
+  });
+  svg.addEventListener('blur',reset);
+  var box=svg.parentElement; if(box.scrollWidth>box.clientWidth) box.scrollLeft=box.scrollWidth;
+})();
+</script>
