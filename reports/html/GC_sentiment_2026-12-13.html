@@ -1,0 +1,249 @@
+<title>금 심리 지도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* VOICE: 신문 그래픽 데스크의 시장 심리 지면 — 차분하고 정확하게, 행동 지시 없이
+   IDEA: 여론조사 결과표 — 누가 어느 쪽에 몇 % 서 있는지를 한눈에
+   PICTURE: 첫 화면의 큰 심리 온도계 막대, 이어지는 층별 비율 막대
+   COLOUR: 흰 종이 위 잉크, 강세 초록·약세 붉은 흙빛·중립 회색은 의미 색, 강조는 깊은 청록 하나
+   TYPE: 제목 Nanum Myeongjo, 본문 IBM Plex Sans KR, 숫자 IBM Plex Mono
+   LAYOUT: 한 단 기사 흐름(최대 1080px), 표·그림은 전폭, 폰에서는 한 줄씩 쌓임 */
+:root{
+  --bg:#fbfaf7; --paper:#ffffff; --sunk:#f0eee8; --ink:#16191d; --muted:#5b6068; --line:#dedad1;
+  --accent:#0f5a63; --bull:#1d7a4a; --bear:#b4432b; --neu:#6b6c66; --on:#ffffff;
+  --bull-t:rgba(29,122,74,.12); --bear-t:rgba(180,67,43,.11); --accent-t:rgba(15,90,99,.09);
+  --display:"Nanum Myeongjo","Batang",serif; --sans:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111315; --paper:#181b1e; --sunk:#202428; --ink:#ebe9e4; --muted:#a3a7ad; --line:#2e3338;
+  --accent:#5fb3bc; --bull:#5cc48a; --bear:#ec8a71; --neu:#8a8e93; --on:#0f1113;
+  --bull-t:rgba(92,196,138,.14); --bear-t:rgba(236,138,113,.14); --accent-t:rgba(95,179,188,.12); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111315; --paper:#181b1e; --sunk:#202428; --ink:#ebe9e4; --muted:#a3a7ad; --line:#2e3338;
+  --accent:#5fb3bc; --bull:#5cc48a; --bear:#ec8a71; --neu:#8a8e93; --on:#0f1113;
+  --bull-t:rgba(92,196,138,.14); --bear-t:rgba(236,138,113,.14); --accent-t:rgba(95,179,188,.12); color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+a{color:var(--accent)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.b{color:var(--bull)}.r{color:var(--bear)}.m{color:var(--muted)}
+
+/* 첫 화면 */
+.top .in{padding-block:44px 36px;display:grid;gap:22px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.top h1{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.2;max-width:24ch}
+.lede{font-size:1.06rem;max-width:66ch}
+.thermo{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px}
+.thermo .cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:.92rem}
+.thermo .cap b{font-family:var(--display);font-size:1.15rem}
+.big{display:flex;height:64px;border-radius:8px;overflow:hidden;font-family:var(--mono);font-weight:600;font-size:1.15rem}
+.big>div{display:flex;align-items:center;justify-content:center;color:var(--on);min-width:0}
+.big .sb{background:var(--bull)}.big .sn{background:var(--neu)}.big .ss{background:var(--bear)}
+.ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.how{font-size:.82rem;color:var(--muted)}
+.price{font-size:.9rem;color:var(--muted)}.price b{font-family:var(--mono);color:var(--ink);font-size:1.05rem}
+
+/* 섹션 */
+main .in{display:grid;gap:64px;padding-block:24px 72px}
+section{display:grid;gap:20px;min-width:0}
+.sh{display:grid;gap:6px;max-width:70ch}
+.sh h2{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,2.6vw,1.85rem);line-height:1.3}
+.sh p{color:var(--muted)}
+
+/* 층별 막대 */
+.layers{display:grid;border-top:1px solid var(--line)}
+.lyr{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.lyr .nm b{display:block;font-size:1rem}
+.lyr .nm span{font-size:.8rem;color:var(--muted)}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;font-family:var(--mono);font-size:.82rem;font-weight:600}
+.bar>div{display:flex;align-items:center;padding-inline:8px;color:var(--on);min-width:0;white-space:nowrap;overflow:hidden}
+.bar .sb{background:var(--bull)}.bar .sn{background:var(--neu)}.bar .ss{background:var(--bear)}
+.lyr .rd{grid-column:2;font-size:.9rem;color:var(--muted)}
+.lyr .cnt{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.lyr .viz{display:grid;gap:6px}
+.excl{font-size:.86rem;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.callout{background:var(--accent-t);border-radius:12px;padding:22px 24px;display:grid;gap:12px}
+.callout h3{font-family:var(--display);font-size:1.25rem;color:var(--accent)}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto}
+.fig.wide svg{min-width:640px}
+.figcap{font-size:.84rem;color:var(--muted)}
+svg text{font-family:var(--sans)}
+.ax{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.grid{stroke:var(--line)}
+.px{fill:none;stroke:var(--ink);stroke-width:2}
+.pin circle{fill:var(--accent)}.pin text{fill:var(--on);font-family:var(--mono);font-size:11px;font-weight:600}
+.pinline{stroke:var(--accent);stroke-dasharray:2 3}
+.band{fill:var(--sunk)}
+.lbl{fill:var(--ink);font-size:12px}.lbl-m{fill:var(--muted);font-size:11px}
+.fb{fill:var(--bull)}.fn{fill:var(--neu)}.fs{fill:var(--bear)}
+
+/* 사이클 */
+.cyc path.curve{fill:none;stroke:var(--muted);stroke-width:2}
+.cyc .stage{fill:var(--muted);font-size:12px}
+.cyc .now{fill:var(--accent)}
+.cyc .halo{fill:var(--accent-t)}
+.cyc .nowlbl{fill:var(--accent);font-size:13px;font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quotes blockquote{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;align-content:space-between}
+.quotes q{font-size:.93rem;line-height:1.55;quotes:"“" "”"}
+.quotes cite{font-style:normal;font-size:.78rem;color:var(--muted)}
+.quotes cite a{color:var(--muted)}
+
+/* 타임라인 */
+.tl{display:grid;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:2.2em 4.2em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.ev .no{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on);font-family:var(--mono);font-size:.8rem;font-weight:600;display:grid;place-items:center;margin-top:2px}
+.ev .dt{font-family:var(--mono);font-size:.9rem;color:var(--muted);padding-top:1px}
+.ev .tx{display:grid;gap:3px}
+.ev .tx b{font-weight:600}
+.ev .tx span{font-size:.9rem;color:var(--muted)}
+
+/* 양쪽 이야기 */
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.side{display:grid;gap:14px;align-content:start}
+.side h3{font-family:var(--display);font-size:1.15rem}
+.arg{display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
+.arg b{font-size:.98rem}
+.arg p{font-size:.92rem;color:var(--muted)}
+.arg .w{font-size:.84rem;color:var(--ink)}
+.arg .w::before{content:"지켜볼 것 · ";color:var(--muted)}
+
+/* 캔들 교실 */
+.cnd .wick{stroke:var(--muted);stroke-width:1.2}
+.cnd .up{fill:var(--paper);stroke:var(--bull);stroke-width:1.4}
+.cnd .dn{fill:var(--bear);stroke:var(--bear);stroke-width:1.4}
+.cnd .hl{fill:var(--accent-t);stroke:var(--accent);stroke-dasharray:3 3}
+.cnd .hln{fill:var(--accent);font-family:var(--mono);font-size:12px;font-weight:600}
+.cnd .ma{fill:none;stroke:var(--accent);stroke-width:1.3;opacity:.7}
+.lessons{display:grid;gap:14px}
+.lesson{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;align-items:start}
+.lesson svg{width:120px;height:auto;display:block}
+.lesson h3{font-size:1.02rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lesson h3 .no{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.lesson .f{font-size:.9rem}
+.lesson .bk{font-size:.9rem;color:var(--muted)}
+.lesson .bk::before{content:"교재 해석 · ";color:var(--accent);font-weight:600}
+.sch .wick{stroke:var(--ink);stroke-width:2}
+.sch .up{fill:var(--paper);stroke:var(--bull);stroke-width:2}
+.sch .dn{fill:var(--bear);stroke:var(--bear);stroke-width:2}
+.sch .ghost{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+
+/* 분위기 */
+.drivers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.drv{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.drv .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.drv .hd b{font-size:.95rem}
+.drv .hd .num{font-size:1.1rem}
+.drv svg{width:100%;height:60px;display:block}
+.drv .sp{fill:none;stroke:var(--ink);stroke-width:1.6}
+.drv .spd{fill:var(--ink)}
+.drv .tag{font-size:.78rem;font-weight:600}
+.drv p{font-size:.88rem;color:var(--muted)}
+
+/* 일정 */
+.cal{display:grid;border-top:1px solid var(--line)}
+.cal>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cal .d{font-family:var(--mono);font-size:.9rem}
+.cal .e b{font-weight:600}.cal .e span{display:block;font-size:.88rem;color:var(--muted)}
+.cal .s{font-size:.76rem;color:var(--muted);white-space:nowrap}
+
+footer{border-top:1px solid var(--line)}
+footer .in{padding-block:26px 40px;display:grid;gap:8px;font-size:.82rem;color:var(--muted)}
+footer p{max-width:95ch}
+
+@media (max-width:760px){
+  .lyr{grid-template-columns:1fr}.lyr .rd{grid-column:1}
+  .split2,.sides{grid-template-columns:1fr}
+  .quotes,.drivers{grid-template-columns:1fr}
+  .cal>div{grid-template-columns:6em minmax(0,1fr)}.cal .s{grid-column:2}
+}
+@media (max-width:480px){
+  .lesson{grid-template-columns:1fr}.lesson svg{width:100px}
+  .big{height:54px;font-size:1rem}
+}
+</style>
+
+<div class="top"><div class="in">
+  <div class="meta"><span><b>금 (XAU/USD)</b></span><span>2026-12-11 종가 · 2026-12-13 작성</span><span class="price">현재 <b>3,732</b> 달러/온스 (현물) · 주간 -1.7% · 1월 고점 5,595 대비 -33%</span></div>
+  <h1>개인은 다시 낙관, 전문가는 당장은 비관, 큰손은 롱을 지키며 숏을 늘리는 중</h1>
+  <p class="lede">11월 투매 때 커뮤니티의 절반이 비관했지만, 반등과 함께 다시 사 모으는 쪽으로 돌아섰습니다. 은행들은 1년 뒤 전망을 높게 유지하면서도 연준의 추가 인상 신호 뒤 당장 몇 달은 약하게 봅니다. 선물 시장의 투기 자금은 여전히 83%가 롱이지만, 9월 이후 숏 계약이 2.4배로 늘었습니다.</p>
+  <div class="thermo" role="img" aria-label="전체 심리 강세 52%, 중립 16%, 약세 32%">
+    <div class="cap"><b>지금 시장 심리</b><span class="m">강세 · 중립 · 약세 비율</span></div>
+    <div class="big"><div class="sb" style="flex:52">강세 52%</div><div class="sn" style="flex:16">16%</div><div class="ss" style="flex:32">약세 32%</div></div>
+    <div class="ends"><span>오를 것으로 보는 쪽</span><span>내릴 것으로 보는 쪽</span></div>
+    <p class="how">개인·전문가·실제 돈 세 층을 같은 무게로 평균 (예측시장은 가격 구간 미확인으로 제외)</p>
+  </div>
+</div></div>
+
+<main><div class="in">
+
+<section>
+  <div class="sh"><h2>누가 어느 쪽인가</h2><p>같은 시장을 보는 네 무리의 생각을 나눠서 셌습니다. 막대 길이는 비율, 오른쪽 아래는 표본입니다.</p></div>
+  <div class="legend"><span><i style="background:var(--bull)"></i>강세</span><span><i style="background:var(--neu)"></i>중립</span><span><i style="background:var(--bear)"></i>약세</span></div>
+  <div class="layers"><div class="lyr"><div class="nm"><b>개인 투자자</b><span>Reddit r/Gold 글·댓글, 최근 30일</span></div><div class="viz"><div class="bar" role="img" aria-label="강세 42%, 중립 26%, 약세 32%"><div class="sb" style="flex:42">42%</div><div class="sn" style="flex:26">26%</div><div class="ss" style="flex:32">32%</div></div><span class="cnt">19건 (제외 15건)</span></div><p class="rd">추천 수로 가중하면 강세 49 · 중립 32 · 약세 19. 많이 공감받은 글은 강세 쪽입니다.</p></div><div class="lyr"><div class="nm"><b>유튜브 진행자</b><span>금 관련 영상 16편, 조회 수 가중</span></div><div class="viz"><div class="bar" role="img" aria-label="강세 52%, 중립 36%, 약세 12%"><div class="sb" style="flex:52">52%</div><div class="sn" style="flex:36">36%</div><div class="ss" style="flex:12">12%</div></div><span class="cnt">16편 · 조회 240만</span></div><p class="rd">조회가 많은 영상일수록 &#x27;결국 크게 오른다&#x27;는 장기 강세론입니다. 개인 투자자와 섞지 않고 따로 셌습니다.</p></div><div class="lyr"><div class="nm"><b>전문가 · 1년 뒤</b><span>주요 은행 2027년 전망치 9곳</span></div><div class="viz"><div class="bar" role="img" aria-label="강세 78%, 중립 11%, 약세 11%"><div class="sb" style="flex:78">78%</div><div class="sn" style="flex:11">11%</div><div class="ss" style="flex:11">11%</div></div><span class="cnt">9곳</span></div><p class="rd">Goldman 4,650 · UBS 5,000 · Morgan Stanley 5,250 · JPMorgan 4,500 등 대부분 지금보다 20% 이상 높게 봅니다.</p></div><div class="lyr"><div class="nm"><b>전문가 · 가까운 몇 달</b><span>12월 FOMC 전후 단기 코멘트 6건</span></div><div class="viz"><div class="bar" role="img" aria-label="강세 0%, 중립 33%, 약세 67%"><div class="sn" style="flex:33">33%</div><div class="ss" style="flex:67">67%</div></div><span class="cnt">6건</span></div><p class="rd">Saxo는 &#x27;매파적&#x27;, UBS는 3,500 부근까지 압력, JPMorgan은 1분기 평균 3,750으로 제자리를 봅니다.</p></div><div class="lyr"><div class="nm"><b>선물 투기 자금</b><span>CFTC Managed Money, 12/8 기준</span></div><div class="viz"><div class="bar" role="img" aria-label="강세 83%, 중립 0%, 약세 17%"><div class="sb" style="flex:83">83%</div><div class="ss" style="flex:17">17%</div></div><span class="cnt">롱 124,338 · 숏 25,487 계약</span></div><p class="rd">여전히 롱이 압도적이지만 9월 8일 롱 93%에서 내려왔고, 숏은 10,832에서 25,487로 늘었습니다.</p></div><div class="lyr"><div class="nm"><b>옵션 거래</b><span>GLD 가까운 만기 4개, 거래량 기준</span></div><div class="viz"><div class="bar" role="img" aria-label="강세 70%, 중립 0%, 약세 30%"><div class="sb" style="flex:70">70%</div><div class="ss" style="flex:30">30%</div></div><span class="cnt">콜 30,720 · 풋 13,344</span></div><p class="rd">상승에 거는 콜 거래가 하락에 거는 풋보다 2.3배 많습니다. 다만 금 공포지수(GVZ) 29.5는 1년 중 상위 27%로 긴장이 남아 있습니다.</p></div></div>
+  <p class="excl">예측시장(Polymarket): 금 시장 3개가 잡혔지만 확률이 어느 가격 구간인지 표시되지 않아 넣지 않았습니다.</p>
+  <div class="callout">
+    <h3>말과 돈이 다른 곳</h3>
+    <p>은행들의 단기 코멘트는 67%가 약세인데, 실제 돈은 반대로 70~83%가 상승 쪽에 남아 있습니다. 하지만 돈의 방향이 바뀌는 속도는 숫자보다 흐름에서 보입니다. 선물 투기 자금의 숏은 석 달 만에 2.4배가 됐고, 순롱(롱-숏)은 134,972에서 98,851로 27% 줄었습니다. 말은 이미 돌아섰고, 돈은 천천히 따라 돌아서는 중입니다.</p>
+    <div class="fig"><svg viewBox="0 0 680 210" role="img" aria-label="선물 투기 자금 롱·숏 계약 수 추이"><line x1="52" x2="670" y1="180.0" y2="180.0" class="grid"/><text x="46" y="184.0" class="ax" text-anchor="end">0k</text><line x1="52" x2="670" y1="138.6" y2="138.6" class="grid"/><text x="46" y="142.6" class="ax" text-anchor="end">40k</text><line x1="52" x2="670" y1="97.2" y2="97.2" class="grid"/><text x="46" y="101.2" class="ax" text-anchor="end">80k</text><line x1="52" x2="670" y1="55.8" y2="55.8" class="grid"/><text x="46" y="59.8" class="ax" text-anchor="end">120k</text><line x1="52" x2="670" y1="14.4" y2="14.4" class="grid"/><text x="46" y="18.4" class="ax" text-anchor="end">160k</text><rect x="57.3" y="29.1" width="15.9" height="150.9" class="fb"/><rect x="75.2" y="168.8" width="15.9" height="11.2" class="fs"/><text x="73.2" y="200" class="ax" text-anchor="middle">9/8</text><rect x="101.4" y="32.6" width="15.9" height="147.4" class="fb"/><rect x="119.3" y="170.4" width="15.9" height="9.6" class="fs"/><rect x="145.6" y="39.5" width="15.9" height="140.5" class="fb"/><rect x="163.5" y="171.4" width="15.9" height="8.6" class="fs"/><text x="161.5" y="200" class="ax" text-anchor="middle">9/22</text><rect x="189.7" y="43.7" width="15.9" height="136.3" class="fb"/><rect x="207.6" y="168.2" width="15.9" height="11.8" class="fs"/><rect x="233.9" y="48.4" width="15.9" height="131.6" class="fb"/><rect x="251.8" y="163.3" width="15.9" height="16.7" class="fs"/><text x="249.8" y="200" class="ax" text-anchor="middle">10/6</text><rect x="278.0" y="50.9" width="15.9" height="129.1" class="fb"/><rect x="295.9" y="161.7" width="15.9" height="18.3" class="fs"/><rect x="322.2" y="54.8" width="15.9" height="125.2" class="fb"/><rect x="340.0" y="162.6" width="15.9" height="17.4" class="fs"/><text x="338.0" y="200" class="ax" text-anchor="middle">10/20</text><rect x="366.3" y="53.2" width="15.9" height="126.8" class="fb"/><rect x="384.2" y="162.5" width="15.9" height="17.5" class="fs"/><rect x="410.4" y="53.4" width="15.9" height="126.6" class="fb"/><rect x="428.3" y="160.7" width="15.9" height="19.3" class="fs"/><text x="426.3" y="200" class="ax" text-anchor="middle">11/3</text><rect x="454.6" y="48.1" width="15.9" height="131.9" class="fb"/><rect x="472.5" y="164.4" width="15.9" height="15.6" class="fs"/><rect x="498.7" y="53.7" width="15.9" height="126.3" class="fb"/><rect x="516.6" y="160.3" width="15.9" height="19.7" class="fs"/><text x="514.6" y="200" class="ax" text-anchor="middle">11/17</text><rect x="542.9" y="52.8" width="15.9" height="127.2" class="fb"/><rect x="560.8" y="157.8" width="15.9" height="22.2" class="fs"/><rect x="587.0" y="54.9" width="15.9" height="125.1" class="fb"/><rect x="604.9" y="150.5" width="15.9" height="29.5" class="fs"/><text x="602.9" y="200" class="ax" text-anchor="middle">12/1</text><rect x="631.2" y="51.3" width="15.9" height="128.7" class="fb"/><rect x="649.0" y="153.6" width="15.9" height="26.4" class="fs"/><text x="647.0" y="200" class="ax" text-anchor="middle">12/8</text></svg></div>
+    <p class="figcap">선물 투기 자금의 롱(초록)과 숏(붉은색) 계약 수, 매주 화요일 기준. 롱은 크게 줄지 않았지만 숏이 꾸준히 늘었습니다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><h2>가격과 심리를 겹쳐 보기</h2><p>위는 금 선물 종가, 아래는 같은 기간 r/Gold의 강세·중립·약세 비율입니다. 번호는 아래 '무슨 일이 있었나'의 사건입니다.</p></div>
+  <div class="fig wide"><svg viewBox="0 0 1000 430" role="img" aria-label="금 선물 종가와 기간별 커뮤니티 심리 비율"><rect x="56.0" y="16" width="267.1" height="356" class="band"/><text x="189.6" y="30" class="lbl-m" text-anchor="middle">첫 하락</text><rect x="119.6" y="312.0" width="140.0" height="31.8" class="fb"/><rect x="119.6" y="343.8" width="140.0" height="24.6" class="fn"/><rect x="119.6" y="368.4" width="140.0" height="3.6" class="fs"/><text x="189.6" y="388" class="lbl" text-anchor="middle">강세 53% · 약세 6%</text><text x="189.6" y="404" class="lbl-m" text-anchor="middle">10/13–10/29 · 17건</text><text x="497.9" y="30" class="lbl-m" text-anchor="middle">1년 최저 이탈</text><rect x="427.9" y="312.0" width="140.0" height="31.8" class="fb"/><rect x="427.9" y="343.8" width="140.0" height="15.6" class="fn"/><rect x="427.9" y="359.4" width="140.0" height="12.6" class="fs"/><text x="497.9" y="388" class="lbl" text-anchor="middle">강세 53% · 약세 21%</text><text x="497.9" y="404" class="lbl-m" text-anchor="middle">10/30–11/19 · 19건</text><rect x="672.7" y="16" width="92.4" height="356" class="band"/><text x="718.9" y="30" class="lbl-m" text-anchor="middle">투매</text><rect x="680.7" y="312.0" width="76.4" height="15.0" class="fb"/><rect x="680.7" y="327.0" width="76.4" height="15.0" class="fn"/><rect x="680.7" y="342.0" width="76.4" height="30.0" class="fs"/><text x="718.9" y="388" class="lbl" text-anchor="middle">강세 25% · 약세 50%</text><text x="718.9" y="404" class="lbl-m" text-anchor="middle">11/20–11/27 · 12건</text><text x="872.5" y="30" class="lbl-m" text-anchor="middle">반등과 FOMC</text><rect x="802.5" y="312.0" width="140.0" height="48.0" class="fb"/><rect x="802.5" y="360.0" width="140.0" height="12.0" class="fn"/><text x="872.5" y="388" class="lbl" text-anchor="middle">강세 80% · 약세 0%</text><text x="872.5" y="404" class="lbl-m" text-anchor="middle">11/28–12/13 · 5건</text><line x1="56" x2="984" y1="263.5" y2="263.5" class="grid" opacity=".6"/><text x="48" y="267.5" class="ax" text-anchor="end">3,400</text><line x1="56" x2="984" y1="206.8" y2="206.8" class="grid" opacity=".6"/><text x="48" y="210.8" class="ax" text-anchor="end">3,600</text><line x1="56" x2="984" y1="150.1" y2="150.1" class="grid" opacity=".6"/><text x="48" y="154.1" class="ax" text-anchor="end">3,800</text><line x1="56" x2="984" y1="93.4" y2="93.4" class="grid" opacity=".6"/><text x="48" y="97.4" class="ax" text-anchor="end">4,000</text><line x1="56" x2="984" y1="36.6" y2="36.6" class="grid" opacity=".6"/><text x="48" y="40.6" class="ax" text-anchor="end">4,200</text><text x="48" y="346.0" class="ax" text-anchor="end">심리</text><polyline points="56.0,43.1 78.1,62.8 100.2,45.1 122.3,42.0 144.4,48.0 166.5,52.9 188.6,50.8 210.7,76.2 232.8,91.1 254.9,82.5 277.0,72.2 299.0,78.7 321.1,84.5 343.2,122.0 365.3,102.0 387.4,110.3 409.5,72.7 431.6,61.2 453.7,72.1 475.8,60.9 497.9,84.8 520.0,93.2 542.1,125.9 564.2,125.6 586.3,135.1 608.4,131.9 630.5,166.6 652.6,182.6 674.7,230.8 696.8,192.2 718.9,217.6 741.0,225.0 763.0,195.6 785.1,188.2 807.2,199.0 829.3,184.3 851.4,158.3 873.5,154.8 895.6,154.4 917.7,150.9 939.8,149.6 961.9,165.5 984.0,166.1" class="px"/><line x1="210.7" x2="210.7" y1="69.0" y2="76.2" class="pinline"/><g class="pin"><circle cx="210.7" cy="60.0" r="9"/><text x="210.7" y="64.0" text-anchor="middle">1</text></g><line x1="343.2" x2="343.2" y1="51.0" y2="122.0" class="pinline"/><g class="pin"><circle cx="343.2" cy="42.0" r="9"/><text x="343.2" y="46.0" text-anchor="middle">2</text></g><line x1="409.5" x2="409.5" y1="69.0" y2="72.7" class="pinline"/><g class="pin"><circle cx="409.5" cy="60.0" r="9"/><text x="409.5" y="64.0" text-anchor="middle">3</text></g><line x1="542.1" x2="542.1" y1="51.0" y2="125.9" class="pinline"/><g class="pin"><circle cx="542.1" cy="42.0" r="9"/><text x="542.1" y="46.0" text-anchor="middle">4</text></g><line x1="674.7" x2="674.7" y1="69.0" y2="230.8" class="pinline"/><g class="pin"><circle cx="674.7" cy="60.0" r="9"/><text x="674.7" y="64.0" text-anchor="middle">5</text></g><line x1="741.0" x2="741.0" y1="51.0" y2="225.0" class="pinline"/><g class="pin"><circle cx="741.0" cy="42.0" r="9"/><text x="741.0" y="46.0" text-anchor="middle">6</text></g><line x1="939.8" x2="939.8" y1="69.0" y2="149.6" class="pinline"/><g class="pin"><circle cx="939.8" cy="60.0" r="9"/><text x="939.8" y="64.0" text-anchor="middle">7</text></g></svg></div>
+  <p class="figcap">기간별 표본: 10/13–10/29 17건 · 10/30–11/19 19건 · 11/20–11/27 12건 · 11/28–12/13 5건. 표본이 작아 방향만 보는 용도입니다.</p>
+</section>
+
+<section>
+  <div class="sh"><h2>심리 사이클에서 지금은 어디쯤인가</h2><p>11월 셋째 주 &quot;3,000 아래도 가능&quot;이라는 체념과 투매가 한 번 지나갔고, 지금은 차분히 사 모으는 글과 &#x27;첫 구입&#x27; 인증이 늘었습니다. 다만 FOMC 뒤 다시 밀리면서 &#x27;희망&#x27;으로 넘어갔다고 하기엔 이릅니다.</p></div>
+  <div class="fig wide cyc"><svg viewBox="0 0 1000 300" role="img" aria-label="투자 심리 사이클, 현재 위치: 낙담에서 희망으로 넘어가는 자리"><path d="M50.0,150.0 C66.7,143.7 116.7,126.3 150.0,112.0 C183.3,97.7 216.7,67.3 250.0,64.0 C283.3,60.7 316.7,82.0 350.0,92.0 C383.3,102.0 416.7,111.3 450.0,124.0 C483.3,136.7 516.7,152.7 550.0,168.0 C583.3,183.3 616.7,209.3 650.0,216.0 C683.3,222.7 716.7,215.3 750.0,208.0 C783.3,200.7 816.7,183.3 850.0,172.0 C883.3,160.7 933.3,145.3 950.0,140.0" class="curve"/><circle cx="50.0" cy="150.0" r="3.5" class="fn"/><text x="50.0" y="138.0" class="stage" text-anchor="middle">낙관</text><circle cx="150.0" cy="112.0" r="3.5" class="fn"/><text x="150.0" y="100.0" class="stage" text-anchor="middle">흥분</text><circle cx="250.0" cy="64.0" r="3.5" class="fn"/><text x="250.0" y="52.0" class="stage" text-anchor="middle">도취</text><circle cx="350.0" cy="92.0" r="3.5" class="fn"/><text x="350.0" y="80.0" class="stage" text-anchor="middle">불안</text><circle cx="450.0" cy="124.0" r="3.5" class="fn"/><text x="450.0" y="112.0" class="stage" text-anchor="middle">부정</text><circle cx="550.0" cy="168.0" r="3.5" class="fn"/><text x="550.0" y="192.0" class="stage" text-anchor="middle">공포</text><circle cx="650.0" cy="216.0" r="3.5" class="fn"/><text x="650.0" y="240.0" class="stage" text-anchor="middle">항복</text><circle cx="750.0" cy="208.0" r="3.5" class="fn"/><text x="750.0" y="232.0" class="stage" text-anchor="middle">낙담</text><circle cx="850.0" cy="172.0" r="3.5" class="fn"/><text x="850.0" y="196.0" class="stage" text-anchor="middle">희망</text><circle cx="950.0" cy="140.0" r="3.5" class="fn"/><text x="950.0" y="128.0" class="stage" text-anchor="middle">안도</text><circle cx="800.0" cy="191.5" r="22" class="halo"/><circle cx="800.0" cy="191.5" r="9" class="now"/><text x="774.0" y="165.5" class="nowlbl" text-anchor="end">지금 · 낙담에서 희망으로 넘어가는 자리</text></svg></div>
+  <div class="quotes"><blockquote><q>It’s possible it will dip below $3k without any black swan events just because it’s a snowball effect right now.</q><cite><a href="https://reddit.com/r/Gold/comments/1y1fl97/gold_is_already_37_off_its_high/19sxvb2jb1pxf/">u/octoreadit · r/Gold · 45점 · 11/20</a></cite></blockquote><blockquote><q>Buy gold and silver on a regular basis</q><cite><a href="https://reddit.com/r/Gold/comments/1y1fl97/gold_is_already_37_off_its_high/19sy1plg33hxg/">u/Stock_Run1386 · r/Gold · 22점 · 11/20</a></cite></blockquote><blockquote><q>It&#x27;s not revaluing gold, it&#x27;s devaluing the dollar.</q><cite><a href="https://www.youtube.com/watch?v=a7DbdpkY_Gg">@gphx · George Gammon 영상 댓글 · 좋아요 409 · 11/11</a></cite></blockquote></div>
+</section>
+
+<section>
+  <div class="sh"><h2>무슨 일이 있었나</h2><p>사건마다 가격이 어떻게 움직였고, 커뮤니티가 어떻게 반응했는지입니다.</p></div>
+  <div class="tl"><div class="ev"><span class="no">1</span><span class="dt">10/22</span><div class="tx"><b>하루 -2.6%, 6~7월 지지 구간 아래로</b><span>시장 · 거래량이 평균의 두 배</span><span>여론 · &quot;무슨 일이냐&quot;는 질문 글이 쏟아짐 (중립 41%)</span></div></div><div class="ev"><span class="no">2</span><span class="dt">10/30</span><div class="tx"><b>선물 3,879, 1년 최저. 중동 긴장에도 하락</b><span>시장 · 안전자산인데 왜 안 오르나라는 의문</span><span>여론 · &quot;더 떨어져라, 더 사겠다&quot; 글이 468점</span></div></div><div class="ev"><span class="no">3</span><span class="dt">11/4</span><div class="tx"><b>중간선거 뒤 달러 약세, 하루 +3.4%</b><span>시장 · 8월 이후 가장 큰 하루 상승</span><span>여론 · &quot;조정 끝, 신고가 간다&quot;는 글은 55점에 그침</span></div></div><div class="ev"><span class="no">4</span><span class="dt">11/12</span><div class="tx"><b>10월 CPI +0.4%, 12월 인상 확률 89%로</b><span>시장 · 하루 -2.8%, 달러 19개월 최고</span><span>여론 · &quot;새 1년 최저&quot; 글 689점, 냉소 섞인 반응</span></div></div><div class="ev"><span class="no">5</span><span class="dt">11/20</span><div class="tx"><b>나스닥 -5.3%, 현금 마련용 투매</b><span>시장 · 선물 한 주 -9.5%, 3,515</span><span>여론 · &quot;3,000 아래도 가능&quot; 댓글이 가장 많은 공감 — 약세 50%로 정점</span></div></div><div class="ev"><span class="no">6</span><span class="dt">11/25</span><div class="tx"><b>선물 장중 3,425, 아래꼬리 긴 봉</b><span>시장 · 이후 2주 연속 반등</span><span>여론 · &quot;첫 금 샀다&quot; 인증 글이 다시 늘어남</span></div></div><div class="ev"><span class="no">7</span><span class="dt">12/9</span><div class="tx"><b>연준 0.25%p 인상, 2027년 세 번 더 시사 (중앙값 4.60%)</b><span>시장 · 발표 직후 3,850대 급등 후 다음 날 3,690대까지 반락</span><span>여론 · Texas 주정부 금 5억 달러어치 구입 소식에 관심 (12/11)</span></div></div></div>
+</section>
+
+<section>
+  <div class="sh"><h2>양쪽 이야기</h2><p>오를 것으로 보는 쪽과 내릴 것으로 보는 쪽의 근거입니다. 각 근거 아래에 어느 쪽이 맞는지 드러낼 지표를 적었습니다.</p></div>
+  <div class="sides">
+    <div class="side"><h3 class="b">오를 것으로 보는 이유</h3><div class="arg"><b>은행들은 1년 뒤를 여전히 높게 본다</b><p>Goldman 4,650, UBS 5,000, Morgan Stanley 5,250. 두 번 낮춘 뒤에도 지금보다 25% 이상 위입니다. <a href="https://www.investing.com/news/commodities-news/golds-rebound-what-the-data-says-ahead-of-the-december-fomc-93CH-5059013">Investing.com</a></p><span class="w">은행들의 추가 하향 여부</span></div><div class="arg"><b>사들이는 주체가 바뀌지 않았다</b><p>중앙은행 3분기 321톤, 12월 Texas 주정부 5억 달러어치. 개인 커뮤니티에도 &#x27;첫 구입&#x27; 글이 다시 늘었습니다. <a href="https://www.reddit.com/r/Gold/">r/Gold</a></p><span class="w">World Gold Council 4분기 중앙은행 수요 (1월 말)</span></div><div class="arg"><b>큰손 돈은 아직 롱</b><p>선물 투기 자금 롱 83%, 옵션은 콜 거래가 풋의 2.3배. <a href="https://publicreporting.cftc.gov/">CFTC</a></p><span class="w">투기 자금 순롱이 9만 계약 아래로 줄어드는지</span></div></div>
+    <div class="side"><h3 class="r">내릴 것으로 보는 이유</h3><div class="arg"><b>연준이 아직 멈추지 않는다</b><p>12/9 인상에 이어 2027년 세 번 더 시사. 이자 없는 금에는 금리가 오를수록 부담입니다. <a href="https://www.forbes.com/sites/conormurray/2026/12/09/fed-dashes-hopes-of-gold-rally-after-signaling-more-interest-rate-hikes/">Forbes</a></p><span class="w">1월 FOMC 인상 확률, 10년물 금리</span></div><div class="arg"><b>달러가 21개월 최고</b><p>달러지수 105.5, 1년 중 99% 위치. 달러로 매겨지는 금에는 역풍입니다. <a href="https://www.scrapmonster.com/news/gold/gold-retreats-after-fed-decision-as-dollar-strengthens-2026-12-11/100688">Scrap Monster</a></p><span class="w">달러지수가 104 아래로 내려오는지</span></div><div class="arg"><b>World Gold Council도 하락 시나리오를 냈다</b><p>금리가 더 오르면 2027년 금이 15% 더 빠질 수 있다는 분석. 금은 요즘 주식과 같이 움직여 증시 급락 때 함께 팔립니다. <a href="https://thenationalnews.com/business/markets/2026/12/10/gold-prices-2027-interest-rates-world-gold-council">The National</a></p><span class="w">S&amp;P500이 11/20 저점을 지키는지</span></div></div>
+  </div>
+</section>
+
+
+
+<section>
+  <div class="sh"><h2>캔들 교실</h2><p>최근 36거래일 일봉(선물)에서 교재(차트불꽃기 노트)에 나오는 모양이 실제로 나온 자리만 골랐습니다. 왼쪽 작은 그림은 교재의 이상적인 모양입니다.</p></div>
+  <div class="fig wide cnd"><svg viewBox="0 0 1000 330" role="img" aria-label="최근 36거래일 금 선물 일봉과 교재 패턴 위치"><line x1="56" x2="984" y1="289.6" y2="289.6" class="grid" opacity=".6"/><text x="48" y="293.6" class="ax" text-anchor="end">3,400</text><line x1="56" x2="984" y1="222.9" y2="222.9" class="grid" opacity=".6"/><text x="48" y="226.9" class="ax" text-anchor="end">3,600</text><line x1="56" x2="984" y1="156.2" y2="156.2" class="grid" opacity=".6"/><text x="48" y="160.2" class="ax" text-anchor="end">3,800</text><line x1="56" x2="984" y1="89.6" y2="89.6" class="grid" opacity=".6"/><text x="48" y="93.6" class="ax" text-anchor="end">4,000</text><line x1="56" x2="984" y1="22.9" y2="22.9" class="grid" opacity=".6"/><text x="48" y="26.9" class="ax" text-anchor="end">4,200</text><rect x="668.2" y="218.6" width="38.7" height="70.6" rx="4" class="hl"/><text x="687.6" y="212.6" class="hln" text-anchor="middle">1</text><rect x="797.1" y="147.0" width="38.7" height="62.9" rx="4" class="hl"/><text x="816.4" y="141.0" class="hln" text-anchor="middle">2</text><rect x="926.0" y="125.9" width="38.7" height="70.7" rx="4" class="hl"/><text x="945.3" y="119.9" class="hln" text-anchor="middle">3</text><polyline points="68.9,32.6 94.7,37.8 120.4,40.0 146.2,41.7 172.0,44.0 197.8,46.8 223.6,51.2 249.3,54.3 275.1,58.4 300.9,59.6 326.7,60.3 352.4,62.7 378.2,63.9 404.0,66.4 429.8,68.2 455.6,72.9 481.3,77.8 507.1,82.9 532.9,87.6 558.7,94.4 584.4,100.6 610.2,108.9 636.0,115.3 661.8,123.9 687.6,132.5 713.3,139.0 739.1,142.9 764.9,148.6 790.7,152.9 816.4,158.0 842.2,163.5 868.0,168.3 893.8,173.6 919.6,177.4 945.3,181.6 971.1,184.0" class="ma"/><line x1="68.9" x2="68.9" y1="34.8" y2="77.3" class="wick"/><rect x="60.6" y="36.6" width="16.5" height="32.9" class="dn"/><text x="68.9" y="318" class="ax" text-anchor="middle">10/22</text><line x1="94.7" x2="94.7" y1="72.8" y2="93.2" class="wick"/><rect x="86.4" y="75.5" width="16.5" height="11.4" class="dn"/><line x1="120.4" x2="120.4" y1="74.9" y2="92.6" class="wick"/><rect x="112.2" y="76.8" width="16.5" height="8.7" class="up"/><line x1="146.2" x2="146.2" y1="63.1" y2="89.0" class="wick"/><rect x="138.0" y="64.7" width="16.5" height="13.9" class="up"/><line x1="172.0" x2="172.0" y1="57.2" y2="77.3" class="wick"/><rect x="163.8" y="65.0" width="16.5" height="7.3" class="dn"/><line x1="197.8" x2="197.8" y1="62.3" y2="84.1" class="wick"/><rect x="189.5" y="62.4" width="16.5" height="16.7" class="dn"/><text x="197.8" y="318" class="ax" text-anchor="middle">10/29</text><line x1="223.6" x2="223.6" y1="76.8" y2="129.8" class="wick"/><rect x="215.3" y="78.4" width="16.5" height="44.9" class="dn"/><line x1="249.3" x2="249.3" y1="96.0" y2="126.6" class="wick"/><rect x="241.1" y="99.7" width="16.5" height="26.5" class="up"/><line x1="275.1" x2="275.1" y1="95.7" y2="121.5" class="wick"/><rect x="266.9" y="102.7" width="16.5" height="6.7" class="dn"/><line x1="300.9" x2="300.9" y1="62.5" y2="113.5" class="wick"/><rect x="292.6" y="65.2" width="16.5" height="44.1" class="up"/><line x1="326.7" x2="326.7" y1="37.6" y2="67.2" class="wick"/><rect x="318.4" y="51.7" width="16.5" height="12.7" class="up"/><text x="326.7" y="318" class="ax" text-anchor="middle">11/5</text><line x1="352.4" x2="352.4" y1="50.8" y2="77.9" class="wick"/><rect x="344.2" y="56.7" width="16.5" height="7.9" class="dn"/><line x1="378.2" x2="378.2" y1="37.0" y2="68.7" class="wick"/><rect x="370.0" y="51.4" width="16.5" height="13.4" class="up"/><line x1="404.0" x2="404.0" y1="37.5" y2="82.6" class="wick"/><rect x="395.8" y="39.9" width="16.5" height="39.6" class="dn"/><line x1="429.8" x2="429.8" y1="64.7" y2="93.0" class="wick"/><rect x="421.5" y="75.0" width="16.5" height="14.4" class="dn"/><line x1="455.6" x2="455.6" y1="87.6" y2="137.3" class="wick"/><rect x="447.3" y="91.6" width="16.5" height="36.2" class="dn"/><text x="455.6" y="318" class="ax" text-anchor="middle">11/12</text><line x1="481.3" x2="481.3" y1="113.8" y2="132.5" class="wick"/><rect x="473.1" y="127.5" width="16.5" height="1.2" class="up"/><line x1="507.1" x2="507.1" y1="121.5" y2="144.5" class="wick"/><rect x="498.9" y="133.0" width="16.5" height="5.6" class="dn"/><line x1="532.9" x2="532.9" y1="124.9" y2="143.2" class="wick"/><rect x="524.6" y="134.8" width="16.5" height="1.6" class="up"/><line x1="558.7" x2="558.7" y1="136.5" y2="182.3" class="wick"/><rect x="550.4" y="137.8" width="16.5" height="37.8" class="dn"/><line x1="584.4" x2="584.4" y1="169.8" y2="216.1" class="wick"/><rect x="576.2" y="179.5" width="16.5" height="14.9" class="dn"/><text x="584.4" y="318" class="ax" text-anchor="middle">11/19</text><line x1="610.2" x2="610.2" y1="210.2" y2="255.3" class="wick"/><rect x="602.0" y="211.7" width="16.5" height="39.5" class="dn"/><line x1="636.0" x2="636.0" y1="192.6" y2="238.8" class="wick"/><rect x="627.8" y="205.8" width="16.5" height="27.0" class="up"/><line x1="661.8" x2="661.8" y1="197.4" y2="241.1" class="wick"/><rect x="653.5" y="210.8" width="16.5" height="24.8" class="dn"/><line x1="687.6" x2="687.6" y1="226.6" y2="281.2" class="wick"/><rect x="679.3" y="236.5" width="16.5" height="7.8" class="dn"/><line x1="713.3" x2="713.3" y1="195.1" y2="239.6" class="wick"/><rect x="705.1" y="209.7" width="16.5" height="16.4" class="up"/><text x="713.3" y="318" class="ax" text-anchor="middle">11/27</text><line x1="739.1" x2="739.1" y1="179.2" y2="211.4" class="wick"/><rect x="730.9" y="194.9" width="16.5" height="6.1" class="dn"/><line x1="764.9" x2="764.9" y1="188.2" y2="218.6" class="wick"/><rect x="756.6" y="205.3" width="16.5" height="8.4" class="dn"/><line x1="790.7" x2="790.7" y1="187.6" y2="224.7" class="wick"/><rect x="782.4" y="196.4" width="16.5" height="15.5" class="up"/><line x1="816.4" x2="816.4" y1="155.0" y2="202.0" class="wick"/><rect x="808.2" y="166.0" width="16.5" height="27.9" class="up"/><line x1="842.2" x2="842.2" y1="149.0" y2="205.1" class="wick"/><rect x="834.0" y="161.8" width="16.5" height="8.1" class="up"/><text x="842.2" y="318" class="ax" text-anchor="middle">12/4</text><line x1="868.0" x2="868.0" y1="140.3" y2="165.7" class="wick"/><rect x="859.8" y="147.7" width="16.5" height="13.6" class="dn"/><line x1="893.8" x2="893.8" y1="147.5" y2="163.3" class="wick"/><rect x="885.5" y="154.5" width="16.5" height="2.7" class="dn"/><line x1="919.6" x2="919.6" y1="129.2" y2="176.3" class="wick"/><rect x="911.3" y="155.6" width="16.5" height="5.9" class="up"/><line x1="945.3" x2="945.3" y1="133.9" y2="188.6" class="wick"/><rect x="937.1" y="137.0" width="16.5" height="37.3" class="dn"/><line x1="971.1" x2="971.1" y1="168.6" y2="202.2" class="wick"/><rect x="962.9" y="175.0" width="16.5" height="12.9" class="up"/><text x="971.1" y="318" class="ax" text-anchor="middle">12/11</text><text x="72.9" y="24.6" class="lbl-m">20일선</text></svg></div>
+  <div class="lessons"><div class="lesson"><svg class="sch" viewBox="0 0 120 130" role="img" aria-label="교재의 이상적인 캔들 모양"><polyline points="8,20 30,45 52,70" class="ghost"/><line x1="78" x2="78" y1="26" y2="112" class="wick"/><rect x="69.0" y="28" width="18" height="6" class="up"/></svg><div style="display:grid;gap:6px"><h3><span class="no">1 · 11/25</span>해머형</h3><p class="f">선물 저가 3,425, 종가 3,536. 아래꼬리 111달러가 몸통 24달러의 네 배가 넘습니다.</p><p class="bk">교재는 급락 뒤 20일선 아래나 60일선 부근에서 나온 해머를 &#x27;하락이 멈추는 신호&#x27;로 해석하고, 다음 날 전일 종가 위에서 유지되는지를 확인 조건으로 봅니다. 실제로 다음 거래일(11/27) 종가 3,640으로 전일 종가 위였습니다.</p></div></div><div class="lesson"><svg class="sch" viewBox="0 0 120 130" role="img" aria-label="교재의 이상적인 캔들 모양"><line x1="34" x2="34" y1="76" y2="96" class="wick"/><rect x="27.0" y="80" width="14" height="6" class="dn"/><line x1="74" x2="74" y1="22" y2="108" class="wick"/><rect x="63.0" y="30" width="22" height="74" class="up"/></svg><div style="display:grid;gap:6px"><h3><span class="no">2 · 12/3</span>바닥권 장대양봉</h3><p class="f">시가 3,687, 종가 3,771. 120일선 아래에서 거래량 217천 계약(20일 평균 194천).</p><p class="bk">교재는 120일선 아래에서 대량 거래와 함께 나온 장대양봉의 시가·종가를 &#x27;기준선&#x27;으로 삼아, 이후 가격이 이 선 위에 머무는지를 봅니다. 12/11 종가 3,744는 시가 기준선(3,687)과 종가 기준선(3,771) 사이에 있습니다.</p></div></div><div class="lesson"><svg class="sch" viewBox="0 0 120 130" role="img" aria-label="교재의 이상적인 캔들 모양"><line x1="40" x2="40" y1="56" y2="76" class="wick"/><rect x="33.0" y="50" width="14" height="14" class="up"/><line x1="78" x2="78" y1="32" y2="102" class="wick"/><rect x="66.0" y="40" width="24" height="50" class="dn"/></svg><div style="display:grid;gap:6px"><h3><span class="no">3 · 12/10</span>하락장악형</h3><p class="f">FOMC 다음 날, 시가 3,858에서 종가 3,746. 전날 몸통(3,784~3,802)을 통째로 덮었습니다.</p><p class="bk">교재는 고가권의 하락장악형을 하락 반전 신호로, 횡보·바닥권에서는 추가 하락 신호로 해석합니다. 반등 구간 위쪽에서 나왔기 때문에 교재 기준으로는 &#x27;반등의 힘이 약해졌다&#x27;는 쪽에 가깝습니다.</p></div></div></div>
+</section>
+
+<section>
+  <div class="sh"><h2>시장 분위기를 말로</h2><p>시장 전체는 후기 사이클의 수축 국면입니다. 신용이 조여지고, 투자자들은 방어주로 옮기고, 연준은 물가 때문에 둔화 속에서도 금리를 올리고 있습니다.</p></div>
+  <div class="drivers"><div class="drv"><div class="hd"><b>달러지수</b><span class="num">105.5</span></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="최근 90거래일 추이"><polyline points="4.0,47.0 7.3,49.7 10.6,48.2 13.8,48.1 17.1,46.7 20.4,47.0 23.7,49.2 27.0,49.4 30.2,49.4 33.5,55.5 36.8,55.0 40.1,55.8 43.4,54.3 46.7,54.9 49.9,53.0 53.2,53.1 56.5,49.0 59.8,51.0 63.1,49.2 66.3,50.0 69.6,54.3 72.9,53.1 76.2,55.5 79.5,56.0 82.7,53.6 86.0,53.4 89.3,50.8 92.6,49.4 95.9,44.4 99.1,45.1 102.4,45.1 105.7,43.5 109.0,42.2 112.3,38.4 115.6,37.0 118.8,39.4 122.1,37.7 125.4,36.4 128.7,35.8 132.0,30.9 135.2,32.2 138.5,30.4 141.8,32.9 145.1,29.8 148.4,30.6 151.6,30.1 154.9,27.3 158.2,30.3 161.5,27.5 164.8,31.7 168.0,32.9 171.3,31.8 174.6,33.7 177.9,33.3 181.2,34.6 184.4,33.1 187.7,32.0 191.0,29.2 194.3,30.2 197.6,31.4 200.9,32.6 204.1,33.5 207.4,32.6 210.7,35.4 214.0,35.0 217.3,29.4 220.5,34.3 223.8,29.9 227.1,24.8 230.4,22.8 233.7,21.0 236.9,20.0 240.2,20.4 243.5,17.6 246.8,17.3 250.1,18.0 253.3,14.2 256.6,18.0 259.9,19.1 263.2,16.5 266.5,13.6 269.8,11.2 273.0,10.3 276.3,8.7 279.6,9.8 282.9,11.8 286.2,11.0 289.4,11.7 292.7,4.0 296.0,5.2" class="sp" vector-effect="non-scaling-stroke"/><circle cx="296.0" cy="5.2" r="3" class="spd"/></svg><span class="tag r">금에 불리</span><p>21개월 최고. 달러가 강할수록 금값은 눌립니다. 다만 최근 60일 상관은 약해졌습니다.</p></div><div class="drv"><div class="hd"><b>미 10년물 금리 (%)</b><span class="num">4.88</span></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="최근 90거래일 추이"><polyline points="4.0,53.6 7.3,54.4 10.6,51.4 13.8,52.5 17.1,52.7 20.4,55.8 23.7,51.6 27.0,49.4 30.2,50.8 33.5,54.9 36.8,51.6 40.1,48.3 43.4,51.0 46.7,56.0 49.9,54.1 53.2,53.4 56.5,49.7 59.8,46.8 63.1,43.9 66.3,43.9 69.6,46.5 72.9,44.8 76.2,43.1 79.5,40.7 82.7,32.4 86.0,30.0 89.3,31.1 92.6,28.4 95.9,27.6 99.1,32.2 102.4,28.2 105.7,30.9 109.0,30.5 112.3,19.2 115.6,15.5 118.8,13.8 122.1,9.5 125.4,8.3 128.7,5.4 132.0,9.7 135.2,6.6 138.5,4.0 141.8,7.2 145.1,6.6 148.4,10.2 151.6,9.2 154.9,9.5 158.2,11.3 161.5,13.4 164.8,21.2 168.0,20.5 171.3,17.5 174.6,19.0 177.9,16.8 181.2,31.7 184.4,29.0 187.7,29.1 191.0,28.6 194.3,24.6 197.6,28.9 200.9,33.6 204.1,36.3 207.4,31.8 210.7,36.3 214.0,40.7 217.3,39.0 220.5,38.6 223.8,29.4 227.1,28.2 230.4,20.1 233.7,16.1 236.9,18.7 240.2,20.1 243.5,23.0 246.8,24.0 250.1,34.9 253.3,34.4 256.6,35.5 259.9,39.8 263.2,33.0 266.5,34.0 269.8,23.9 273.0,22.2 276.3,22.2 279.6,26.4 282.9,27.8 286.2,27.8 289.4,32.9 292.7,33.6 296.0,37.1" class="sp" vector-effect="non-scaling-stroke"/><circle cx="296.0" cy="37.1" r="3" class="spd"/></svg><span class="tag b">금에 조금 덜 불리</span><p>11월 중순 5.15%에서 내려왔습니다. FOMC 뒤에도 더 오르지 않은 건 금에 숨 쉴 틈입니다.</p></div><div class="drv"><div class="hd"><b>S&amp;P500 ETF</b><span class="num">705</span></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="최근 90거래일 추이"><polyline points="4.0,11.2 7.3,8.5 10.6,8.6 13.8,10.1 17.1,9.0 20.4,5.8 23.7,6.7 27.0,8.9 30.2,11.9 33.5,11.0 36.8,14.7 40.1,12.9 43.4,14.2 46.7,12.8 49.9,12.7 53.2,9.8 56.5,10.8 59.8,12.1 63.1,15.2 66.3,13.2 69.6,8.6 72.9,10.3 76.2,12.8 79.5,14.8 82.7,17.5 86.0,13.7 89.3,15.7 92.6,17.7 95.9,19.7 99.1,14.7 102.4,14.1 105.7,7.3 109.0,7.3 112.3,10.6 115.6,10.9 118.8,8.5 122.1,11.9 125.4,12.7 128.7,13.6 132.0,12.8 135.2,9.5 138.5,6.5 141.8,4.0 145.1,5.1 148.4,7.0 151.6,4.3 154.9,4.6 158.2,4.6 161.5,9.5 164.8,8.3 168.0,13.2 171.3,11.3 174.6,9.8 177.9,7.5 181.2,12.8 184.4,15.1 187.7,12.0 191.0,9.5 194.3,7.9 197.6,9.7 200.9,17.6 204.1,19.7 207.4,18.4 210.7,11.2 214.0,30.8 217.3,29.5 220.5,19.4 223.8,21.0 227.1,15.2 230.4,16.8 233.7,18.4 236.9,26.8 240.2,31.2 243.5,32.5 246.8,40.8 250.1,56.0 253.3,37.1 256.6,39.1 259.9,40.3 263.2,33.6 266.5,30.9 269.8,27.3 273.0,27.4 276.3,27.2 279.6,33.7 282.9,37.8 286.2,35.9 289.4,35.6 292.7,48.0 296.0,47.0" class="sp" vector-effect="non-scaling-stroke"/><circle cx="296.0" cy="47.0" r="3" class="spd"/></svg><span class="tag r">금에 불리</span><p>한 달 -7.2%. 요즘 금은 주식과 상관 0.5로 같이 움직여, 증시가 흔들리면 현금 마련용으로 함께 팔립니다.</p></div></div>
+</section>
+
+<section>
+  <div class="sh"><h2>앞으로의 일정</h2><p>다음 몇 주 동안 심리를 바꿀 수 있는 일들입니다.</p></div>
+  <div class="cal"><div><span class="d">12/15 (화)</span><span class="e"><b>11월 생산자물가(PPI)</b><span>물가가 다시 뜨거우면 1월 인상 확률이 오릅니다</span></span><span class="s">일정 미확정</span></div><div><span class="d">12/16 (수)</span><span class="e"><b>11월 소매판매</b><span>소비가 강하면 금리 경로 상향</span></span><span class="s">일정 미확정</span></div><div><span class="d">12/18 (금)</span><span class="e"><b>CFTC 투기 자금 보고서 · GLD 월간 옵션 만기</b><span>큰손이 숏을 더 늘렸는지 확인</span></span><span class="s">매주 금요일</span></div><div><span class="d">12월 말</span><span class="e"><b>연말 휴장·얇은 거래</b><span>작은 주문에도 가격이 크게 흔들릴 수 있음</span></span><span class="s"></span></div><div><span class="d">1/13 (수)</span><span class="e"><b>12월 소비자물가(CPI)</b><span>1월 FOMC 직전 가장 큰 물가 지표</span></span><span class="s">일정 미확정</span></div><div><span class="d">1/27~28</span><span class="e"><b>1월 FOMC</b><span>추가 인상 여부 — 시장은 약 72%로 봤음(11월 말 기준)</span></span><span class="s">일정 미확정</span></div></div>
+</section>
+
+</div></main>
+
+<footer><div class="in"><p>가격: 현물 3,732는 12/11 뉴욕 마감 보도 기준(GoldPrice.com, Kitco 3,727). 차트와 캔들은 COMEX 금 선물 연속물(GC=F, 현재 2월물, yfinance)이라 현물과 날마다 ±10~40달러 차이가 납니다.</p><p>개인 투자자 분류: last30days로 2026-10-08~12-13 사이 네 번(11/7, 11/14, 12/6, 12/13) 수집한 r/Gold 글·댓글을 Claude가 하나씩 읽고 나눴습니다. 금을 긍정적으로 보거나 사들이는 쪽은 강세, 더 떨어질 것으로 보거나 부정적인 쪽은 약세, 질문·설명·관망은 중립입니다. 가격과 무관한 글(수집품 자랑, 사기 경고 등) 15건과 농담 댓글은 뺐습니다. 표본이 작아(구간당 5~19건) 방향을 보는 용도로만 쓰세요.</p><p>12/13 수집에서 Reddit 일반 검색은 차단(403)됐고 YouTube는 yt-dlp 오류로 실패해, 유튜브 진행자 톤은 11/7~12/6 수집분 16편으로 계산했습니다. X·TikTok·Instagram은 빠졌습니다.</p><p>전문가: 은행 전망은 Investing.com, currencyrecap.com, onlinegold.org 등 2차 모음 기사 기준이며 은행 원문은 확인하지 못했습니다. 단기 코멘트는 Forbes, FinScans, Scrap Monster, The National, Business Standard 보도를 나눴습니다.</p><p>실제 돈: CFTC Disaggregated COT(Managed Money, 매주 화요일 기준, 금요일 공개). 옵션은 yfinance GLD 12/14~12/17 만기 거래량·미결제약정. 콜 거래가 곧 상승 예상이라는 뜻은 아닙니다(헤지 등).</p><p>캔들 해석은 notes/chart_bulkkotgi_notes.md(한국 주식 일봉 교재)를 금 선물에 옮겨 적은 것입니다. 이 리포트는 시장 심리를 정리한 자료이며 어떤 거래도 권하지 않습니다.</p></div></footer>

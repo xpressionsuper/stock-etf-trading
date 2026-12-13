@@ -1,0 +1,249 @@
+<title>{{TITLE}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* VOICE: 신문 그래픽 데스크의 시장 심리 지면 — 차분하고 정확하게, 행동 지시 없이
+   IDEA: 여론조사 결과표 — 누가 어느 쪽에 몇 % 서 있는지를 한눈에
+   PICTURE: 첫 화면의 큰 심리 온도계 막대, 이어지는 층별 비율 막대
+   COLOUR: 흰 종이 위 잉크, 강세 초록·약세 붉은 흙빛·중립 회색은 의미 색, 강조는 깊은 청록 하나
+   TYPE: 제목 Nanum Myeongjo, 본문 IBM Plex Sans KR, 숫자 IBM Plex Mono
+   LAYOUT: 한 단 기사 흐름(최대 1080px), 표·그림은 전폭, 폰에서는 한 줄씩 쌓임 */
+:root{
+  --bg:#fbfaf7; --paper:#ffffff; --sunk:#f0eee8; --ink:#16191d; --muted:#5b6068; --line:#dedad1;
+  --accent:#0f5a63; --bull:#1d7a4a; --bear:#b4432b; --neu:#6b6c66; --on:#ffffff;
+  --bull-t:rgba(29,122,74,.12); --bear-t:rgba(180,67,43,.11); --accent-t:rgba(15,90,99,.09);
+  --display:"Nanum Myeongjo","Batang",serif; --sans:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111315; --paper:#181b1e; --sunk:#202428; --ink:#ebe9e4; --muted:#a3a7ad; --line:#2e3338;
+  --accent:#5fb3bc; --bull:#5cc48a; --bear:#ec8a71; --neu:#8a8e93; --on:#0f1113;
+  --bull-t:rgba(92,196,138,.14); --bear-t:rgba(236,138,113,.14); --accent-t:rgba(95,179,188,.12); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111315; --paper:#181b1e; --sunk:#202428; --ink:#ebe9e4; --muted:#a3a7ad; --line:#2e3338;
+  --accent:#5fb3bc; --bull:#5cc48a; --bear:#ec8a71; --neu:#8a8e93; --on:#0f1113;
+  --bull-t:rgba(92,196,138,.14); --bear-t:rgba(236,138,113,.14); --accent-t:rgba(95,179,188,.12); color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+a{color:var(--accent)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.b{color:var(--bull)}.r{color:var(--bear)}.m{color:var(--muted)}
+
+/* 첫 화면 */
+.top .in{padding-block:44px 36px;display:grid;gap:22px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.top h1{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.2;max-width:24ch}
+.lede{font-size:1.06rem;max-width:66ch}
+.thermo{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px}
+.thermo .cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:.92rem}
+.thermo .cap b{font-family:var(--display);font-size:1.15rem}
+.big{display:flex;height:64px;border-radius:8px;overflow:hidden;font-family:var(--mono);font-weight:600;font-size:1.15rem}
+.big>div{display:flex;align-items:center;justify-content:center;color:var(--on);min-width:0}
+.big .sb{background:var(--bull)}.big .sn{background:var(--neu)}.big .ss{background:var(--bear)}
+.ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.how{font-size:.82rem;color:var(--muted)}
+.price{font-size:.9rem;color:var(--muted)}.price b{font-family:var(--mono);color:var(--ink);font-size:1.05rem}
+
+/* 섹션 */
+main .in{display:grid;gap:64px;padding-block:24px 72px}
+section{display:grid;gap:20px;min-width:0}
+.sh{display:grid;gap:6px;max-width:70ch}
+.sh h2{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,2.6vw,1.85rem);line-height:1.3}
+.sh p{color:var(--muted)}
+
+/* 층별 막대 */
+.layers{display:grid;border-top:1px solid var(--line)}
+.lyr{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.lyr .nm b{display:block;font-size:1rem}
+.lyr .nm span{font-size:.8rem;color:var(--muted)}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;font-family:var(--mono);font-size:.82rem;font-weight:600}
+.bar>div{display:flex;align-items:center;padding-inline:8px;color:var(--on);min-width:0;white-space:nowrap;overflow:hidden}
+.bar .sb{background:var(--bull)}.bar .sn{background:var(--neu)}.bar .ss{background:var(--bear)}
+.lyr .rd{grid-column:2;font-size:.9rem;color:var(--muted)}
+.lyr .cnt{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.lyr .viz{display:grid;gap:6px}
+.excl{font-size:.86rem;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.callout{background:var(--accent-t);border-radius:12px;padding:22px 24px;display:grid;gap:12px}
+.callout h3{font-family:var(--display);font-size:1.25rem;color:var(--accent)}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto}
+.fig.wide svg{min-width:640px}
+.figcap{font-size:.84rem;color:var(--muted)}
+svg text{font-family:var(--sans)}
+.ax{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.grid{stroke:var(--line)}
+.px{fill:none;stroke:var(--ink);stroke-width:2}
+.pin circle{fill:var(--accent)}.pin text{fill:var(--on);font-family:var(--mono);font-size:11px;font-weight:600}
+.pinline{stroke:var(--accent);stroke-dasharray:2 3}
+.band{fill:var(--sunk)}
+.lbl{fill:var(--ink);font-size:12px}.lbl-m{fill:var(--muted);font-size:11px}
+.fb{fill:var(--bull)}.fn{fill:var(--neu)}.fs{fill:var(--bear)}
+
+/* 사이클 */
+.cyc path.curve{fill:none;stroke:var(--muted);stroke-width:2}
+.cyc .stage{fill:var(--muted);font-size:12px}
+.cyc .now{fill:var(--accent)}
+.cyc .halo{fill:var(--accent-t)}
+.cyc .nowlbl{fill:var(--accent);font-size:13px;font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quotes blockquote{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;align-content:space-between}
+.quotes q{font-size:.93rem;line-height:1.55;quotes:"“" "”"}
+.quotes cite{font-style:normal;font-size:.78rem;color:var(--muted)}
+.quotes cite a{color:var(--muted)}
+
+/* 타임라인 */
+.tl{display:grid;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:2.2em 4.2em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.ev .no{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on);font-family:var(--mono);font-size:.8rem;font-weight:600;display:grid;place-items:center;margin-top:2px}
+.ev .dt{font-family:var(--mono);font-size:.9rem;color:var(--muted);padding-top:1px}
+.ev .tx{display:grid;gap:3px}
+.ev .tx b{font-weight:600}
+.ev .tx span{font-size:.9rem;color:var(--muted)}
+
+/* 양쪽 이야기 */
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.side{display:grid;gap:14px;align-content:start}
+.side h3{font-family:var(--display);font-size:1.15rem}
+.arg{display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
+.arg b{font-size:.98rem}
+.arg p{font-size:.92rem;color:var(--muted)}
+.arg .w{font-size:.84rem;color:var(--ink)}
+.arg .w::before{content:"지켜볼 것 · ";color:var(--muted)}
+
+/* 캔들 교실 */
+.cnd .wick{stroke:var(--muted);stroke-width:1.2}
+.cnd .up{fill:var(--paper);stroke:var(--bull);stroke-width:1.4}
+.cnd .dn{fill:var(--bear);stroke:var(--bear);stroke-width:1.4}
+.cnd .hl{fill:var(--accent-t);stroke:var(--accent);stroke-dasharray:3 3}
+.cnd .hln{fill:var(--accent);font-family:var(--mono);font-size:12px;font-weight:600}
+.cnd .ma{fill:none;stroke:var(--accent);stroke-width:1.3;opacity:.7}
+.lessons{display:grid;gap:14px}
+.lesson{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;align-items:start}
+.lesson svg{width:120px;height:auto;display:block}
+.lesson h3{font-size:1.02rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lesson h3 .no{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.lesson .f{font-size:.9rem}
+.lesson .bk{font-size:.9rem;color:var(--muted)}
+.lesson .bk::before{content:"교재 해석 · ";color:var(--accent);font-weight:600}
+.sch .wick{stroke:var(--ink);stroke-width:2}
+.sch .up{fill:var(--paper);stroke:var(--bull);stroke-width:2}
+.sch .dn{fill:var(--bear);stroke:var(--bear);stroke-width:2}
+.sch .ghost{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+
+/* 분위기 */
+.drivers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.drv{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.drv .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.drv .hd b{font-size:.95rem}
+.drv .hd .num{font-size:1.1rem}
+.drv svg{width:100%;height:60px;display:block}
+.drv .sp{fill:none;stroke:var(--ink);stroke-width:1.6}
+.drv .spd{fill:var(--ink)}
+.drv .tag{font-size:.78rem;font-weight:600}
+.drv p{font-size:.88rem;color:var(--muted)}
+
+/* 일정 */
+.cal{display:grid;border-top:1px solid var(--line)}
+.cal>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cal .d{font-family:var(--mono);font-size:.9rem}
+.cal .e b{font-weight:600}.cal .e span{display:block;font-size:.88rem;color:var(--muted)}
+.cal .s{font-size:.76rem;color:var(--muted);white-space:nowrap}
+
+footer{border-top:1px solid var(--line)}
+footer .in{padding-block:26px 40px;display:grid;gap:8px;font-size:.82rem;color:var(--muted)}
+footer p{max-width:95ch}
+
+@media (max-width:760px){
+  .lyr{grid-template-columns:1fr}.lyr .rd{grid-column:1}
+  .split2,.sides{grid-template-columns:1fr}
+  .quotes,.drivers{grid-template-columns:1fr}
+  .cal>div{grid-template-columns:6em minmax(0,1fr)}.cal .s{grid-column:2}
+}
+@media (max-width:480px){
+  .lesson{grid-template-columns:1fr}.lesson svg{width:100px}
+  .big{height:54px;font-size:1rem}
+}
+</style>
+
+<div class="top"><div class="in">
+  <div class="meta"><span><b>{{ASSET}}</b></span><span>{{ASOF}}</span><span class="price">현재 <b>{{PRICE}}</b> {{PRICE_UNIT}} · {{PRICE_NOTE}}</span></div>
+  <h1>{{HEADLINE}}</h1>
+  <p class="lede">{{LEDE}}</p>
+  <div class="thermo" role="img" aria-label="전체 심리 강세 {{TB}}%, 중립 {{TN}}%, 약세 {{TS}}%">
+    <div class="cap"><b>지금 시장 심리</b><span class="m">강세 · 중립 · 약세 비율</span></div>
+    <div class="big"><div class="sb" style="flex:{{TB}}">강세 {{TB}}%</div><div class="sn" style="flex:{{TN}}">{{TN}}%</div><div class="ss" style="flex:{{TS}}">약세 {{TS}}%</div></div>
+    <div class="ends"><span>오를 것으로 보는 쪽</span><span>내릴 것으로 보는 쪽</span></div>
+    <p class="how">{{THERMO_HOW}}</p>
+  </div>
+</div></div>
+
+<main><div class="in">
+
+<section>
+  <div class="sh"><h2>누가 어느 쪽인가</h2><p>같은 시장을 보는 네 무리의 생각을 나눠서 셌습니다. 막대 길이는 비율, 오른쪽 아래는 표본입니다.</p></div>
+  <div class="legend"><span><i style="background:var(--bull)"></i>강세</span><span><i style="background:var(--neu)"></i>중립</span><span><i style="background:var(--bear)"></i>약세</span></div>
+  <div class="layers">{{LAYERS}}</div>
+  <p class="excl">{{EXCLUDED}}</p>
+  <div class="callout">
+    <h3>{{DIV_TITLE}}</h3>
+    <p>{{DIV_BODY}}</p>
+    <div class="fig">{{COT_SVG}}</div>
+    <p class="figcap">선물 투기 자금의 롱(초록)과 숏(붉은색) 계약 수, 매주 화요일 기준. 롱은 크게 줄지 않았지만 숏이 꾸준히 늘었습니다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><h2>가격과 심리를 겹쳐 보기</h2><p>위는 금 선물 종가, 아래는 같은 기간 r/Gold의 강세·중립·약세 비율입니다. 번호는 아래 '무슨 일이 있었나'의 사건입니다.</p></div>
+  <div class="fig wide">{{OVERLAY_SVG}}</div>
+  <p class="figcap">{{OVERLAY_CAP}}</p>
+</section>
+
+<section>
+  <div class="sh"><h2>심리 사이클에서 지금은 어디쯤인가</h2><p>{{CYCLE_WHY}}</p></div>
+  <div class="fig wide cyc">{{CYCLE_SVG}}</div>
+  <div class="quotes">{{QUOTES}}</div>
+</section>
+
+<section>
+  <div class="sh"><h2>무슨 일이 있었나</h2><p>사건마다 가격이 어떻게 움직였고, 커뮤니티가 어떻게 반응했는지입니다.</p></div>
+  <div class="tl">{{TIMELINE}}</div>
+</section>
+
+<section>
+  <div class="sh"><h2>양쪽 이야기</h2><p>오를 것으로 보는 쪽과 내릴 것으로 보는 쪽의 근거입니다. 각 근거 아래에 어느 쪽이 맞는지 드러낼 지표를 적었습니다.</p></div>
+  <div class="sides">
+    <div class="side"><h3 class="b">오를 것으로 보는 이유</h3>{{BULL}}</div>
+    <div class="side"><h3 class="r">내릴 것으로 보는 이유</h3>{{BEAR}}</div>
+  </div>
+</section>
+
+{{FUNDAMENTALS}}
+
+<section>
+  <div class="sh"><h2>캔들 교실</h2><p>최근 {{CANDLE_N}}거래일 일봉(선물)에서 교재(차트불꽃기 노트)에 나오는 모양이 실제로 나온 자리만 골랐습니다. 왼쪽 작은 그림은 교재의 이상적인 모양입니다.</p></div>
+  <div class="fig wide cnd">{{CANDLE_SVG}}</div>
+  <div class="lessons">{{LESSONS}}</div>
+</section>
+
+<section>
+  <div class="sh"><h2>시장 분위기를 말로</h2><p>{{MOOD}}</p></div>
+  <div class="drivers">{{DRIVERS}}</div>
+</section>
+
+<section>
+  <div class="sh"><h2>앞으로의 일정</h2><p>다음 몇 주 동안 심리를 바꿀 수 있는 일들입니다.</p></div>
+  <div class="cal">{{CAL}}</div>
+</section>
+
+</div></main>
+
+<footer><div class="in">{{FOOT}}</div></footer>
