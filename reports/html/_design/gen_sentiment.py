@@ -165,7 +165,7 @@ def cycle_svg():
     bx = (1-t)**3*p0[0] + 3*(1-t)**2*t*c1x + 3*(1-t)*t*t*c2x + t**3*ex
     by = (1-t)**3*p0[1] + 3*(1-t)**2*t*c1y + 3*(1-t)*t*t*c2y + t**3*ey
     g.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="22" class="halo"/><circle cx="{bx:.1f}" cy="{by:.1f}" r="9" class="now"/>')
-    g.append(f'<text x="{bx-26:.1f}" y="{by-26:.1f}" class="nowlbl" text-anchor="end">지금 · {E(cy["label"])}</text>')
+    g.append(f'<text x="{bx:.1f}" y="{by-40:.1f}" class="nowlbl" text-anchor="middle">지금 · {E(cy["label"])}</text>')
     g.append("</svg>")
     return "".join(g)
 
@@ -177,14 +177,14 @@ def cycle_section():
             f'  <div class="fig wide cyc">{cycle_svg()}</div>\n  <div class="quotes">{qs}</div>\n</section>')
 
 def money_fig():
-    dv = D["divergence"]
+    dv = D["divergence"]; out = ""
     if COT:
-        return f'<div class="fig">{cot_svg()}</div>\n    <p class="figcap">{E(dv.get("figcap", ""))}</p>'
+        out += f'<div class="fig">{cot_svg()}</div>\n    <p class="figcap">{E(dv.get("cot_cap", dv.get("figcap", "")) if not dv.get("money_split") else dv.get("cot_cap", "선물 투기 자금의 롱(초록)과 숏(붉은색) 계약 수, 매주 화요일 기준."))}</p>'
     ms = dv.get("money_split")
-    if not ms:
-        return ""
-    col = lambda t, xs, c: (f'<div><h4 class="{c}">{E(t)}</h4><ul>' + "".join(f'<li>{E(x["t"])} <span>{E(x["b"])}</span></li>' for x in xs) + '</ul></div>')
-    return '<div class="money2">' + col(ms["up_title"], ms["up"], "b") + col(ms["down_title"], ms["down"], "r") + '</div>' + (f'<p class="figcap">{E(dv["figcap"])}</p>' if dv.get("figcap") else "")
+    if ms:
+        col = lambda t, xs, c: (f'<div><h4 class="{c}">{E(t)}</h4><ul>' + "".join(f'<li>{E(x["t"])} <span>{E(x["b"])}</span></li>' for x in xs) + '</ul></div>')
+        out += '<div class="money2">' + col(ms["up_title"], ms["up"], "b") + col(ms["down_title"], ms["down"], "r") + '</div>' + (f'<p class="figcap">{E(dv["figcap"])}</p>' if dv.get("figcap") else "")
+    return out
 timeline = "".join(
     f'<div class="ev"><span class="no">{e["n"]}</span><span class="dt">{E(e["date"])}</span>'
     f'<div class="tx"><b>{E(e["event"])}</b><span>시장 · {E(e["market"])}</span><span>여론 · {E(e["crowd"])}</span></div></div>'
@@ -251,6 +251,10 @@ def schematic(shape):
     elif shape == "invhammer":
         g.append('<polyline points="8,30 30,58 52,86" class="ghost"/>')
         c(78, 104, 20, 110, 98)
+    elif shape == "cross":
+        # 5일선(굵게)이 20일선(점선)을 아래에서 위로 뚫는 모양
+        g.append('<polyline points="8,40 40,60 70,72 112,82" class="ghost"/>')
+        g.append('<polyline points="8,110 40,96 70,70 112,30" fill="none" stroke="var(--accent)" stroke-width="3"/>')
     elif shape == "doji":
         c(60, 64, 20, 110, 63)
     else:
