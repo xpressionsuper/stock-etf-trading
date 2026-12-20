@@ -149,6 +149,14 @@
   쓰는 것: yfinance-data, earnings-recap, estimate-analysis, company-valuation, stock-correlation, etf-premium, hormuz-strait.
   설치돼 있지만 아직 못 쓰는 것: twitter-reader(opencli 미설치 — 깔면 X 공백을 메울 수 있음),
   finance-sentiment(`ADANOS_API_KEY` 없음), fintel-data(`FINTEL_API_KEY` 없음, 유료).
+- **tradingview MCP (2026-12-20 설치):** `uv`(winget `astral-sh.uv`) + 사용자 범위 MCP 서버 `tradingview`
+  (`uvx --python 3.12 --from git+https://github.com/atilaahmettaner/tradingview-mcp@898ccd33… tradingmcp`).
+  스킬 문서가 고정한 옛 커밋은 의존 패키지 `tradingview-screener`가 PyPI에서 삭제돼 설치되지 않아, 원본 1.0.0(12/6)으로
+  고정했다. 1.0.0에는 도구가 13개뿐이라 **tradingview-mcp 스킬 문서의 TA 요약·거래소 스캔·선물 개요·stock_prices는 없다.**
+  남은 것 중 쓰는 것: `stock_options_unusual_activity`(가까운 만기 4개 풋/콜 거래량과 거래량/미결제약정 비율이 큰 계약 —
+  3번 "실제 돈" 층의 옵션 항목), `stock_options_chain`(행사가별 미결제약정 — "돈이 쌓인 자리" 그림), `yahoo_price`,
+  `market_snapshot`, `stock_extended_hours`. `market_sentiment`·`financial_news`는 `MARKETAUX_API_TOKEN`이 없어 못 쓴다.
+  행사가 집중은 관찰 자료로만 쓰고 "그 가격에서 무엇을 하라"로 옮기지 않는다. MCP 도구는 Claude Code 재시작 후 보인다.
 - 트레이딩 스킬 대부분은 `tradermonty/claude-trading-skills`(`~/.claude/skills/`, 2026-10-31 c9b8419로 업데이트,
   백업 `~/.claude/skills-backup-2026-10-31/`). 업데이트 시 CRLF 차이 무시(`diff --strip-trailing-cr`), 스킬 폴더의
   `state/`·`reports/`는 복원. 매크로 스킬의 "Legacy Endpoint" 오류는 무시해도 된다.
