@@ -17,7 +17,7 @@
 기술적 현황 목록, 가격 사다리, 매크로 점수·구성요소 막대, 향후 n주 시나리오와 확률, 판단 카드·신호 점수표,
 지난 계획의 결과, 분석 단계 요약, 페이퍼 주문표. 수량·사이징·진입 게이트·서킷브레이커·thesis 등록
 (`trade-hypothesis-ideator`, `position-sizer`, `futures-position-sizer`, `pre-trade-discipline-gate`,
-`drawdown-circuit-breaker`, `trader-memory-core`)은 실행하지 않는다. 기존 `state/theses/` 기록은 그대로 둔다.
+`drawdown-circuit-breaker`, `trader-memory-core`, `sepa-strategy`)은 실행하지 않는다. 기존 `state/theses/` 기록은 그대로 둔다.
 
 ## 분석 순서 (요청이 오면 되묻지 않고 자동 실행)
 
@@ -30,6 +30,8 @@
    `py "C:/Users/xpres/.claude/skills/macro-regime-detector/scripts/macro_regime_detector.py" --output-dir reports/`
    결과는 "지금 시장 분위기" 한 문장과, 이 자산에 영향을 주는 요인 2~3개(예: 금 → 실질금리·달러·주식시장,
    기술주 → 금리·AI 투자 흐름)를 **실제 추이선(최근 90일)과 함께 말로** 설명하는 데만 쓴다.
+   요인 설명 틀: 금·실질금리는 **wealth-management:fixed-income-sovereign**(TIPS·실질금리),
+   통화는 **wealth-management:currencies-and-fx**(금리 차이·금리평형·캐리).
 
 2. **무슨 일이 있었나 (뉴스 타임라인)** — 지난 30일 주요 사건을 날짜순으로 정리한다. 사건마다 시장 반응과
    여론 변화를 한 줄씩. **market-news-analyst** 기준으로 당일 기사를 확인하고, 확인 못 한 원인은 "미확인".
@@ -52,15 +54,15 @@
        `https://publicreporting.cftc.gov/resource/72hh-3qpy.json?$where=market_and_exchange_names like 'GOLD - COMMODITY EXCHANGE%'&$order=report_date_as_yyyy_mm_dd DESC&$limit=12`
        (필드 `m_money_positions_long_all`, `m_money_positions_short_all`, `open_interest_all`)
      - 옵션: 풋/콜 비율(거래량·미결제약정, 가까운 만기 3개), 내재변동성(금 GVZ, 지수 VIX, 주식 ATM IV)의 1년 내 위치
-       — **volatility-modeling** 틀로 "옵션 시장이 얼마나 겁먹었나"를 말로 옮긴다.
-     - 개별 주식: 공매도 비율(`shortPercentOfFloat`), **insider-trading**(최근 90일 임원 거래, 공개시장 거래와
-       10b5-1 정기 거래 구분), 기관 보유 변화.
+       — **wealth-management:volatility-modeling** 틀로 "옵션 시장이 얼마나 겁먹었나"를 말로 옮긴다.
+     - 개별 주식: 공매도는 **short-interest**(`shortPercentOfFloat`·days to cover), **insider-trading**(최근 90일
+       임원 거래, 공개시장 거래와 10b5-1 정기 거래 구분), 기관 보유 변화는 **institutional-ownership**.
      - ETF: **etf-premium**으로 NAV 괴리, 가능하면 자금 유출입.
    - **예측시장:** Polymarket. 어느 가격 구간의 확률인지 확인될 때만 싣고, 아니면 각주에 "구간 미확인으로 제외".
    - **종합:** 네 층을 합쳐 첫 화면의 "심리 온도계"(강세↔약세 %)를 만든다. 합치는 방식(층별 동일 가중 등)을 각주에 적는다.
      그리고 **"말과 돈이 다른 곳"** — 층 사이에서 가장 크게 엇갈리는 지점 하나를 골라 강조한다.
 
-4. **심리 사이클 위치 (finance-psychology)** — 낙관 → 흥분 → 도취 → 불안 → 부정 → 공포 → 항복 → 낙담 → 희망 → 안도
+4. **심리 사이클 위치 (wealth-management:finance-psychology)** — 낙관 → 흥분 → 도취 → 불안 → 부정 → 공포 → 항복 → 낙담 → 희망 → 안도
    곡선 위에 지금 위치를 점으로 찍고, 근거가 된 실제 댓글 2~3개를 붙인다.
 
 5. **양쪽 이야기** — 강세 논리와 약세 논리를 나란히(각 3개 안팎, 출처 링크). 각 논리 밑에 "무엇을 보면 어느 쪽이
@@ -68,13 +70,14 @@
    스킬로 약세 쪽을 세우고 근거가 확인된 것만 남긴다.
 
 6. **(개별 주식만) 펀더멘털** — 판단 문구 없이 사실과 해석만.
-   1. **financial-statements**: 매출·이익·마진 추세, FCF, ROIC vs WACC, 이익의 질(발생액·운전자본).
+   1. **wealth-management:financial-statements**: 매출·이익·마진 추세, FCF, ROIC vs WACC, 이익의 질(발생액·운전자본).
       "이익이 현금으로 뒷받침되는가" 한 줄.
-   2. **qualitative-valuation**: 해자, 경영진 자본배분, 위험 신호.
+   2. **wealth-management:qualitative-valuation**: 해자, 경영진 자본배분, 위험 신호.
    3. **company-valuation**: DCF + 동종 멀티플(+ 필요 시 SOTP)로 적정가치 범위와 민감도. 현재가가 그 범위의
       어디쯤인지만 말한다(가정은 그대로 공개). **stock-eval**은 이것들을 묶는 종합 틀.
-   4. 실적이 2주 안이면 **earnings-preview** + **estimate-analysis**(무엇이 발표될지, 시장 기대치), 10일 안에 이미
-      나왔으면 **earnings-recap**(서프라이즈와 주가 반응). 처음 다루는 종목이면 **sector-overview**로 업종 한 문단.
+   4. 실적이 2주 안이면 **equity-research:earnings-preview** + **estimate-analysis**(무엇이 발표될지, 시장 기대치.
+      스킬이 내는 포지셔닝 노트·시나리오별 대응은 버린다), 10일 안에 이미 나왔으면 **earnings-recap**(서프라이즈와
+      주가 반응). 처음 다루는 종목이면 **equity-research:sector-overview**로 업종 한 문단(보고서 전체가 아니라 한 문단만).
       실적일 확인은 **earnings-calendar**.
 
 7. **캔들 차트 분석 (그림 필수)** — `notes/chart_bulkkotgi_notes.md`의 기법 중 **최근 실제로 나온 패턴만** 다룬다.
@@ -83,10 +86,12 @@
    행동 지시 없이. 해당하는 패턴이 없으면 섹션을 빼고 "이번 기간엔 교재 패턴 없음"이라고만 적는다.
 
 8. **앞으로의 일정** — 다음 2~4주 동안 심리를 바꿀 수 있는 일정(FOMC, CPI, 고용, 실적, 옵션 만기 등).
-   **economic-calendar-fetcher**, **catalyst-calendar**, 웹 검색.
+   **economic-calendar-fetcher**, **catalyst-calendar**(단독 스킬. `equity-research:catalyst-calendar`는 여러 종목
+   관리용이라 쓰지 않는다), 웹 검색.
 
-참고 스킬: **stock-correlation**(무엇과 같이 움직이는지 — 요인 설명에 사용), **commodities**(원자재의 선물 곡선·
-현물/선물/ETF 가격 차이 설명), **historical-risk**(급락의 크기를 과거와 비교할 때). 종목이 정해지지 않은
+참고 스킬: **stock-correlation**(무엇과 같이 움직이는지 — 요인 설명에 사용), **wealth-management:commodities**(원자재의
+선물 곡선·현물/선물/ETF 가격 차이 설명), **wealth-management:historical-risk**(급락의 크기를 과거와 비교할 때),
+**hormuz-strait**(원유·금에 중동 해상 운송 위험이 걸릴 때만). 종목이 정해지지 않은
 "찾아달라" 요청이면 `canslim-screener`, `vcp-screener`, `pead-screener`, `dividend-growth-pullback-screener` 등을 먼저 쓴다.
 `cot-contrarian-detector`는 FMP 유료 플랜이 필요하니 쓰지 않고, COT는 위 CFTC 공식 API로 직접 받는다.
 
@@ -131,10 +136,19 @@
 
 ## 설치된 확장 스킬 (참고)
 
-- himself65/finance-skills: yfinance-data, earnings-recap, estimate-analysis, company-valuation, stock-correlation, etf-premium
-- joellewis/finance_skills: financial-statements, qualitative-valuation, historical-risk, volatility-modeling, commodities, finance-psychology
-- anthropics/financial-services: earnings-preview, earnings-analysis, sector-overview
-- 설치: `npx skills add <owner/repo@skill> -g -y` (실체 `~/.agents/skills/`, `~/.claude/skills/`에 심볼릭 링크).
+(2026-12-20 기준)
+- **JoelLewis/finance_skills** — Claude Code 플러그인(마켓플레이스 `finance-skills`). 스킬 이름 앞에 플러그인 이름이 붙는다.
+  이 폴더에서 쓰는 것은 `wealth-management:` 아래 financial-statements, qualitative-valuation, historical-risk,
+  volatility-modeling, commodities, finance-psychology, currencies-and-fx, fixed-income-sovereign.
+  core·compliance·advisory-practice·trading-operations·client-operations·data-integration은 이 폴더와 무관.
+- **anthropics/financial-services** — 플러그인(마켓플레이스 `claude-for-financial-services`): `financial-analysis`,
+  `equity-research`. 이 폴더에서는 `equity-research:earnings-preview`, `equity-research:sector-overview`만 쓴다.
+  financial-analysis의 유료 데이터 커넥터(FactSet·PitchBook 등)는 인증하지 않았다.
+- **himself65/finance-skills** — 단독 스킬(`npx skills add himself65/finance-skills --skill <이름> -g -a claude-code -y`,
+  실체 `~/.agents/skills/`). 마켓플레이스 이름이 JoelLewis와 같아 플러그인으로는 설치하지 않았다.
+  쓰는 것: yfinance-data, earnings-recap, estimate-analysis, company-valuation, stock-correlation, etf-premium, hormuz-strait.
+  설치돼 있지만 아직 못 쓰는 것: twitter-reader(opencli 미설치 — 깔면 X 공백을 메울 수 있음),
+  finance-sentiment(`ADANOS_API_KEY` 없음), fintel-data(`FINTEL_API_KEY` 없음, 유료).
 - 트레이딩 스킬 대부분은 `tradermonty/claude-trading-skills`(`~/.claude/skills/`, 2026-10-31 c9b8419로 업데이트,
   백업 `~/.claude/skills-backup-2026-10-31/`). 업데이트 시 CRLF 차이 무시(`diff --strip-trailing-cr`), 스킬 폴더의
   `state/`·`reports/`는 복원. 매크로 스킬의 "Legacy Endpoint" 오류는 무시해도 된다.
