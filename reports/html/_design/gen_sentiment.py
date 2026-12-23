@@ -3,14 +3,18 @@
 py gen_sentiment.py --data data.json --prices prices.json --crowd crowd.json --out out.html
     [--cot cot.json] [--drivers drivers.json] [--template sentiment_template.html]
 
-data.json: 문구와 층별 비율(예: reports/gold/sent1213/data.json)
+data.json: 문구와 층별 비율(예: reports/gold/sent1223/data.json)
+  thermo.parts: [{name, pos, prev}] 자산별 고정 재료. pos는 metrics.rank()로 낸 '자기 과거 대비 위치'(0~100), 기록이 짧으면 null
+  layers[]: 비율(bull/neutral/bear)을 내려면 n_num>=30 이거나 panel=true(매번 같은 질문을 받는 고정 패널)여야 한다
+  divergence.horizon: 비교한 두 층의 공통 기간. candles.asset: 패턴 성적 문구에 쓸 이름
 prices.json: [{date, open, high, low, close, volume}, ...] 일봉
-crowd.json: {"periods": [{label, name, start, end, n, pct:{강세,중립,약세}}]}
+crowd.json: {"periods": [{label, name, start, end}], "gauge": [[날짜, 0~100], ...]} — gauge는 온도계의 과거 값(없으면 가격만)
 cot.json: [{date, ml, ms, oi}] (선물이 없는 자산은 생략)
 drivers.json: {티커: [[date, value], ...]}
 """
 import argparse, json, math, os
 from html import escape as E
+import metrics as M
 
 ap = argparse.ArgumentParser()
 for k in ("data", "prices", "crowd", "out"):
@@ -21,9 +25,8 @@ ap.add_argument("--template", default=os.path.join(os.path.dirname(__file__), "s
 a = ap.parse_args()
 J = lambda p: json.load(open(p, encoding="utf-8"))
 D, P, C = J(a.data), J(a.prices), J(a.crowd)
-COT = J(a.cot) if a.cot else []
+COT = (J(a.cot) if a.cot else [])[-14:]
 DRV = J(a.drivers) if a.drivers else {}
-B, N, S = "강세", "중립", "약세"
 LBL = {"bull": "강세", "bear": "약세", "end_bull": "오를 것으로 보는 쪽", "end_bear": "내릴 것으로 보는 쪽",
        "side_bull": "오를 것으로 보는 이유", "side_bear": "내릴 것으로 보는 이유"}
 LBL.update(D.get("labels", {}))
@@ -46,12 +49,38 @@ def bar(b, n, s, cls="bar"):
             + seg(b, "sb", f"{b}%") + seg(n, "sn", f"{n}%" if n >= 8 else "") + seg(s, "ss", f"{s}%") + "</div>")
 
 
+# ---------- 온도계 ----------
+parts = D["thermo"]["parts"]
+avg = lambda k: round(sum(x[k] for x in parts if x.get("pos") is not None) / len(have)) if have and all(x.get(k) is not None for x in have) else None
+have = [x for x in parts if x.get("pos") is not None]
+POS, PREV = avg("pos"), avg("prev")
+
+
+def track(pos, prev, cls):
+    pv = f'<i class="prev" style="left:{prev}%"></i>' if prev is not None else ""
+    return f'<div class="{cls}" aria-hidden="true"><i class="mid"></i>{pv}<i class="now" style="left:{pos}%"></i></div>'
+
+
+def gauge():
+    if POS is None:
+        return '<p class="nogauge">비교할 과거 기록이 아직 짧아 온도계를 내지 않았습니다. 층별 숫자는 아래에 있습니다.</p>'
+    ch = "" if PREV is None else f' · {E(D["thermo"]["prev_label"])} {PREV}에서 {POS - PREV:+d}'
+    return (f'<p class="gv"><b class="num">{POS}</b><span>{M.word(POS).replace("강세", LBL["bull"]).replace("약세", LBL["bear"])}{ch}</span></p>'
+            f'<div class="zones">{track(POS, PREV, "trk")}<div class="z zs">{LBL["bear"]} 쪽</div><div class="z zn">평소 수준</div><div class="z zb">{LBL["bull"]} 쪽</div></div>')
+
+
 # ---------- 층별 막대 ----------
 def layer_viz(l):
-    # 비율을 낼 표본이 없는 층은 막대 대신 이유를 적는다
+    out = ""
     if l.get("bull") is None:
-        return f'<p class="na">{E(l.get("na", "비율을 낼 표본이 없습니다"))}</p>'
-    return bar(l["bull"], l["neutral"], l["bear"])
+        out += f'<p class="na">{E(l.get("na", "비율을 낼 표본이 없습니다"))}</p>'
+    else:
+        assert l.get("panel") or l.get("n_num", 0) >= M.MIN_N, f'{l["name"]}: 표본 {M.MIN_N}건 미만이면 비율 대신 na를 쓴다'
+        out += bar(l["bull"], l["neutral"], l["bear"])
+    if l.get("pos") is not None:
+        w = M.word(l["pos"]).replace("강세", LBL["bull"]).replace("약세", LBL["bear"])
+        out += f'<div class="posrow">{track(l["pos"], l.get("prev"), "pos")}<span>{E(l["span"])}와 비교해 100점 중 {l["pos"]}점(50이 평소) · <b>{w}</b></span></div>'
+    return out
 
 
 layers = "".join(
@@ -85,7 +114,7 @@ def overlay_svg():
     per = C["periods"]
     start = per[0]["start"]
     px = [p for p in P if p["date"] >= start]
-    has = any(p.get("pct") for p in per)
+    ga = [q for q in C.get("gauge", []) if q[0] >= start]; has = len(ga) > 1
     W, H, L, R = 1000, (430 if has else 300), 56, 16
     T1, B1 = 16, (270 if has else 270)   # 가격 패널
     T2, B2 = 312, 372                    # 심리 패널
@@ -101,35 +130,27 @@ def overlay_svg():
     def xe(date):
         ds = [d for d in idx if d <= date]
         return idx[max(ds)] if ds else n - 1
-    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="금 선물 종가와 기간별 커뮤니티 심리 비율">']
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{E(D["asset"])} 종가와 심리 온도계 추이">']
     for k, p in enumerate(per):
         x0 = X(xi(p["start"])) - (2 if k else 0); x1 = X(xe(p["end"])) + 2 if k < len(per) - 1 else W - R
         if k % 2 == 0:
             g.append(f'<rect x="{x0:.1f}" y="{T1}" width="{x1-x0:.1f}" height="{(B2 if has else B1)-T1}" class="band"/>')
         g.append(f'<text x="{(x0+x1)/2:.1f}" y="{T1+14}" class="lbl-m" text-anchor="middle">{E(p["name"])}</text>')
-        if not p.get("pct"):
-            continue
-        # 심리 막대(세로 100% 누적)
-        bw = min(x1 - x0 - 16, 140); bx = (x0 + x1) / 2 - bw / 2; y = T2
-        for key, cls in ((B, "fb"), (N, "fn"), (S, "fs")):
-            h = (B2 - T2) * p["pct"][key] / 100
-            if h > 0:
-                g.append(f'<rect x="{bx:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{h:.1f}" class="{cls}"/>')
-            y += h
-        g.append(f'<text x="{(x0+x1)/2:.1f}" y="{B2+16}" class="lbl" text-anchor="middle">{LBL["bull"]} {p["pct"][B]}% · {LBL["bear"]} {p["pct"][S]}%</text>')
-        g.append(f'<text x="{(x0+x1)/2:.1f}" y="{B2+32}" class="lbl-m" text-anchor="middle">{E(p["label"])} · {p["n"]}건</text>')
     for v in ticks(lo, hi):
         g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid" opacity=".6"/><text x="{L-8}" y="{Y(v)+4:.1f}" class="ax" text-anchor="end">{v:,.0f}</text>')
     if has:
-        g.append(f'<text x="{L-8}" y="{(T2+B2)/2+4:.1f}" class="ax" text-anchor="end">심리</text>')
-    else:
-        for k, p in enumerate(per):
-            pass
+        G = lambda v: T2 + (B2 - T2) * (100 - v) / 100
+        for v in (0, 50, 100):
+            g.append(f'<line x1="{L}" x2="{W-R}" y1="{G(v):.1f}" y2="{G(v):.1f}" class="grid"/><text x="{L-8}" y="{G(v)+4:.1f}" class="ax" text-anchor="end">{v}</text>')
+        g.append(f'<text x="{L}" y="{T2-10}" class="lbl-m">심리 온도계 (50 = 평소)</text>')
+        g.append('<polyline points="' + " ".join(f"{X(xi(d)):.1f},{G(v):.1f}" for d, v in ga) + '" class="gl"/>')
+        for d, v in ga:
+            g.append(f'<circle cx="{X(xi(d)):.1f}" cy="{G(v):.1f}" r="4" class="{"fb" if v > 60 else "fs" if v < 40 else "fn"}"/>')
+            g.append(f'<text x="{X(xi(d)):.1f}" y="{G(v)-9:.1f}" class="ax" text-anchor="middle">{v}</text>')
     g.append('<polyline points="' + " ".join(f"{X(i):.1f},{Y(p['close']):.1f}" for i, p in enumerate(px)) + '" class="px"/>')
-    if not has:
-        for i, p in enumerate(px):
-            if i % 10 == 0 or i == n - 1:
-                g.append(f'<text x="{X(i):.1f}" y="{B1+20}" class="ax" text-anchor="middle">{int(p["date"][5:7])}/{int(p["date"][8:10])}</text>')
+    for i, p in enumerate(px):
+        if i % 10 == 0 and n - 1 - i > 5 or i == n - 1:
+            g.append(f'<text x="{X(i):.1f}" y="{(B2 if has else B1)+22}" class="ax" text-anchor="middle">{int(p["date"][5:7])}/{int(p["date"][8:10])}</text>')
     for pin in D["pins"]:
         if pin["date"] < start:
             continue
@@ -194,28 +215,30 @@ arg = lambda x: (f'<div class="arg"><b>{E(x["t"])}</b><p>{E(x["b"])} <a href="{E
 bull = "".join(arg(x) for x in D["sides"]["bull"])
 bear = "".join(arg(x) for x in D["sides"]["bear"])
 
-# ---------- 캔들 ----------
+# ---------- 캔들: 패턴은 metrics.find()가 전부 찾는다(골라 싣지 않는다) ----------
+CD = D["candles"]; NB = CD["lookback"]
+FOUND = [(k, ix, [i for i in ix if i >= len(P) - NB]) for k, ix in M.find(P).items()]
+FOUND = sorted([f for f in FOUND if f[2]], key=lambda f: f[2][0])
 def sma(i, k):
     if i < k - 1:
         return None
     return sum(p["close"] for p in P[i - k + 1:i + 1]) / k
 
 def candle_svg():
-    cd = D["candles"]; nb = cd["lookback"]; base = len(P) - nb; win = P[base:]
+    nb = NB; base = len(P) - nb; win = P[base:]
     W, H, L, R, T, Bm = 1000, 330, 56, 16, 20, 34
-    lo = min(p["low"] for p in win); hi = max(p["high"] for p in win); pad = (hi - lo) * 0.06; lo -= pad; hi += pad
+    lo = min(p["low"] for p in win); hi = max(p["high"] for p in win); pad = (hi - lo) * 0.12; lo -= pad; hi += pad
     cw = (W - L - R) / nb
     X = lambda i: L + cw * (i + 0.5)
     Y = lambda v: T + (H - T - Bm) * (hi - v) / (hi - lo)
-    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="최근 {nb}거래일 금 선물 일봉과 교재 패턴 위치">']
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="최근 {nb}거래일 {E(D["asset"])} 일봉과 교재 패턴 위치">']
     for v in ticks(lo, hi):
         g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid" opacity=".6"/><text x="{L-8}" y="{Y(v)+4:.1f}" class="ax" text-anchor="end">{v:,.0f}</text>')
-    dates = [p["date"] for p in win]
-    for no, it in enumerate(cd["items"], 1):
-        if it["date"] in dates:
-            i = dates.index(it["date"]); p = win[i]
+    for no, (k, _, ix) in enumerate(FOUND, 1):
+        for i in (x - base for x in ix):
+            p = win[i]; lift = 14 * sum(1 for f in FOUND[:no - 1] if i + base in f[2])
             g.append(f'<rect x="{X(i)-cw*0.75:.1f}" y="{Y(p["high"])-8:.1f}" width="{cw*1.5:.1f}" height="{Y(p["low"])-Y(p["high"])+16:.1f}" rx="4" class="hl"/>')
-            g.append(f'<text x="{X(i):.1f}" y="{Y(p["high"])-14:.1f}" class="hln" text-anchor="middle">{no}</text>')
+            g.append(f'<text x="{X(i):.1f}" y="{Y(p["high"])-14-lift:.1f}" class="hln" text-anchor="middle">{no}</text>')
     ma = [(X(i), sma(base + i, 20)) for i in range(nb)]
     g.append('<polyline points="' + " ".join(f"{x:.1f},{Y(v):.1f}" for x, v in ma if v) + '" class="ma"/>')
     for i, p in enumerate(win):
@@ -262,11 +285,19 @@ def schematic(shape):
     g.append("</svg>")
     return "".join(g)
 
-lessons = "".join(
-    f'<div class="lesson">{schematic(it["shape"])}<div style="display:grid;gap:6px">'
-    f'<h3><span class="no">{no} · {int(it["date"][5:7])}/{int(it["date"][8:10])}</span>{E(it["name"])}</h3>'
-    f'<p class="f">{E(it["fact"])}</p><p class="bk">{E(it["book"])}</p></div></div>'
-    for no, it in enumerate(D["candles"]["items"], 1))
+def lesson(no, k, ix, near):
+    name, book = M.PATTERNS[k]; a_, b_ = M.after(P, ix)
+    md = lambda i: f'{int(P[i]["date"][5:7])}/{int(P[i]["date"][8:10])}'
+    yrs = round(len(P) / 252)
+    rec = "지난 기록이 없습니다." if not a_["n"] else (
+        f'지난 {yrs}년 {CD["asset"]}에서 결과까지 나온 {a_["n"]}번 가운데 10거래일 뒤 더 높았던 경우는 {a_["up"]}%(중앙값 {a_["med"]:+.1f}%). '
+        f'아무 날이나 골랐을 때는 {b_["up"]}%({b_["med"]:+.1f}%)입니다.' + (" 횟수가 적어 참고만 할 수준입니다." if a_["n"] < 30 else ""))
+    return (f'<div class="lesson">{schematic(k)}<div style="display:grid;gap:6px"><h3><span class="no">{no}</span>{E(name)}</h3>'
+            f'<p class="f">나온 날: {", ".join(md(i) for i in near)}. {E(CD.get("notes", {}).get(k, ""))}</p>'
+            f'<p class="bk">{E(book)}</p><p class="rec">{E(rec)}</p></div></div>')
+
+
+lessons = "".join(lesson(no, *f) for no, f in enumerate(FOUND, 1)) or '<p class="na">이번 기간엔 교재 패턴 없음</p>'
 
 # ---------- 분위기 요인 ----------
 def spark(series):
@@ -286,32 +317,34 @@ def tagcls(t):
 
 drivers = "".join(
     f'<div class="drv"><div class="hd"><b>{E(d["name"])}</b><span class="num">{E(d["now"])}</span></div>'
-    f'{spark(DRV.get(d["key"], []))}<span class="tag {d.get("tone") or tagcls(d["dir"])}">{E(D["mood"].get("tag_prefix", "금에"))} {E(d["dir"])}</span><p>{E(d["text"])}</p></div>'
+    f'{spark(DRV.get(d["key"], []))}<span class="tag {d.get("tone") or tagcls(d["dir"])}">{E(D["mood"]["tag_prefix"])} {E(d["dir"])}</span><p>{E(d["text"])}</p></div>'
     for d in D["mood"]["drivers"])
 cal = "".join(f'<div><span class="d">{E(c["date"])}</span><span class="e"><b>{E(c["event"])}</b><span>{E(c["why"])}</span></span><span class="s">{E(c["sure"])}</span></div>' for c in D["calendar"])
 foot = "".join(f"<p>{E(f)}</p>" for f in D["foot"])
 calls = "".join(f'<div><span>{E(c["k"])}</span><b class="{ {"강세": "g", "약세": "rr"}.get(c.get("tone"), "w") }">{E(c["v"])}</b><p>{E(c["p"])}</p></div>' for c in D.get("calls", []))
-cap = D.get("overlay_cap") or ("기간별 표본: " + " · ".join(f'{p["label"]} {p["n"]}건' for p in C["periods"]) + ". 표본이 작아 방향만 보는 용도입니다.")
+cap = D["overlay_cap"]
 
 fund = D.get("fundamentals_html", "")
 t = D["thermo"]
 rep = {
     "{{TITLE}}": D["title"], "{{ASSET}}": D["asset"], "{{ASOF}}": D["asof"], "{{PRICE}}": D["price"]["value"],
     "{{PRICE_UNIT}}": D["price"]["unit"], "{{PRICE_NOTE}}": D["price"]["note"], "{{HEADLINE}}": D["headline"],
-    "{{LEDE}}": D["lede"], "{{THERMO_HOW}}": t["how"], "{{EXCLUDED}}": D.get("excluded_layer", ""),
+    "{{LEDE}}": D["lede"], "{{THERMO_HOW}}": t["how"], "{{LONG}}": t["long"], "{{CHANGE}}": t["change"], "{{DIV_H}}": D["divergence"]["horizon"], "{{EXCLUDED}}": D.get("excluded_layer", ""),
     "{{DIV_TITLE}}": D["divergence"]["title"], "{{DIV_BODY}}": D["divergence"]["body"],
     "{{MOOD}}": D["mood"]["sentence"], "{{OVERLAY_CAP}}": cap, "{{OVERLAY_DESC}}": D["overlay_desc"], "{{OVERLAY_TITLE}}": D.get("overlay_title", "가격과 심리를 겹쳐 보기"),
-    "{{CANDLE_DESC}}": D["candles"]["desc"], "{{LB}}": LBL["bull"], "{{LS}}": LBL["bear"], "{{END_B}}": LBL["end_bull"],
+    "{{CANDLE_DESC}}": CD["desc"], "{{LB}}": LBL["bull"], "{{LS}}": LBL["bear"], "{{END_B}}": LBL["end_bull"],
     "{{END_S}}": LBL["end_bear"], "{{SIDE_B}}": LBL["side_bull"], "{{SIDE_S}}": LBL["side_bear"],
 }
 html = open(a.template, encoding="utf-8").read()
 for k, v in rep.items():
     html = html.replace(k, E(v))
-for k, v in {"{{TB}}": t["bull"], "{{TN}}": t["neutral"], "{{TS}}": t["bear"], "{{CANDLE_N}}": D["candles"]["lookback"]}.items():
+for k, v in {"{{CANDLE_N}}": NB}.items():
     html = html.replace(k, str(v))
-for k, v in {"{{LAYERS}}": layers, "{{MONEY_FIG}}": money_fig(), "{{OVERLAY_SVG}}": overlay_svg(), "{{CYCLE_SECTION}}": cycle_section(), "{{TIMELINE}}": timeline, "{{BULL}}": bull, "{{BEAR}}": bear, "{{FUNDAMENTALS}}": fund,
+for k, v in {"{{GAUGE}}": gauge(), "{{LAYERS}}": layers, "{{MONEY_FIG}}": money_fig(), "{{OVERLAY_SVG}}": overlay_svg(), "{{CYCLE_SECTION}}": cycle_section(), "{{TIMELINE}}": timeline, "{{BULL}}": bull, "{{BEAR}}": bear, "{{FUNDAMENTALS}}": fund,
              "{{CANDLE_SVG}}": candle_svg(), "{{LESSONS}}": lessons, "{{DRIVERS}}": drivers, "{{CAL}}": cal, "{{FOOT}}": foot, "{{CALLS}}": calls}.items():
     html = html.replace(k, v)
 assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
 open(a.out, "w", encoding="utf-8").write(html)
 print("ok", a.out, len(html))
+if D.get("asset_id"):
+    M.save_history(D["date"], D["asset_id"], [dict(layer="온도계", pos=POS)] + [dict(l, layer=l["name"], n=l.get("n_num")) for l in D["layers"]])

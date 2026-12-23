@@ -4,8 +4,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 /* VOICE: 신문 그래픽 데스크의 시장 심리 지면 — 차분하고 정확하게, 행동 지시 없이
-   IDEA: 여론조사 결과표 — 누가 어느 쪽에 몇 % 서 있는지를 한눈에
-   PICTURE: 첫 화면의 큰 심리 온도계 막대, 이어지는 층별 비율 막대
+   IDEA: 여론조사 결과표 — 누가 어느 쪽에 서 있고, 그게 평소와 얼마나 다른지를 한눈에
+   PICTURE: 첫 화면의 큰 심리 온도계(평소 대비 위치), 이어지는 층별 비율 막대
    COLOUR: 흰 종이 위 잉크, 강세 초록·약세 붉은 흙빛·중립 회색은 의미 색, 강조는 깊은 청록 하나
    TYPE: 제목 Nanum Myeongjo, 본문 IBM Plex Sans KR, 숫자 IBM Plex Mono
    LAYOUT: 한 단 기사 흐름(최대 1080px), 표·그림은 전폭, 폰에서는 한 줄씩 쌓임 */
@@ -48,15 +48,25 @@ p{margin:0}
 .meta b{color:var(--h-fg);font-weight:600}
 .quote{text-align:right;display:grid;gap:2px}
 .quote .px{font-family:var(--mono);font-size:clamp(2.4rem,5.5vw,4rem);font-weight:500;line-height:1;letter-spacing:-.03em}
-.quote .chg{font-family:var(--mono);color:var(--h-muted);font-size:.95rem}
+.quote .chg{font-variant-numeric:tabular-nums;color:var(--h-muted);font-size:.95rem}
 .quote small{color:var(--h-muted);font-size:.8rem}
 .lede{font-size:1.04rem;max-width:68ch;color:var(--h-fg);opacity:.92}
 .thermo{display:grid;gap:10px}
 .thermo .cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--h-muted)}
 .thermo .cap b{font-family:var(--display);font-size:1.15rem;color:var(--h-fg)}
-.big{display:flex;height:60px;border-radius:8px;overflow:hidden;font-family:var(--mono);font-weight:600;font-size:1.1rem}
-.big>div{display:flex;align-items:center;justify-content:center;color:var(--h-on);min-width:0}
-.big .sb{background:var(--h-good)}.big .sn{background:var(--h-neu)}.big .ss{background:var(--h-bad)}
+.gv{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.gv b{font-size:2.6rem;font-weight:500;line-height:1}
+.zones{position:relative;display:grid;grid-template-columns:40fr 20fr 40fr;height:52px;border-radius:8px;overflow:hidden}
+.zones .z{display:flex;align-items:center;justify-content:center;color:var(--h-on);font-weight:600;font-size:.92rem;padding-inline:4px;text-align:center;line-height:1.2}
+.zones .zs{background:var(--h-bad);justify-content:flex-start;padding-left:14px}.zones .zn{background:var(--h-neu)}.zones .zb{background:var(--h-good);justify-content:flex-end;padding-right:14px}
+.trk{position:absolute;inset:0}
+.trk i{position:absolute;top:0;bottom:0}
+.trk .mid{display:none}
+.trk .now{width:6px;margin-left:-3px;background:var(--h-fg);box-shadow:0 0 0 3px var(--h-bg)}
+.trk .prev{width:4px;margin-left:-2px;bottom:auto;height:13px;background:var(--h-bg)}
+.chgline{font-size:.95rem;max-width:80ch}
+.chgline b{color:var(--h-muted);font-weight:600;margin-right:8px}
+.nogauge{color:var(--h-muted)}
 .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--h-muted)}
 .how{font-size:.8rem;color:var(--h-muted)}
 .calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--h-line)}
@@ -89,7 +99,7 @@ section{display:grid;gap:20px;min-width:0}
 .bar>div{display:flex;align-items:center;padding-inline:8px;color:var(--on);min-width:0;white-space:nowrap;overflow:hidden}
 .bar .sb{background:var(--bull)}.bar .sn{background:var(--neu)}.bar .ss{background:var(--bear)}
 .lyr .rd{grid-column:2;font-size:.9rem;color:var(--muted)}
-.lyr .cnt{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.lyr .cnt{font-size:.78rem;color:var(--muted)}
 .lyr .viz{display:grid;gap:6px}
 .excl{font-size:.86rem;color:var(--muted)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
@@ -122,6 +132,18 @@ svg text{font-family:var(--sans)}
 .quotes q{font-size:.93rem;line-height:1.55;quotes:"“" "”"}
 .quotes cite{font-style:normal;font-size:.78rem;color:var(--muted)}
 .quotes cite a{color:var(--muted)}
+
+.posrow{display:grid;gap:4px;font-size:.84rem;color:var(--muted)}
+.posrow b{color:var(--ink)}
+.pos{position:relative;height:10px;border-radius:5px;background:var(--sunk);border:1px solid var(--line)}
+.pos i{position:absolute}
+.pos .mid{left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--muted)}
+.pos .now{width:12px;height:12px;border-radius:50%;background:var(--accent);top:-2px;margin-left:-6px}
+.pos .prev{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);background:var(--paper);top:-2px;margin-left:-6px}
+.gl{fill:none;stroke:var(--accent);stroke-width:2}
+.lesson .rec{font-size:.9rem}
+.lesson .rec::before{content:"실제 기록 · ";color:var(--accent);font-weight:600}
+.dh{font-size:.84rem;color:var(--muted)}
 
 /* 타임라인 */
 .tl{display:grid;border-top:1px solid var(--line)}
@@ -177,7 +199,7 @@ svg text{font-family:var(--sans)}
 /* 일정 */
 .cal{display:grid;border-top:1px solid var(--line)}
 .cal>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.cal .d{font-family:var(--mono);font-size:.9rem}
+.cal .d{font-variant-numeric:tabular-nums;font-size:.9rem}
 .cal .e b{font-weight:600}.cal .e span{display:block;font-size:.88rem;color:var(--muted)}
 .cal .s{font-size:.76rem;color:var(--muted);white-space:nowrap}
 
@@ -197,7 +219,6 @@ footer p{max-width:95ch}
 }
 @media (max-width:480px){
   .lesson{grid-template-columns:1fr}.lesson svg{width:100px}
-  .big{height:54px;font-size:1rem}
 }
 </style>
 
@@ -214,10 +235,12 @@ footer p{max-width:95ch}
     </div>
   </div>
   <p class="lede">{{LEDE}}</p>
-  <div class="thermo" role="img" aria-label="전체 심리 {{LB}} {{TB}}%, 중립 {{TN}}%, {{LS}} {{TS}}%">
-    <div class="cap"><b>지금 시장 심리</b><span>{{LB}} · 중립 · {{LS}} 비율</span></div>
-    <div class="big"><div class="sb" style="flex:{{TB}}">{{LB}} {{TB}}%</div><div class="sn" style="flex:{{TN}}">{{TN}}%</div><div class="ss" style="flex:{{TS}}">{{LS}} {{TS}}%</div></div>
-    <div class="ends"><span>{{END_B}}</span><span>{{END_S}}</span></div>
+  <div class="thermo">
+    <div class="cap"><b>지금 시장 심리</b><span>앞으로 몇 주를 보는 시각 · 자기 과거와 비교한 위치</span></div>
+    {{GAUGE}}
+    <div class="ends"><span>0 · 비교 기간 중 가장 {{LS}}</span><span>100 · 가장 {{LB}}</span></div>
+    <p class="chgline"><b>지난번과 달라진 점</b> {{CHANGE}}</p>
+    <p class="chgline"><b>1년 뒤 시각</b> {{LONG}}</p>
     <p class="how">{{THERMO_HOW}}</p>
   </div>
   <div class="calls">{{CALLS}}</div>
@@ -226,13 +249,14 @@ footer p{max-width:95ch}
 <main><div class="in">
 
 <section>
-  <div class="sh"><h2>누가 어느 쪽인가</h2><p>같은 시장을 보는 무리별로 생각을 나눠서 셌습니다. 막대 길이는 비율, 오른쪽 아래는 표본입니다.</p></div>
+  <div class="sh"><h2>누가 어느 쪽인가</h2><p>같은 시장을 보는 무리별로 생각을 나눠서 셌습니다. 막대는 응답 비율, 그 아래 점은 자기 과거와 비교한 위치입니다(채운 점 이번, 빈 점 지난번, 세로선 평소).</p></div>
   <div class="legend"><span><i style="background:var(--bull)"></i>{{LB}}</span><span><i style="background:var(--neu)"></i>중립</span><span><i style="background:var(--bear)"></i>{{LS}}</span></div>
   <div class="layers">{{LAYERS}}</div>
   <p class="excl">{{EXCLUDED}}</p>
   <div class="callout">
     <h3>{{DIV_TITLE}}</h3>
     <p>{{DIV_BODY}}</p>
+    <p class="dh">비교 기간: {{DIV_H}}</p>
     {{MONEY_FIG}}
   </div>
 </section>

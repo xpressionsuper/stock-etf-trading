@@ -1,0 +1,266 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-23 22:13:46",
+    "data_source": "yfinance",
+    "data_mode": "yfinance_only",
+    "history_days": 600,
+    "api_calls": {
+      "cache_entries": 9,
+      "api_calls_made": 0,
+      "rate_limit_reached": false
+    },
+    "etfs_analyzed": [
+      "RSP",
+      "SPY",
+      "IWM",
+      "TLT",
+      "SHY",
+      "HYG",
+      "LQD",
+      "XLY",
+      "XLP"
+    ],
+    "treasury_data_available": false
+  },
+  "composite": {
+    "composite_score": 26.0,
+    "zone": "Early Signal (Monitoring)",
+    "zone_color": "yellow",
+    "guidance": "Minor shifts detected. Worth monitoring but not actionable yet.",
+    "actions": [
+      "Increase monitoring frequency to bi-weekly",
+      "Review portfolio for regime sensitivity",
+      "Identify potential adjustment triggers",
+      "No position changes needed yet"
+    ],
+    "signaling_components": 1,
+    "strongest_signal": {
+      "component": "concentration",
+      "label": "Market Concentration (RSP/SPY)",
+      "score": 50
+    },
+    "weakest_signal": {
+      "component": "size_factor",
+      "label": "Size Factor (IWM/SPY)",
+      "score": 0
+    },
+    "data_quality": {
+      "available_count": 6,
+      "total_components": 6,
+      "label": "Complete (6/6 components)",
+      "missing_components": []
+    },
+    "component_scores": {
+      "concentration": {
+        "score": 50,
+        "weight": 0.25,
+        "weighted_contribution": 12.5,
+        "label": "Market Concentration (RSP/SPY)"
+      },
+      "yield_curve": {
+        "score": 30,
+        "weight": 0.2,
+        "weighted_contribution": 6.0,
+        "label": "Yield Curve (10Y-2Y)"
+      },
+      "credit_conditions": {
+        "score": 30,
+        "weight": 0.15,
+        "weighted_contribution": 4.5,
+        "label": "Credit Conditions (HYG/LQD)"
+      },
+      "size_factor": {
+        "score": 0,
+        "weight": 0.15,
+        "weighted_contribution": 0.0,
+        "label": "Size Factor (IWM/SPY)"
+      },
+      "equity_bond": {
+        "score": 0,
+        "weight": 0.15,
+        "weighted_contribution": 0.0,
+        "label": "Equity-Bond (SPY/TLT)"
+      },
+      "sector_rotation": {
+        "score": 30,
+        "weight": 0.1,
+        "weighted_contribution": 3.0,
+        "label": "Sector Rotation (XLY/XLP)"
+      }
+    }
+  },
+  "regime": {
+    "current_regime": "transitional",
+    "regime_label": "Transitional",
+    "regime_description": "Multiple components signaling change but no clear regime pattern. Market in flux between regimes.",
+    "confidence": "moderate",
+    "regime_scores": {
+      "concentration": 1,
+      "broadening": 3,
+      "contraction": 2,
+      "inflationary": 3,
+      "transitional": 3
+    },
+    "signaling_components": 1,
+    "transition_probability": {
+      "level": "minimal",
+      "probability_range": "<20%",
+      "signaling_count": 1,
+      "avg_component_score": 23.3,
+      "ambiguous": true,
+      "from_regime": null,
+      "to_regime": null
+    },
+    "portfolio_posture": "Increase diversification. Gradual repositioning. Avoid concentrated bets. Monitor weekly for regime clarity.",
+    "evidence": [
+      {
+        "component": "Market Concentration (RSP/SPY)",
+        "score": 50,
+        "signal": "TRANSITION ZONE: RSP/SPY MAs converging, potential crossover ahead",
+        "direction": "broadening"
+      }
+    ],
+    "tied_regimes": [
+      "broadening",
+      "inflationary"
+    ],
+    "consistency": {
+      "concentration": "neutral",
+      "yield_curve": "neutral",
+      "credit_conditions": "neutral",
+      "size_factor": "neutral",
+      "equity_bond": "neutral",
+      "sector_rotation": "neutral"
+    }
+  },
+  "components": {
+    "concentration": {
+      "score": 50,
+      "signal": "TRANSITION ZONE: RSP/SPY MAs converging, potential crossover ahead",
+      "data_available": true,
+      "direction": "broadening",
+      "momentum_qualifier": "N/A",
+      "current_ratio": NaN,
+      "current_date": "2026-12-22",
+      "sma_6m": NaN,
+      "sma_12m": NaN,
+      "roc_3m": NaN,
+      "roc_12m": NaN,
+      "percentile": 0.0,
+      "crossover": {
+        "type": "golden_cross",
+        "bars_ago": 1,
+        "gap_pct": NaN
+      },
+      "monthly_points": 29
+    },
+    "yield_curve": {
+      "score": 30,
+      "signal": "PROXY (SHY/TLT): stable signal, score=30",
+      "data_available": true,
+      "data_source": "shy_tlt_proxy",
+      "direction": "stable",
+      "curve_state": "proxy_only",
+      "steepening_type": null,
+      "current_spread": null,
+      "current_10y": null,
+      "current_2y": null,
+      "current_date": "2026-12-22",
+      "proxy_ratio": NaN,
+      "sma_6m": NaN,
+      "sma_12m": NaN,
+      "roc_3m": NaN,
+      "roc_12m": NaN,
+      "percentile": 0.0,
+      "crossover": {
+        "type": "golden_cross",
+        "bars_ago": 7,
+        "gap_pct": NaN
+      },
+      "monthly_points": 29
+    },
+    "credit_conditions": {
+      "score": 30,
+      "signal": "STABLE: Credit conditions stable (HYG/LQD=nan)",
+      "data_available": true,
+      "direction": "easing",
+      "momentum_qualifier": "N/A",
+      "current_ratio": NaN,
+      "current_date": "2026-12-22",
+      "sma_6m": NaN,
+      "sma_12m": NaN,
+      "roc_3m": NaN,
+      "roc_12m": NaN,
+      "percentile": 0.0,
+      "crossover": {
+        "type": "golden_cross",
+        "bars_ago": 8,
+        "gap_pct": NaN
+      },
+      "monthly_points": 29
+    },
+    "size_factor": {
+      "score": 0,
+      "signal": "STABLE: Size factor stable, neutral size factor (IWM/SPY=nan)",
+      "data_available": true,
+      "direction": "neutral",
+      "momentum_qualifier": "N/A",
+      "current_ratio": NaN,
+      "current_date": "2026-12-22",
+      "sma_6m": NaN,
+      "sma_12m": NaN,
+      "roc_3m": NaN,
+      "roc_12m": NaN,
+      "percentile": 0.0,
+      "crossover": {
+        "type": "none",
+        "bars_ago": null,
+        "gap_pct": NaN
+      },
+      "monthly_points": 29
+    },
+    "equity_bond": {
+      "score": 0,
+      "signal": "STABLE: Equity-bond stable, positive correlation (inflationary) (SPY/TLT=nan)",
+      "data_available": true,
+      "direction": "neutral",
+      "momentum_qualifier": "N/A",
+      "correlation_regime": "positive",
+      "current_ratio": NaN,
+      "current_date": "2026-12-22",
+      "sma_6m": NaN,
+      "sma_12m": NaN,
+      "roc_3m": NaN,
+      "roc_12m": NaN,
+      "percentile": 0.0,
+      "correlation_6m": NaN,
+      "correlation_12m": NaN,
+      "crossover": {
+        "type": "none",
+        "bars_ago": null,
+        "gap_pct": NaN
+      },
+      "monthly_points": 29
+    },
+    "sector_rotation": {
+      "score": 30,
+      "signal": "STABLE: Sector rotation stable, risk_off (XLY/XLP=nan)",
+      "data_available": true,
+      "direction": "risk_off",
+      "momentum_qualifier": "N/A",
+      "current_ratio": NaN,
+      "current_date": "2026-12-22",
+      "sma_6m": NaN,
+      "sma_12m": NaN,
+      "roc_3m": NaN,
+      "roc_12m": NaN,
+      "percentile": 0.0,
+      "crossover": {
+        "type": "death_cross",
+        "bars_ago": 8,
+        "gap_pct": NaN
+      },
+      "monthly_points": 29
+    }
+  }
+}
