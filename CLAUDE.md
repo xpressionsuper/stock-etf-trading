@@ -147,8 +147,7 @@
 - **himself65/finance-skills** — 단독 스킬(`npx skills add himself65/finance-skills --skill <이름> -g -a claude-code -y`,
   실체 `~/.agents/skills/`). 마켓플레이스 이름이 JoelLewis와 같아 플러그인으로는 설치하지 않았다.
   쓰는 것: yfinance-data, earnings-recap, estimate-analysis, company-valuation, stock-correlation, etf-premium, hormuz-strait.
-  설치돼 있지만 아직 못 쓰는 것: twitter-reader(opencli 미설치 — 깔면 X 공백을 메울 수 있음),
-  finance-sentiment(`ADANOS_API_KEY` 없음), fintel-data(`FINTEL_API_KEY` 없음, 유료).
+  설치돼 있지만 아직 못 쓰는 것: finance-sentiment(`ADANOS_API_KEY` 없음), fintel-data(`FINTEL_API_KEY` 없음, 유료).
 - **tradingview MCP (2026-12-20 설치):** `uv`(winget `astral-sh.uv`) + 사용자 범위 MCP 서버 `tradingview`
   (`uvx --python 3.12 --from git+https://github.com/atilaahmettaner/tradingview-mcp@898ccd33… tradingmcp`).
   스킬 문서가 고정한 옛 커밋은 의존 패키지 `tradingview-screener`가 PyPI에서 삭제돼 설치되지 않아, 원본 1.0.0(12/6)으로
