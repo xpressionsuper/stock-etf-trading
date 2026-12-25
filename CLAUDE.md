@@ -212,3 +212,11 @@ FMP 무료 키를 `.env`에 `FMP_API_KEY=...`로 둔다(커밋 금지). macro-re
 - 온도계 재료와 과거 값 계산은 같은 폴더의 `build.py`가 한다. 숫자를 손으로 적지 않는다.
 - FRED는 브라우저 흉내 헤더(Mozilla)를 쓰면 응답이 멈춘다. metrics.py가 쓰는 헤더를 그대로 둔다.
 - 사실 문장(최고치·순위·"몇 주 만")은 저장된 자료로 계산해 확인한 뒤 쓴다. 은행 전망은 매번 새로 찾고 지난 리포트 숫자를 옮겨 오지 않는다.
+
+## 주간 자동 실행 (2026-12-25)
+
+- `.github/workflows/weekly.yml`이 매주 토요일 09:17 KST에 금·원달러 리포트를 GitHub 서버에서 만들고, `scripts/gate.py`를 통과한 것만 커밋·배포한다.
+  PC는 꺼져 있어도 된다. 수동 실행: `gh workflow run weekly.yml -f publish=true`(false면 시험만).
+- 자료 수집·온도계 계산 `scripts/collect.py`, 지시문 `scripts/weekly_prompt.md`, 스킬 설치(버전 고정) `scripts/install_skills.sh`.
+- 봇이 main에 직접 커밋하므로 이 PC에서 작업하기 전에 `git pull`을 먼저 한다.
+- 인증은 저장소 Secret `CLAUDE_CODE_OAUTH_TOKEN`. 만료되면 `claude setup-token`으로 새로 만들어 바꾼다.
