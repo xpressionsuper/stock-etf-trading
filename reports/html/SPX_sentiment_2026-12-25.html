@@ -1,0 +1,310 @@
+<title>S&amp;P 500 심리 지도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* VOICE: 신문 그래픽 데스크의 시장 심리 지면 — 차분하고 정확하게, 행동 지시 없이
+   IDEA: 여론조사 결과표 — 누가 어느 쪽에 서 있고, 그게 평소와 얼마나 다른지를 한눈에
+   PICTURE: 첫 화면의 큰 심리 온도계(평소 대비 위치), 이어지는 층별 비율 막대
+   COLOUR: 흰 종이 위 잉크, 강세 초록·약세 붉은 흙빛·중립 회색은 의미 색, 강조는 깊은 청록 하나
+   TYPE: 제목 Nanum Myeongjo, 본문 IBM Plex Sans KR, 숫자 IBM Plex Mono
+   LAYOUT: 한 단 기사 흐름(최대 1080px), 표·그림은 전폭, 폰에서는 한 줄씩 쌓임 */
+:root{
+  --bg:#eef1f5; --paper:#ffffff; --sunk:#e4e9f0; --ink:#0f1a2a; --muted:#536075; --line:#d3dae4;
+  --accent:#1f4f8a; --bull:#137044; --bear:#b8352a; --neu:#5f6b7a; --on:#ffffff;
+  --bull-t:rgba(19,112,68,.13); --bear-t:rgba(184,53,42,.11); --accent-t:rgba(31,79,138,.10);
+  /* 히어로는 두 테마 모두 '야간 시장' 남색 톤으로 고정 */
+  --h-bg:#0c1522; --h-bg2:#13233a; --h-fg:#eef2f8; --h-muted:#9aa8bd; --h-line:rgba(154,168,189,.18);
+  --h-good:#5fd39a; --h-bad:#ff8b7b; --h-neu:#8796ab; --h-on:#0c1522;
+  --display:"Nanum Myeongjo","Batang",serif; --sans:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a0f17; --paper:#111a26; --sunk:#0d1520; --ink:#e7ecf3; --muted:#95a2b6; --line:#223042;
+  --accent:#86b2ee; --bull:#55c98d; --bear:#f2806f; --neu:#7f8da0; --on:#0a0f17;
+  --bull-t:rgba(85,201,141,.15); --bear-t:rgba(242,128,111,.14); --accent-t:rgba(134,178,238,.12);
+  --h-bg:#070c14; --h-bg2:#0f1c2f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0f17; --paper:#111a26; --sunk:#0d1520; --ink:#e7ecf3; --muted:#95a2b6; --line:#223042;
+  --accent:#86b2ee; --bull:#55c98d; --bear:#f2806f; --neu:#7f8da0; --on:#0a0f17;
+  --bull-t:rgba(85,201,141,.15); --bear-t:rgba(242,128,111,.14); --accent-t:rgba(134,178,238,.12);
+  --h-bg:#070c14; --h-bg2:#0f1c2f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+a{color:var(--accent)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.b{color:var(--bull)}.r{color:var(--bear)}.m{color:var(--muted)}
+
+/* 첫 화면: 남색 히어로 밴드 */
+.hero{background:radial-gradient(120% 90% at 85% 0%,var(--h-bg2),var(--h-bg) 60%);color:var(--h-fg)}
+.hero .in{padding-block:44px 28px;display:grid;gap:24px}
+.hero-top{display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:end}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4.2vw,3.1rem);line-height:1.22;letter-spacing:-.01em;max-width:20ch}
+.meta{color:var(--h-muted);font-size:.9rem;margin-top:14px}
+.meta b{color:var(--h-fg);font-weight:600}
+.quote{text-align:right;display:grid;gap:2px}
+.quote .px{font-family:var(--mono);font-size:clamp(2.4rem,5.5vw,4rem);font-weight:500;line-height:1;letter-spacing:-.03em}
+.quote .chg{font-variant-numeric:tabular-nums;color:var(--h-muted);font-size:.95rem}
+.quote small{color:var(--h-muted);font-size:.8rem}
+.lede{font-size:1.04rem;max-width:68ch;color:var(--h-fg);opacity:.92}
+.thermo{display:grid;gap:10px}
+.thermo .cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--h-muted)}
+.thermo .cap b{font-family:var(--display);font-size:1.15rem;color:var(--h-fg)}
+.gv{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.gv b{font-size:2.6rem;font-weight:500;line-height:1}
+.zones{position:relative;display:grid;grid-template-columns:40fr 20fr 40fr;height:52px;border-radius:8px;overflow:hidden}
+.zones .z{display:flex;align-items:center;justify-content:center;color:var(--h-on);font-weight:600;font-size:.92rem;padding-inline:4px;text-align:center;line-height:1.2}
+.zones .zs{background:var(--h-bad);justify-content:flex-start;padding-left:14px}.zones .zn{background:var(--h-neu)}.zones .zb{background:var(--h-good);justify-content:flex-end;padding-right:14px}
+.trk{position:absolute;inset:0}
+.trk i{position:absolute;top:0;bottom:0}
+.trk .mid{display:none}
+.trk .now{width:6px;margin-left:-3px;background:var(--h-fg);box-shadow:0 0 0 3px var(--h-bg)}
+.trk .prev{width:4px;margin-left:-2px;bottom:auto;height:13px;background:var(--h-bg)}
+.chgline{font-size:.95rem;max-width:80ch}
+.chgline b{color:var(--h-muted);font-weight:600;margin-right:8px}
+.nogauge{color:var(--h-muted)}
+.ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--h-muted)}
+.how{font-size:.8rem;color:var(--h-muted)}
+.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--h-line)}
+.calls>div{padding:18px 20px 4px 0;display:grid;gap:4px;min-width:0;align-content:start}
+.calls>div+div{padding-left:20px;border-left:1px solid var(--h-line)}
+.calls span{font-size:.8rem;color:var(--h-muted)}
+.calls b{font-size:1.1rem;font-weight:600}
+.calls p{font-size:.85rem;color:var(--h-muted)}
+.money2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.money2>div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.money2 h4{margin:0;font-size:.95rem}
+.money2 ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.9rem}
+.money2 li span{color:var(--muted)}
+.lyr .na{font-size:.88rem;color:var(--muted);background:var(--sunk);border-radius:6px;padding:6px 10px}
+.calls .g{color:var(--h-good)}.calls .rr{color:var(--h-bad)}.calls .w{color:var(--h-fg)}
+
+/* 섹션 */
+main .in{display:grid;gap:64px;padding-block:52px 72px}
+section{display:grid;gap:20px;min-width:0}
+.sh{display:grid;gap:6px;max-width:70ch}
+.sh h2{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,2.6vw,1.85rem);line-height:1.3}
+.sh p{color:var(--muted)}
+
+/* 층별 막대 */
+.layers{display:grid;border-top:1px solid var(--line)}
+.lyr{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.lyr .nm b{display:block;font-size:1rem}
+.lyr .nm span{font-size:.8rem;color:var(--muted)}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;font-family:var(--mono);font-size:.82rem;font-weight:600}
+.bar>div{display:flex;align-items:center;padding-inline:8px;color:var(--on);min-width:0;white-space:nowrap;overflow:hidden}
+.bar .sb{background:var(--bull)}.bar .sn{background:var(--neu)}.bar .ss{background:var(--bear)}
+.lyr .rd{grid-column:2;font-size:.9rem;color:var(--muted)}
+.lyr .cnt{font-size:.78rem;color:var(--muted)}
+.lyr .viz{display:grid;gap:6px}
+.excl{font-size:.86rem;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.callout{background:var(--accent-t);border-radius:12px;padding:22px 24px;display:grid;gap:12px}
+.callout h3{font-family:var(--display);font-size:1.25rem;color:var(--accent)}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto}
+.fig.wide svg{min-width:640px}
+.figcap{font-size:.84rem;color:var(--muted)}
+svg text{font-family:var(--sans)}
+.ax{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.grid{stroke:var(--line)}
+.px{fill:none;stroke:var(--ink);stroke-width:2}.px.cmp{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 4}
+.pin circle{fill:var(--accent)}.pin text{fill:var(--on);font-family:var(--mono);font-size:11px;font-weight:600}
+.pinline{stroke:var(--accent);stroke-dasharray:2 3}
+.band{fill:var(--sunk)}
+.lbl{fill:var(--ink);font-size:12px}.lbl-m{fill:var(--muted);font-size:11px}
+.fb{fill:var(--bull)}.fn{fill:var(--neu)}.fs{fill:var(--bear)}
+
+/* 사이클 */
+.cyc path.curve{fill:none;stroke:var(--muted);stroke-width:2}
+.cyc .stage{fill:var(--muted);font-size:12px}
+.cyc .now{fill:var(--accent)}
+.cyc .halo{fill:var(--accent-t)}
+.cyc .nowlbl{fill:var(--accent);font-size:13px;font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quotes blockquote{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;align-content:space-between}
+.quotes q{font-size:.93rem;line-height:1.55;quotes:"“" "”"}
+.quotes cite{font-style:normal;font-size:.78rem;color:var(--muted)}
+.quotes cite a{color:var(--muted)}
+
+.posrow{display:grid;gap:4px;font-size:.84rem;color:var(--muted)}
+.posrow b{color:var(--ink)}
+.pos{position:relative;height:10px;border-radius:5px;background:var(--sunk);border:1px solid var(--line)}
+.pos i{position:absolute}
+.pos .mid{left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--muted)}
+.pos .now{width:12px;height:12px;border-radius:50%;background:var(--accent);top:-2px;margin-left:-6px}
+.pos .prev{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);background:var(--paper);top:-2px;margin-left:-6px}
+.gl{fill:none;stroke:var(--accent);stroke-width:2}
+.lesson .rec{font-size:.9rem}
+.lesson .rec::before{content:"실제 기록 · ";color:var(--accent);font-weight:600}
+.dh{font-size:.84rem;color:var(--muted)}
+
+/* 타임라인 */
+.tl{display:grid;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:2.2em 4.2em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.ev .no{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on);font-family:var(--mono);font-size:.8rem;font-weight:600;display:grid;place-items:center;margin-top:2px}
+.ev .dt{font-family:var(--mono);font-size:.9rem;color:var(--muted);padding-top:1px}
+.ev .tx{display:grid;gap:3px}
+.ev .tx b{font-weight:600}
+.ev .tx span{font-size:.9rem;color:var(--muted)}
+
+/* 양쪽 이야기 */
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.side{display:grid;gap:14px;align-content:start}
+.side h3{font-family:var(--display);font-size:1.15rem}
+.arg{display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
+.arg b{font-size:.98rem}
+.arg p{font-size:.92rem;color:var(--muted)}
+.arg .w{font-size:.84rem;color:var(--ink)}
+.arg .w::before{content:"지켜볼 것 · ";color:var(--muted)}
+
+/* 캔들 차트 분석 */
+.cnd .wick{stroke:var(--muted);stroke-width:1.2}
+.cnd .up{fill:var(--paper);stroke:var(--bull);stroke-width:1.4}
+.cnd .dn{fill:var(--bear);stroke:var(--bear);stroke-width:1.4}
+.cnd .hl{fill:var(--accent-t);stroke:var(--accent);stroke-dasharray:3 3}
+.cnd .hln{fill:var(--accent);font-family:var(--mono);font-size:12px;font-weight:600}
+.cnd .ma{fill:none;stroke:var(--accent);stroke-width:1.3;opacity:.7}
+.lessons{display:grid;gap:14px}
+.lesson{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;align-items:start}
+.lesson svg{width:120px;height:auto;display:block}
+.lesson h3{font-size:1.02rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lesson h3 .no{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.lesson .f{font-size:.9rem}
+.lesson .bk{font-size:.9rem;color:var(--muted)}
+.lesson .bk::before{content:"교재 해석 · ";color:var(--accent);font-weight:600}
+.sch .wick{stroke:var(--ink);stroke-width:2}
+.sch .up{fill:var(--paper);stroke:var(--bull);stroke-width:2}
+.sch .dn{fill:var(--bear);stroke:var(--bear);stroke-width:2}
+.sch .ghost{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+
+/* 분위기 */
+.drivers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.drv{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.drv .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.drv .hd b{font-size:.95rem}
+.drv .hd .num{font-size:1.1rem}
+.drv svg{width:100%;height:60px;display:block}
+.drv .sp{fill:none;stroke:var(--ink);stroke-width:1.6}
+.drv .spd{fill:var(--ink)}
+.drv .tag{font-size:.78rem;font-weight:600}
+.drv p{font-size:.88rem;color:var(--muted)}
+
+/* 일정 */
+.cal{display:grid;border-top:1px solid var(--line)}
+.cal>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cal .d{font-variant-numeric:tabular-nums;font-size:.9rem}
+.cal .e b{font-weight:600}.cal .e span{display:block;font-size:.88rem;color:var(--muted)}
+.cal .s{font-size:.76rem;color:var(--muted);white-space:nowrap}
+
+footer{border-top:1px solid var(--line)}
+footer .in{padding-block:26px 40px;display:grid;gap:8px;font-size:.82rem;color:var(--muted)}
+footer p{max-width:95ch}
+
+@media (max-width:760px){
+  .lyr{grid-template-columns:1fr}.lyr .rd{grid-column:1}
+  .split2,.sides,.hero-top,.money2{grid-template-columns:1fr}
+  .quote{text-align:left}
+  .quotes,.drivers{grid-template-columns:1fr}
+  .cal>div{grid-template-columns:6em minmax(0,1fr)}.cal .s{grid-column:2}
+}
+@media (max-width:560px){
+  .calls{grid-template-columns:1fr}.calls>div+div{padding-left:0;border-left:0;border-top:1px solid var(--h-line)}.calls>div{padding-bottom:14px}
+}
+@media (max-width:480px){
+  .lesson{grid-template-columns:1fr}.lesson svg{width:100px}
+}
+</style>
+
+<div class="hero"><div class="in">
+  <div class="hero-top">
+    <div>
+      <h1>개인의 말은 풀렸는데, 회사채 시장은 아직 긴장을 놓지 않았다</h1>
+      <p class="meta"><b>S&amp;P 500</b> · 2026-12-24 조기 마감 종가 · 2026-12-25 작성 · 시장 심리 리포트</p>
+    </div>
+    <div class="quote">
+      <div class="px">7,431</div>
+      <div class="chg">일주일 전(12/18) 대비 +1.8% · 10/6 고점 7,819 대비 -5.0% · 올해 +8.6%</div>
+      <small>포인트 · 12/24 종가</small>
+    </div>
+  </div>
+  <p class="lede">S&amp;P 500은 12월 15일 저점에서 7거래일 만에 7.8% 올랐습니다. AAII 설문의 약세 응답은 한 주 만에 7%포인트 줄었고, 옵션 시장의 긴장도도 1년 중 낮은 편으로 내려왔습니다. 그런데 신용이 낮은 기업이 빚을 낼 때 더 얹어 주는 이자는 3.55%포인트로, 3년 기록과 비교하면 여전히 높은 쪽입니다. 나스닥은 10월 고점에서 8.7% 낮아 S&amp;P 500(5.0%)보다 회복이 더딥니다.</p>
+  <div class="thermo">
+    <div class="cap"><b>지금 시장 심리</b><span>앞으로 몇 주를 보는 시각 · 자기 과거와 비교한 위치</span></div>
+    <p class="gv"><b class="num">38</b><span>평소보다 약세 쪽 · 일주일 전 24에서 +14</span></p><div class="zones"><div class="trk" aria-hidden="true"><i class="mid"></i><i class="prev" style="left:24%"></i><i class="now" style="left:38%"></i></div><div class="z zs">약세 쪽</div><div class="z zn">평소 수준</div><div class="z zb">강세 쪽</div></div>
+    <div class="ends"><span>0 · 비교 기간 중 가장 약세</span><span>100 · 가장 강세</span></div>
+    <p class="chgline"><b>지난번과 달라진 점</b> 개인 설문(42→62)과 기관 운용사 선물(24→43)이 함께 올랐습니다. 회사채 가산금리(5→8)는 거의 그대로여서 평균을 끌어내립니다. 최근 석 달 중 가장 낮았던 때는 11/20의 19입니다.</p>
+    <p class="chgline"><b>1년 뒤 시각</b> 1년 뒤 시각은 대체로 위쪽입니다. CNBC가 12/15 집계한 월가 13곳의 2027년 말 전망치 평균은 8,423입니다. 다만 JP모건과 제프리스가 최근 숫자를 낮췄고, 스티펠은 지금보다 낮은 7,000을 봅니다.</p>
+    <p class="how">세 재료가 각자 최근 약 3년의 자기 기록에서 어느 자리인지를 같은 무게로 평균했습니다. 50이 평소입니다. 기준일은 AAII 개인 설문 12/23, CFTC 기관 운용사 선물 12/21, 회사채 가산금리 12/23입니다. 가산금리는 부호를 뒤집어, 높을수록 투자자가 편안하다는 뜻입니다. 주식 자체가 아니라 위험 자산 전반의 자금 사정을 봅니다.</p>
+  </div>
+  <div class="calls"><div><span>개인 투자자</span><b class="g">약세 응답이 크게 줄었다</b><p>AAII 강세 41.5% · 약세 33.2%. 한 주 전에는 39.2% · 40.2%</p></div><div><span>전문가</span><b class="w">1년 뒤는 위가 다수, 폭은 줄었다</b><p>2027년 말 전망치 평균 8,423. 이달 JP모건 7,700, 제프리스 8,200으로 낮춤</p></div><div><span>실제 돈</span><b class="rr">선물은 평소, 회사채는 긴장</b><p>기관 운용사 롱 84%는 평소 수준. 회사채 가산금리는 3년 중 높은 쪽</p></div></div>
+</div></div>
+
+<main><div class="in">
+
+<section>
+  <div class="sh"><h2>누가 어느 쪽인가</h2><p>같은 시장을 보는 무리별로 생각을 나눠서 셌습니다. 막대는 응답 비율, 그 아래 점은 자기 과거와 비교한 위치입니다(채운 점 이번, 빈 점 지난번, 세로선 평소).</p></div>
+  <div class="legend"><span><i style="background:var(--bull)"></i>강세</span><span><i style="background:var(--neu)"></i>중립</span><span><i style="background:var(--bear)"></i>약세</span></div>
+  <div class="layers"><div class="lyr"><div class="nm"><b>개인 투자자 · 설문</b><span>AAII 주간 설문, 12/23</span></div><div class="viz"><div class="bar" role="img" aria-label="강세 41.5%, 중립 25.4%, 약세 33.2%"><div class="sb" style="flex:41.5">41.5%</div><div class="sn" style="flex:25.4">25.4%</div><div class="ss" style="flex:33.2">33.2%</div></div><div class="posrow"><div class="pos" aria-hidden="true"><i class="mid"></i><i class="prev" style="left:42%"></i><i class="now" style="left:62%"></i></div><span>최근 3년 156주의 기록과 비교해 100점 중 62점(50이 평소) · <b>평소보다 강세 쪽</b></span></div><span class="cnt">응답 인원 미공개</span></div><p class="rd">앞으로 6개월을 묻는 설문입니다. 강세에서 약세를 뺀 값이 -1.0에서 +8.3로 돌아섰습니다. 최근 1년 중 약세가 가장 많았던 9/16에는 약세 53.3%였습니다.</p></div><div class="lyr"><div class="nm"><b>개인 투자자 · 커뮤니티</b><span>Reddit·유튜브 등</span></div><div class="viz"><p class="na">자동 실행에서는 커뮤니티 글을 모으지 않습니다.</p><span class="cnt">수집 안 함</span></div><p class="rd">조용하다는 뜻이 아니라 확인하지 않았다는 뜻입니다.</p></div><div class="lyr"><div class="nm"><b>전문가 · 단기</b><span>앞으로 몇 주</span></div><div class="viz"><p class="na">매주 무료로 공개되는 전문가 설문이 없어 비율을 내지 않습니다. NAAIM 설문은 2026년 8월부터 유료이고 공개값은 3개월 늦습니다.</p><span class="cnt">비율 없음</span></div><p class="rd">개별 발언은 엇갈립니다. 야데니는 연말 상승이 시작됐을 수 있다고 봤고, 호라이즌의 스콧 래드너는 가능하지만 기본 시나리오는 아니라고 했습니다.</p></div><div class="lyr"><div class="nm"><b>전문가 · 1년 뒤</b><span>월가의 2027년 말 전망치</span></div><div class="viz"><p class="na">평균 8,423, 중간값 8,550. 최고는 도이체방크 9,000, 최저는 JP모건 7,700입니다. 집계 밖의 스티펠은 7,000입니다. 비교 기준 없음(과거 전망 기록이 아직 없습니다).</p><span class="cnt">13곳 집계(CNBC 12/15)</span></div><p class="rd">골드만삭스·모건스탠리·바클레이스 8,700 · 제프리스 8,200 · 뱅크오브아메리카 7,800. JP모건은 AI 투자에 돈을 대는 여건이 나빠지는 것을 가장 큰 위험으로 꼽았습니다.</p></div><div class="lyr"><div class="nm"><b>기관 운용사 선물</b><span>CFTC Asset Manager, 12/21</span></div><div class="viz"><div class="bar" role="img" aria-label="강세 84%, 중립 0%, 약세 16%"><div class="sb" style="flex:84">84%</div><div class="ss" style="flex:16">16%</div></div><div class="posrow"><div class="pos" aria-hidden="true"><i class="mid"></i><i class="prev" style="left:24%"></i><i class="now" style="left:43%"></i></div><span>최근 3년 158회의 기록과 비교해 100점 중 43점(50이 평소) · <b>평소 수준</b></span></div><span class="cnt">롱 1,106,478 · 숏 206,793 계약</span></div><p class="rd">연기금과 운용사는 늘 롱이 훨씬 많아 84%는 평소 수준입니다. 12/16과 비교하면 숏이 23.3만→20.7만, 롱도 112.4만→110.6만 계약으로 줄었습니다. 새로 사들였다기보다 숏을 줄인 영향이 컸습니다.</p></div><div class="lyr"><div class="nm"><b>회사채 가산금리</b><span>미국 하이일드, 12/23</span></div><div class="viz"><p class="na">신용등급이 낮은 기업이 국채보다 더 얹어 주는 이자입니다. 찬반 비율이 없는 시장 가격이라 위치만 냅니다.</p><div class="posrow"><div class="pos" aria-hidden="true"><i class="mid"></i><i class="prev" style="left:5%"></i><i class="now" style="left:8%"></i></div><span>최근 3년 786일의 기록과 비교해 100점 중 8점(50이 평소) · <b>평소보다 뚜렷한 약세</b></span></div><span class="cnt">3.55%포인트</span></div><p class="rd">8/28 2.60에서 12/15 3.91까지 벌어졌다가 조금 좁혀졌습니다. 주가는 많이 되돌렸지만 돈을 빌려주는 쪽의 경계는 덜 풀렸습니다.</p></div><div class="lyr"><div class="nm"><b>옵션 시장의 긴장도</b><span>변동성 지수(VIX), 12/24</span></div><div class="viz"><p class="na">최근 1년과 비교해 100점 중 6점(100이 가장 긴장). 11/20에는 35.9까지 올랐습니다.</p><span class="cnt">VIX 14.8</span></div><p class="rd">최근 20거래일의 실제 흔들림은 1년으로 환산해 21%인데 옵션은 앞으로 한 달을 15%로 봅니다. 보통은 옵션 쪽이 더 높습니다. 연말 휴장이 낀 때라 낮게 나온 영향도 있을 수 있습니다. 방향이 아니라 흔들림의 크기라 강세·약세로 세지 않습니다.</p></div><div class="lyr"><div class="nm"><b>예측시장</b><span>Polymarket, 12월 말까지 닿을 수준</span></div><div class="viz"><p class="na">12월 말까지 한 번이라도 닿을 확률: 8,000 이상 0.9%, 6,200 이하 0.6%.</p><span class="cnt">12/25 조회</span></div><p class="rd">남은 거래일이 나흘뿐이고 두 구간 모두 지금과 멀어, 큰 움직임을 예상하는 사람이 적다는 정도만 알 수 있습니다.</p></div></div>
+  <p class="excl">헤지펀드 선물(CFTC Leveraged Funds)의 숏은 현물과 선물의 가격 차이를 노린 거래가 섞여 있어 약세 의견으로 세지 않았습니다.</p>
+  <div class="callout">
+    <h3>말과 돈이 다른 곳</h3>
+    <p>개인 설문은 100점 중 62점으로 평소보다 조금 밝은데, 회사채 시장은 8점입니다. 54점 차이입니다. 옵션 시장도 개인 쪽에 가깝게 차분합니다. 회사채가 더 조심스러운 배경으로는 AI 투자에 들어간 빚이 꼽힙니다. 12/20 공개된 아폴로 자료에서 데이터센터 기업의 가산금리는 약 5.75%포인트로, 전체 하이일드(약 3.55)보다 훨씬 높습니다. 기관 운용사 선물(43점)은 그 사이, 평소 수준입니다.</p>
+    <p class="dh">비교 기간: 12/21~23에 잰 현재 심리끼리. AAII는 앞으로 6개월을 묻고, 가산금리에는 그보다 긴 기간의 부도 걱정도 섞여 있습니다</p>
+    <div class="fig"><svg viewBox="0 0 680 210" role="img" aria-label="기관 운용사 선물 롱·숏 계약 수 추이"><line x1="52" x2="670" y1="180.0" y2="180.0" class="grid"/><text x="46" y="184.0" class="ax" text-anchor="end">0k</text><line x1="52" x2="670" y1="127.6" y2="127.6" class="grid"/><text x="46" y="131.6" class="ax" text-anchor="end">400k</text><line x1="52" x2="670" y1="75.2" y2="75.2" class="grid"/><text x="46" y="79.2" class="ax" text-anchor="end">800k</text><line x1="52" x2="670" y1="22.8" y2="22.8" class="grid"/><text x="46" y="26.8" class="ax" text-anchor="end">1,200k</text><rect x="57.3" y="35.3" width="15.9" height="144.7" class="fb"/><rect x="75.2" y="153.7" width="15.9" height="26.3" class="fs"/><text x="73.2" y="200" class="ax" text-anchor="middle">9/29</text><rect x="101.4" y="35.0" width="15.9" height="145.0" class="fb"/><rect x="119.3" y="153.8" width="15.9" height="26.2" class="fs"/><rect x="145.6" y="34.5" width="15.9" height="145.5" class="fb"/><rect x="163.5" y="154.5" width="15.9" height="25.5" class="fs"/><text x="161.5" y="200" class="ax" text-anchor="middle">10/13</text><rect x="189.7" y="35.7" width="15.9" height="144.3" class="fb"/><rect x="207.6" y="153.8" width="15.9" height="26.2" class="fs"/><rect x="233.9" y="34.4" width="15.9" height="145.6" class="fb"/><rect x="251.8" y="155.4" width="15.9" height="24.6" class="fs"/><text x="249.8" y="200" class="ax" text-anchor="middle">10/27</text><rect x="278.0" y="34.4" width="15.9" height="145.6" class="fb"/><rect x="295.9" y="156.0" width="15.9" height="24.0" class="fs"/><rect x="322.2" y="33.8" width="15.9" height="146.2" class="fb"/><rect x="340.0" y="153.6" width="15.9" height="26.4" class="fs"/><text x="338.0" y="200" class="ax" text-anchor="middle">11/10</text><rect x="366.3" y="33.0" width="15.9" height="147.0" class="fb"/><rect x="384.2" y="150.2" width="15.9" height="29.8" class="fs"/><rect x="410.4" y="29.3" width="15.9" height="150.7" class="fb"/><rect x="428.3" y="149.4" width="15.9" height="30.6" class="fs"/><text x="426.3" y="200" class="ax" text-anchor="middle">11/24</text><rect x="454.6" y="29.1" width="15.9" height="150.9" class="fb"/><rect x="472.5" y="151.1" width="15.9" height="28.9" class="fs"/><rect x="498.7" y="31.5" width="15.9" height="148.5" class="fb"/><rect x="516.6" y="153.3" width="15.9" height="26.7" class="fs"/><text x="514.6" y="200" class="ax" text-anchor="middle">12/8</text><rect x="542.9" y="33.2" width="15.9" height="146.8" class="fb"/><rect x="560.8" y="151.0" width="15.9" height="29.0" class="fs"/><rect x="587.0" y="32.8" width="15.9" height="147.2" class="fb"/><rect x="604.9" y="149.5" width="15.9" height="30.5" class="fs"/><text x="602.9" y="200" class="ax" text-anchor="middle">12/16</text><rect x="631.2" y="35.0" width="15.9" height="145.0" class="fb"/><rect x="649.0" y="152.9" width="15.9" height="27.1" class="fs"/><text x="647.0" y="200" class="ax" text-anchor="middle">12/21</text></svg></div>
+    <p class="figcap">기관 운용사(연기금·자산운용사)의 S&amp;P 500 선물 롱(초록)과 숏(붉은색) 계약 수, 최근 14회. 막대 높이보다 앞뒤 변화를 보세요.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><h2>가격과 심리를 겹쳐 보기</h2><p>위는 S&amp;P 500 종가와 나스닥 종합(점선, 시작일을 같게 맞춤), 아래는 주간 심리 온도계입니다. 두 지수는 10/6 같은 날 고점을 찍은 뒤 벌어졌습니다. 고점 대비 나스닥은 -8.7%, S&amp;P 500은 -5.0%입니다. 엔비디아 등 AI 관련주가 크게 내렸고, 나스닥은 그런 기업의 영향을 더 많이 받는 지수라는 점이 이유로 꼽힙니다.</p></div>
+  <div class="fig wide"><svg viewBox="0 0 1000 430" role="img" aria-label="S&amp;P 500 종가와 심리 온도계 추이"><rect x="56.0" y="16" width="165.8" height="356" class="band"/><text x="138.9" y="30" class="lbl-m" text-anchor="middle">고점까지</text><text x="369.9" y="30" class="lbl-m" text-anchor="middle">완만한 하락</text><rect x="518.0" y="16" width="154.1" height="356" class="band"/><text x="595.1" y="30" class="lbl-m" text-anchor="middle">AI주 급락</text><text x="731.5" y="30" class="lbl-m" text-anchor="middle">급반등</text><rect x="790.9" y="16" width="99.5" height="356" class="band"/><text x="840.7" y="30" class="lbl-m" text-anchor="middle">다시 하락</text><text x="942.1" y="30" class="lbl-m" text-anchor="middle">반등</text><line x1="56" x2="984" y1="260.2" y2="260.2" class="grid" opacity=".6"/><text x="48" y="264.2" class="ax" text-anchor="end">6,500</text><line x1="56" x2="984" y1="181.3" y2="181.3" class="grid" opacity=".6"/><text x="48" y="185.3" class="ax" text-anchor="end">7,000</text><line x1="56" x2="984" y1="102.4" y2="102.4" class="grid" opacity=".6"/><text x="48" y="106.4" class="ax" text-anchor="end">7,500</text><line x1="56" x2="984" y1="23.5" y2="23.5" class="grid" opacity=".6"/><text x="48" y="27.5" class="ax" text-anchor="end">8,000</text><line x1="56" x2="984" y1="372.0" y2="372.0" class="grid"/><text x="48" y="376.0" class="ax" text-anchor="end">0</text><line x1="56" x2="984" y1="342.0" y2="342.0" class="grid"/><text x="48" y="346.0" class="ax" text-anchor="end">50</text><line x1="56" x2="984" y1="312.0" y2="312.0" class="grid"/><text x="48" y="316.0" class="ax" text-anchor="end">100</text><text x="56" y="302" class="lbl-m">심리 온도계 (50 = 평소)</text><polyline points="56.0,347.4 124.2,343.2 192.5,349.2 260.7,343.2 328.9,349.2 397.2,354.0 465.4,349.2 533.6,352.2 601.9,354.0 670.1,360.6 724.7,360.0 792.9,350.4 861.2,349.2 929.4,357.6 984.0,349.2" class="gl"/><circle cx="56.0" cy="347.4" r="4" class="fn"/><text x="56.0" y="338.4" class="ax" text-anchor="middle">41</text><circle cx="124.2" cy="343.2" r="4" class="fn"/><text x="124.2" y="334.2" class="ax" text-anchor="middle">48</text><circle cx="192.5" cy="349.2" r="4" class="fs"/><text x="192.5" y="340.2" class="ax" text-anchor="middle">38</text><circle cx="260.7" cy="343.2" r="4" class="fn"/><text x="260.7" y="334.2" class="ax" text-anchor="middle">48</text><circle cx="328.9" cy="349.2" r="4" class="fs"/><text x="328.9" y="340.2" class="ax" text-anchor="middle">38</text><circle cx="397.2" cy="354.0" r="4" class="fs"/><text x="397.2" y="345.0" class="ax" text-anchor="middle">30</text><circle cx="465.4" cy="349.2" r="4" class="fs"/><text x="465.4" y="340.2" class="ax" text-anchor="middle">38</text><circle cx="533.6" cy="352.2" r="4" class="fs"/><text x="533.6" y="343.2" class="ax" text-anchor="middle">33</text><circle cx="601.9" cy="354.0" r="4" class="fs"/><text x="601.9" y="345.0" class="ax" text-anchor="middle">30</text><circle cx="670.1" cy="360.6" r="4" class="fs"/><text x="670.1" y="351.6" class="ax" text-anchor="middle">19</text><circle cx="724.7" cy="360.0" r="4" class="fs"/><text x="724.7" y="351.0" class="ax" text-anchor="middle">20</text><circle cx="792.9" cy="350.4" r="4" class="fs"/><text x="792.9" y="341.4" class="ax" text-anchor="middle">36</text><circle cx="861.2" cy="349.2" r="4" class="fs"/><text x="861.2" y="340.2" class="ax" text-anchor="middle">38</text><circle cx="929.4" cy="357.6" r="4" class="fs"/><text x="929.4" y="348.6" class="ax" text-anchor="middle">24</text><circle cx="984.0" cy="349.2" r="4" class="fs"/><text x="984.0" y="340.2" class="ax" text-anchor="middle">38</text><polyline points="56.0,78.6 69.6,60.6 83.3,60.6 96.9,69.9 110.6,70.2 124.2,64.0 137.9,73.4 151.5,75.4 165.2,78.5 178.8,76.1 192.5,67.2 206.1,59.2 219.8,52.1 233.4,54.8 247.1,60.5 260.7,53.2 274.4,53.9 288.0,54.2 301.6,67.8 315.3,63.9 328.9,77.2 342.6,72.3 356.2,68.8 369.9,61.8 383.5,76.6 397.2,82.9 410.8,74.5 424.5,67.3 438.1,63.9 451.8,67.6 465.4,89.8 479.1,95.9 492.7,91.5 506.4,72.6 520.0,125.5 533.6,121.8 547.3,94.5 560.9,99.1 574.6,83.6 588.2,87.8 601.9,92.7 615.5,115.6 629.2,127.6 642.8,130.2 656.5,153.6 670.1,195.4 683.8,143.9 697.4,149.6 711.1,152.5 724.7,134.4 738.4,126.9 752.0,117.5 765.6,118.0 779.3,117.2 792.9,134.4 806.6,146.2 820.2,140.7 833.9,140.6 847.5,173.9 861.2,170.9 874.8,183.7 888.5,198.1 902.1,185.4 915.8,150.3 929.4,133.7 943.1,126.2 956.7,131.1 970.4,121.6 984.0,113.3" class="px"/><polyline points="56.0,78.6 69.6,51.4 83.3,45.8 96.9,59.8 110.6,59.7 124.2,53.8 137.9,65.1 151.5,66.1 165.2,63.2 178.8,62.8 192.5,48.2 206.1,35.2 219.8,29.6 233.4,32.4 247.1,48.1 260.7,40.2 274.4,45.7 288.0,47.6 301.6,70.9 315.3,70.0 328.9,96.1 342.6,82.8 356.2,83.1 369.9,70.4 383.5,102.0 397.2,104.5 410.8,94.7 424.5,80.7 438.1,77.4 451.8,94.0 465.4,128.1 479.1,140.5 492.7,131.0 506.4,114.4 520.0,179.1 533.6,167.1 547.3,136.4 560.9,145.0 574.6,126.7 588.2,131.3 601.9,141.7 615.5,170.3 629.2,178.5 642.8,173.9 656.5,199.0 670.1,256.4 683.8,189.4 697.4,205.6 711.1,212.3 724.7,187.6 738.4,171.7 752.0,157.1 765.6,162.1 779.3,158.3 792.9,185.0 806.6,201.4 820.2,192.3 833.9,190.6 847.5,223.8 861.2,212.2 874.8,224.9 888.5,234.1 902.1,218.6 915.8,174.3 929.4,153.0 943.1,147.2 956.7,159.5 970.4,146.6 984.0,139.4" class="px cmp"/><line x1="64" x2="88" y1="246" y2="246" class="px"/><text x="94" y="250" class="lbl">S&amp;P 500 -2.9%</text><line x1="64" x2="88" y1="264" y2="264" class="px cmp"/><text x="94" y="268" class="lbl">나스닥 종합 -5.0% (시작일을 같게 맞춤)</text><text x="56.0" y="394" class="ax" text-anchor="middle">9/18</text><text x="192.5" y="394" class="ax" text-anchor="middle">10/2</text><text x="328.9" y="394" class="ax" text-anchor="middle">10/16</text><text x="465.4" y="394" class="ax" text-anchor="middle">10/30</text><text x="601.9" y="394" class="ax" text-anchor="middle">11/13</text><text x="738.4" y="394" class="ax" text-anchor="middle">11/30</text><text x="874.8" y="394" class="ax" text-anchor="middle">12/14</text><text x="984.0" y="394" class="ax" text-anchor="middle">12/24</text><line x1="520.0" x2="520.0" y1="69.0" y2="125.5" class="pinline"/><g class="pin"><circle cx="520.0" cy="60.0" r="9"/><text x="520.0" y="64.0" text-anchor="middle">1</text></g><line x1="670.1" x2="670.1" y1="51.0" y2="195.4" class="pinline"/><g class="pin"><circle cx="670.1" cy="42.0" r="9"/><text x="670.1" y="46.0" text-anchor="middle">2</text></g><line x1="711.1" x2="711.1" y1="69.0" y2="152.5" class="pinline"/><g class="pin"><circle cx="711.1" cy="60.0" r="9"/><text x="711.1" y="64.0" text-anchor="middle">3</text></g><line x1="792.9" x2="792.9" y1="51.0" y2="134.4" class="pinline"/><g class="pin"><circle cx="792.9" cy="42.0" r="9"/><text x="792.9" y="46.0" text-anchor="middle">4</text></g><line x1="847.5" x2="847.5" y1="69.0" y2="173.9" class="pinline"/><g class="pin"><circle cx="847.5" cy="60.0" r="9"/><text x="847.5" y="64.0" text-anchor="middle">5</text></g><line x1="888.5" x2="888.5" y1="51.0" y2="198.1" class="pinline"/><g class="pin"><circle cx="888.5" cy="42.0" r="9"/><text x="888.5" y="46.0" text-anchor="middle">6</text></g><line x1="915.8" x2="915.8" y1="69.0" y2="150.3" class="pinline"/><g class="pin"><circle cx="915.8" cy="60.0" r="9"/><text x="915.8" y="64.0" text-anchor="middle">7</text></g><line x1="956.7" x2="956.7" y1="51.0" y2="131.1" class="pinline"/><g class="pin"><circle cx="956.7" cy="42.0" r="9"/><text x="956.7" y="46.0" text-anchor="middle">8</text></g><line x1="970.4" x2="970.4" y1="69.0" y2="121.6" class="pinline"/><g class="pin"><circle cx="970.4" cy="60.0" r="9"/><text x="970.4" y="64.0" text-anchor="middle">9</text></g></svg></div>
+  <p class="figcap">온도계 점은 금요일마다 찍었습니다. 과거 값도 지금의 비교 기간으로 다시 계산한 것이라 그때 발표했던 숫자는 아닙니다. 번호는 아래 &#x27;무슨 일이 있었나&#x27;의 사건입니다.</p>
+</section>
+
+<section>
+  <div class="sh"><h2>심리 사이클에서 지금은 어디쯤인가</h2><p>온도계는 11/20 19에서 38까지 올라왔고 VIX도 36에서 15로 내려왔습니다. 공포는 지나갔지만 회사채 시장이 아직 조심스러워 &#x27;안도&#x27;로 보기는 이릅니다. 커뮤니티 글을 모으지 않아 설문·시장 가격·전문가 발언으로만 정한 위치입니다.</p></div>
+  <div class="fig wide cyc"><svg viewBox="0 0 1000 300" role="img" aria-label="투자 심리 사이클, 현재 위치: 희망"><path d="M50.0,150.0 C66.7,143.7 116.7,126.3 150.0,112.0 C183.3,97.7 216.7,67.3 250.0,64.0 C283.3,60.7 316.7,82.0 350.0,92.0 C383.3,102.0 416.7,111.3 450.0,124.0 C483.3,136.7 516.7,152.7 550.0,168.0 C583.3,183.3 616.7,209.3 650.0,216.0 C683.3,222.7 716.7,215.3 750.0,208.0 C783.3,200.7 816.7,183.3 850.0,172.0 C883.3,160.7 933.3,145.3 950.0,140.0" class="curve"/><circle cx="50.0" cy="150.0" r="3.5" class="fn"/><text x="50.0" y="138.0" class="stage" text-anchor="middle">낙관</text><circle cx="150.0" cy="112.0" r="3.5" class="fn"/><text x="150.0" y="100.0" class="stage" text-anchor="middle">흥분</text><circle cx="250.0" cy="64.0" r="3.5" class="fn"/><text x="250.0" y="52.0" class="stage" text-anchor="middle">도취</text><circle cx="350.0" cy="92.0" r="3.5" class="fn"/><text x="350.0" y="80.0" class="stage" text-anchor="middle">불안</text><circle cx="450.0" cy="124.0" r="3.5" class="fn"/><text x="450.0" y="112.0" class="stage" text-anchor="middle">부정</text><circle cx="550.0" cy="168.0" r="3.5" class="fn"/><text x="550.0" y="192.0" class="stage" text-anchor="middle">공포</text><circle cx="650.0" cy="216.0" r="3.5" class="fn"/><text x="650.0" y="240.0" class="stage" text-anchor="middle">항복</text><circle cx="750.0" cy="208.0" r="3.5" class="fn"/><text x="750.0" y="232.0" class="stage" text-anchor="middle">낙담</text><circle cx="850.0" cy="172.0" r="3.5" class="fn"/><text x="850.0" y="196.0" class="stage" text-anchor="middle">희망</text><circle cx="950.0" cy="140.0" r="3.5" class="fn"/><text x="950.0" y="128.0" class="stage" text-anchor="middle">안도</text><circle cx="877.3" cy="163.0" r="22" class="halo"/><circle cx="877.3" cy="163.0" r="9" class="now"/><text x="877.3" y="123.0" class="nowlbl" text-anchor="middle">지금 · 희망</text></svg></div>
+  <div class="quotes"><blockquote><q>the Santa Claus rally might have started.</q><cite><a href="https://finance.yahoo.com/markets/article/holiday-lights-after-all-wall-street-eyes-odds-of-santa-claus-rally-amid-recent-ai-trade-shakiness-182942624.html">Ed Yardeni, Yardeni Research · Yahoo Finance · 12/21</a></cite></blockquote><blockquote><q>Just because stocks are rebounding doesn&#x27;t mean the trajectory from here will be a straight line up</q><cite><a href="https://fortune.com/2026/12/23/stocks-sp-500-santa-rally-nvidia/">Rick Gardner, RGA Investments · Fortune · 12/23</a></cite></blockquote><blockquote><q>If past is prologue, 2027 won&#x27;t be fun.</q><cite><a href="https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html">John Kolovos, Macro Risk Advisors · CNBC · 12/24</a></cite></blockquote></div>
+</section>
+
+<section>
+  <div class="sh"><h2>무슨 일이 있었나</h2><p>사건마다 가격이 어떻게 움직였고, 커뮤니티가 어떻게 반응했는지입니다.</p></div>
+  <div class="tl"><div class="ev"><span class="no">1</span><span class="dt">11/5</span><div class="tx"><b>(배경) 민주당의 의회 장악 뒤 데이터센터 규제 걱정, AI 관련주 급락</b><span>시장 · S&amp;P 500 -4.4%, 나스닥 -5.5%. 하루 하락으로는 최근 5년 중 세 번째</span><span>여론 · AAII(11/11) 강세 30.8% · 약세 51.4%</span></div></div><div class="ev"><span class="no">2</span><span class="dt">11/20</span><div class="tx"><b>(배경) 앤트로픽 상장 직후 AI주 투매, 엔비디아 하루 14% 하락</b><span>시장 · S&amp;P 500 -3.7%, 나스닥 -5.3%. VIX 35.9</span><span>여론 · AAII(11/25) 강세 37.1% · 약세 45.4%</span></div></div><div class="ev"><span class="no">3</span><span class="dt">11/25</span><div class="tx"><b>10월 근원 PCE 물가 1년 3.3%(예상 3.2%), 새 관세안 발표</b><span>시장 · 장중 6,970까지 밀렸다가 -0.3%로 마감</span><span>여론 · AAII(12/2) 강세 42.7% · 약세 34.7%</span></div></div><div class="ev"><span class="no">4</span><span class="dt">12/4</span><div class="tx"><b>11월 고용 6천 명 감소(예상 9만 명 증가), 오픈AI 매출이 내부 목표에 못 미쳤다는 보도</b><span>시장 · S&amp;P 500 -1.5%, 나스닥 -2.4%</span><span>여론 · AAII(12/9) 강세 41.5% · 약세 35.8%</span></div></div><div class="ev"><span class="no">5</span><span class="dt">12/10</span><div class="tx"><b>전날 연준 0.25%p 인상(4.00~4.25%)과 내년 두 번 추가 인상 예고, 11월 소비자물가 1년 3.7%</b><span>시장 · S&amp;P 500 -2.9%, 나스닥 -3.0%</span><span>여론 · AAII 특별 질문에서 회원 70.4%가 12월 인상을 &#x27;옳은 결정&#x27;이라고 답함</span></div></div><div class="ev"><span class="no">6</span><span class="dt">12/15</span><div class="tx"><b>JP모건, 2027년 말 전망치를 8,200에서 7,700으로 낮춤</b><span>시장 · S&amp;P 500 -1.3%, 나스닥 -0.9%. 종가 6,893, 10월 고점 뒤 최저</span><span>여론 · AAII(12/16) 강세 39.2% · 약세 40.2%</span></div></div><div class="ev"><span class="no">7</span><span class="dt">12/17</span><div class="tx"><b>엔비디아 약 12% 급등. 칩 수출을 둘러싼 미·중 협력 기대와 상무장관의 청문회 발언</b><span>시장 · S&amp;P 500 +3.2%, 나스닥 +4.1%</span><span>여론 · 펀드매니저 빌 애크먼은 X에 &#x27;아는 주식이 전부 정말 싸다&#x27;고 적음</span></div></div><div class="ev"><span class="no">8</span><span class="dt">12/22</span><div class="tx"><b>AI 칩 수출통제 법안의 의회 통과(21일) 여파, 엔비디아 신용등급 강등</b><span>시장 · S&amp;P 500 -0.4%, 나스닥 -1.1%</span><span>여론 · 12월 소비자신뢰지수 92.2로 11월 102.4에서 급락(예상 103.3)</span></div></div><div class="ev"><span class="no">9</span><span class="dt">12/23</span><div class="tx"><b>미·중 무역 휴전 6개월 연장 발표. 11월 근원 PCE 1년 3.4%(예상 3.3%)</b><span>시장 · S&amp;P 500 +0.8%, 나스닥 +1.1%. 24일에도 +0.7%로 이틀 연속 상승</span><span>여론 · AAII(12/23) 강세 41.5% · 약세 33.2%</span></div></div></div>
+</section>
+
+<section>
+  <div class="sh"><h2>양쪽 이야기</h2><p>오를 것으로 보는 쪽과 내릴 것으로 보는 쪽의 근거입니다. 각 근거 아래에 어느 쪽이 맞는지 드러낼 지표를 적었습니다.</p></div>
+  <div class="sides">
+    <div class="side"><h3 class="b">오를 것으로 보는 이유</h3><div class="arg"><b>기업 이익은 아직 빠르게 늘고 있다</b><p>팩트셋이 12/18 집계한 4분기 이익 증가율 추정치는 29.1%입니다. 2027년은 16.4%로, 최근 10년 평균 8.6%의 두 배 가까이 됩니다. <a href="https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4">FactSet</a></p><span class="w">1/14 시작되는 은행 실적과 4분기 이익 추정치의 변화</span></div><div class="arg"><b>AI 밖의 주식은 잘 버텼다</b><p>500개 기업을 똑같이 나눠 담은 ETF(RSP)는 올해 +13.7%로, 큰 기업에 쏠린 S&amp;P 500(+8.6%)보다 많이 올랐습니다. <a href="https://fortune.com/2026/12/23/stocks-sp-500-santa-rally-nvidia/">Fortune</a></p><span class="w">똑같이 나눠 담은 지수와의 비율(RSP/SPY)</span></div><div class="arg"><b>무역 갈등이 한 고비 미뤄졌다</b><p>미국은 중국과의 무역 휴전을 2027년 7월 10일까지 늘린다고 발표했습니다. 보도 시점에 중국의 확인은 아직 없었습니다. <a href="https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-24-dow-sp-500-nasdaq-santa-claus-rally-121804405.html">Yahoo Finance</a></p><span class="w">중국의 공식 확인과 AI 칩 수출통제 법안 서명 뒤의 반응</span></div></div>
+    <div class="side"><h3 class="r">내릴 것으로 보는 이유</h3><div class="arg"><b>AI 투자의 돈줄이 비싸졌다</b><p>JP모건은 AI 수요보다 자금 조달과 규제 여건의 악화를 주된 위험으로 꼽으며 2027년 이익 추정치도 430달러에서 415달러로 낮췄습니다. <a href="https://finance.yahoo.com/markets/stocks/articles/jpmorgan-now-wall-street-lowest-120720453.html">Yahoo Finance</a></p><span class="w">하이일드 가산금리와 데이터센터 채권의 이자</span></div><div class="arg"><b>연준의 인상이 끝나지 않았다</b><p>선물시장이 본 1월 인상 확률은 12/22 기준 85%입니다. 10년 국채금리는 다시 5%를 넘었습니다. <a href="https://finance.yahoo.com/economy/policy/articles/factbox-wall-st-brokerages-expect-122155060.html">Reuters</a></p><span class="w">1/8 고용, 1/13 소비자물가, 10년 실질금리</span></div><div class="arg"><b>고용과 소비 심리가 식었다</b><p>11월 고용은 6천 명 줄었고, 12월 소비자신뢰지수는 92.2로 예상(103.3)을 크게 밑돌았습니다. <a href="https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html">CNBC</a></p><span class="w">12월 고용이 다시 늘어나는지</span></div></div>
+  </div>
+</section>
+
+
+
+<section>
+  <div class="sh"><h2>캔들 차트 분석</h2><p>최근 36거래일(11/4~12/24) S&amp;P 500 일봉에서 교재(차트불꽃기 노트)의 모양을 컴퓨터로 전부 찾았습니다. 마음에 드는 것만 고르지 않았고, 모양마다 지난 5년 동안 실제로 어떻게 됐는지를 함께 적었습니다.</p></div>
+  <div class="fig wide cnd"><svg viewBox="0 0 1000 330" role="img" aria-label="최근 36거래일 S&amp;P 500 일봉과 교재 패턴 위치"><line x1="56" x2="984" y1="237.9" y2="237.9" class="grid" opacity=".6"/><text x="48" y="241.9" class="ax" text-anchor="end">7,000</text><line x1="56" x2="984" y1="171.1" y2="171.1" class="grid" opacity=".6"/><text x="48" y="175.1" class="ax" text-anchor="end">7,250</text><line x1="56" x2="984" y1="104.3" y2="104.3" class="grid" opacity=".6"/><text x="48" y="108.3" class="ax" text-anchor="end">7,500</text><line x1="56" x2="984" y1="37.5" y2="37.5" class="grid" opacity=".6"/><text x="48" y="41.5" class="ax" text-anchor="end">7,750</text><rect x="101.1" y="111.2" width="38.7" height="35.9" rx="4" class="hl"/><text x="120.4" y="105.2" class="hln" text-anchor="middle">1</text><rect x="126.9" y="75.6" width="38.7" height="57.5" rx="4" class="hl"/><text x="146.2" y="69.6" class="hln" text-anchor="middle">2</text><rect x="565.1" y="117.2" width="38.7" height="36.4" rx="4" class="hl"/><text x="584.4" y="111.2" class="hln" text-anchor="middle">3</text><rect x="900.2" y="143.7" width="38.7" height="28.1" rx="4" class="hl"/><text x="919.6" y="137.7" class="hln" text-anchor="middle">3</text><rect x="745.6" y="196.1" width="38.7" height="54.2" rx="4" class="hl"/><text x="764.9" y="190.1" class="hln" text-anchor="middle">4</text><polyline points="68.9,50.8 94.7,56.3 120.4,62.1 146.2,65.6 172.0,69.4 197.8,70.7 223.6,72.7 249.3,74.0 275.1,77.7 300.9,82.7 326.7,88.5 352.4,95.0 378.2,104.5 404.0,110.4 429.8,117.4 455.6,124.9 481.3,130.5 507.1,133.7 532.9,135.5 558.7,137.7 584.4,141.5 610.2,142.3 636.0,144.3 661.8,148.2 687.6,151.8 713.3,159.4 739.1,166.4 764.9,174.1 790.7,181.1 816.4,186.0 842.2,187.7 868.0,186.1 893.8,180.2 919.6,179.1 945.3,176.7 971.1,173.4" class="ma"/><line x1="68.9" x2="68.9" y1="46.7" y2="68.0" class="wick"/><rect x="60.6" y="53.9" width="16.5" height="14.1" class="up"/><text x="68.9" y="318" class="ax" text-anchor="middle">11/4</text><line x1="94.7" x2="94.7" y1="55.9" y2="144.3" class="wick"/><rect x="86.4" y="56.6" width="16.5" height="86.8" class="dn"/><line x1="120.4" x2="120.4" y1="119.2" y2="139.2" class="wick"/><rect x="112.2" y="137.0" width="16.5" height="1.2" class="dn"/><line x1="146.2" x2="146.2" y1="83.6" y2="125.1" class="wick"/><rect x="138.0" y="91.0" width="16.5" height="34.1" class="up"/><line x1="172.0" x2="172.0" y1="92.6" y2="112.2" class="wick"/><rect x="163.8" y="98.7" width="16.5" height="2.1" class="up"/><line x1="197.8" x2="197.8" y1="65.0" y2="85.1" class="wick"/><rect x="189.5" y="72.4" width="16.5" height="8.7" class="up"/><text x="197.8" y="318" class="ax" text-anchor="middle">11/11</text><line x1="223.6" x2="223.6" y1="63.5" y2="90.7" class="wick"/><rect x="215.3" y="79.6" width="16.5" height="11.1" class="up"/><line x1="249.3" x2="249.3" y1="71.8" y2="104.5" class="wick"/><rect x="241.1" y="73.1" width="16.5" height="14.7" class="dn"/><line x1="275.1" x2="275.1" y1="100.1" y2="131.0" class="wick"/><rect x="266.9" y="100.6" width="16.5" height="26.0" class="dn"/><line x1="300.9" x2="300.9" y1="126.9" y2="160.9" class="wick"/><rect x="292.6" y="128.1" width="16.5" height="18.8" class="dn"/><line x1="326.7" x2="326.7" y1="139.7" y2="161.6" class="wick"/><rect x="318.4" y="142.9" width="16.5" height="8.6" class="dn"/><text x="326.7" y="318" class="ax" text-anchor="middle">11/18</text><line x1="352.4" x2="352.4" y1="126.9" y2="191.5" class="wick"/><rect x="344.2" y="133.9" width="16.5" height="57.0" class="dn"/><line x1="378.2" x2="378.2" y1="184.8" y2="269.3" class="wick"/><rect x="370.0" y="197.7" width="16.5" height="64.1" class="dn"/><line x1="404.0" x2="404.0" y1="158.9" y2="197.1" class="wick"/><rect x="395.8" y="174.6" width="16.5" height="2.6" class="up"/><line x1="429.8" x2="429.8" y1="178.1" y2="200.8" class="wick"/><rect x="421.5" y="184.2" width="16.5" height="7.7" class="up"/><line x1="455.6" x2="455.6" y1="184.7" y2="245.9" class="wick"/><rect x="447.3" y="189.1" width="16.5" height="32.7" class="up"/><text x="455.6" y="318" class="ax" text-anchor="middle">11/25</text><line x1="481.3" x2="481.3" y1="156.7" y2="181.4" class="wick"/><rect x="473.1" y="158.4" width="16.5" height="9.3" class="up"/><line x1="507.1" x2="507.1" y1="138.3" y2="156.4" class="wick"/><rect x="498.9" y="145.8" width="16.5" height="4.4" class="up"/><line x1="532.9" x2="532.9" y1="126.4" y2="144.3" class="wick"/><rect x="524.6" y="129.9" width="16.5" height="9.5" class="up"/><line x1="558.7" x2="558.7" y1="123.7" y2="135.9" class="wick"/><rect x="550.4" y="130.7" width="16.5" height="2.8" class="up"/><line x1="584.4" x2="584.4" y1="125.2" y2="145.6" class="wick"/><rect x="576.2" y="129.4" width="16.5" height="13.2" class="up"/><text x="584.4" y="318" class="ax" text-anchor="middle">12/3</text><line x1="610.2" x2="610.2" y1="138.5" y2="166.0" class="wick"/><rect x="602.0" y="144.0" width="16.5" height="14.6" class="dn"/><line x1="636.0" x2="636.0" y1="166.9" y2="184.3" class="wick"/><rect x="627.8" y="168.7" width="16.5" height="9.8" class="dn"/><line x1="661.8" x2="661.8" y1="165.8" y2="183.2" class="wick"/><rect x="653.5" y="169.2" width="16.5" height="5.8" class="up"/><line x1="687.6" x2="687.6" y1="161.1" y2="195.9" class="wick"/><rect x="679.3" y="169.0" width="16.5" height="5.0" class="up"/><line x1="713.3" x2="713.3" y1="166.8" y2="227.6" class="wick"/><rect x="705.1" y="182.9" width="16.5" height="42.6" class="dn"/><text x="713.3" y="318" class="ax" text-anchor="middle">12/10</text><line x1="739.1" x2="739.1" y1="204.6" y2="230.1" class="wick"/><rect x="730.9" y="220.3" width="16.5" height="8.1" class="up"/><line x1="764.9" x2="764.9" y1="204.1" y2="242.3" class="wick"/><rect x="756.6" y="216.2" width="16.5" height="25.9" class="dn"/><line x1="790.7" x2="790.7" y1="231.2" y2="266.4" class="wick"/><rect x="782.4" y="232.8" width="16.5" height="33.6" class="dn"/><line x1="816.4" x2="816.4" y1="239.6" y2="268.4" class="wick"/><rect x="808.2" y="244.9" width="16.5" height="11.9" class="up"/><line x1="842.2" x2="842.2" y1="184.9" y2="223.1" class="wick"/><rect x="834.0" y="185.4" width="16.5" height="37.7" class="up"/><text x="842.2" y="318" class="ax" text-anchor="middle">12/17</text><line x1="868.0" x2="868.0" y1="153.2" y2="189.5" class="wick"/><rect x="859.8" y="157.4" width="16.5" height="27.3" class="up"/><line x1="893.8" x2="893.8" y1="139.9" y2="153.3" class="wick"/><rect x="885.5" y="144.6" width="16.5" height="1.2" class="up"/><line x1="919.6" x2="919.6" y1="151.7" y2="163.8" class="wick"/><rect x="911.3" y="152.9" width="16.5" height="1.2" class="up"/><line x1="945.3" x2="945.3" y1="136.3" y2="157.3" class="wick"/><rect x="937.1" y="136.8" width="16.5" height="16.4" class="up"/><line x1="971.1" x2="971.1" y1="121.3" y2="132.7" class="wick"/><rect x="962.9" y="122.8" width="16.5" height="9.2" class="up"/><text x="971.1" y="318" class="ax" text-anchor="middle">12/24</text><text x="72.9" y="42.8" class="lbl-m">20일선</text></svg></div>
+  <div class="lessons"><div class="lesson"><svg class="sch" viewBox="0 0 120 130" role="img" aria-label="교재의 이상적인 캔들 모양"><polyline points="8,30 30,58 52,86" class="ghost"/><line x1="78" x2="78" y1="20" y2="110" class="wick"/><rect x="69.0" y="98" width="18" height="6" class="up"/></svg><div style="display:grid;gap:6px"><h3><span class="no">1</span>역망치형</h3><p class="f">나온 날: 11/6. 급락 다음 날이었습니다. 다음 거래일에 +2.3% 올랐지만, 10거래일 뒤(11/20) 종가는 7,377에서 6,910로 내려와 있었습니다.</p><p class="bk">하락 뒤 저점 부근의 긴 위꼬리를 &#x27;위로 한 번 찔러 본 자리&#x27;로 해석합니다.</p><p class="rec">지난 5년 S&amp;P 500에서 결과까지 나온 12번 가운데 10거래일 뒤 더 높았던 경우는 75%(중앙값 +2.0%). 아무 날이나 골랐을 때는 60%(+0.7%)입니다. 횟수가 적어 참고만 할 수준입니다.</p></div></div><div class="lesson"><svg class="sch" viewBox="0 0 120 130" role="img" aria-label="교재의 이상적인 캔들 모양"><line x1="34" x2="34" y1="76" y2="96" class="wick"/><rect x="27.0" y="80" width="14" height="6" class="dn"/><line x1="74" x2="74" y1="22" y2="108" class="wick"/><rect x="63.0" y="30" width="22" height="74" class="up"/></svg><div style="display:grid;gap:6px"><h3><span class="no">2</span>대량거래 장대양봉</h3><p class="f">나온 날: 11/9. 이날 종가 7,550은 이틀 뒤 7,619까지 이어졌다가 11/20 6,910로 내려왔습니다.</p><p class="bk">대량 거래가 실린 큰 양봉의 시가·종가를 &#x27;기준선&#x27;으로 삼아 이후 흐름을 봅니다.</p><p class="rec">지난 5년 S&amp;P 500에서 결과까지 나온 24번 가운데 10거래일 뒤 더 높았던 경우는 50%(중앙값 -0.0%). 아무 날이나 골랐을 때는 60%(+0.7%)입니다. 횟수가 적어 참고만 할 수준입니다.</p></div></div><div class="lesson"><svg class="sch" viewBox="0 0 120 130" role="img" aria-label="교재의 이상적인 캔들 모양"><polyline points="8,40 40,60 70,72 112,82" class="ghost"/><polyline points="8,110 40,96 70,70 112,30" fill="none" stroke="var(--accent)" stroke-width="3"/></svg><div style="display:grid;gap:6px"><h3><span class="no">3</span>5·20 골든크로스 (520 기법)</h3><p class="f">나온 날: 12/3, 12/22. 12/3 신호 뒤에는 7,406에서 12/15 6,893로 내렸습니다. 12/22 신호 뒤 이틀 동안은 7,318에서 7,431로 올랐습니다.</p><p class="bk">5일선이 20일선을 뚫는 자리를 단기 추세가 바뀌는 시점으로 보고, 20일선 기울기와 거래량을 함께 봅니다.</p><p class="rec">지난 5년 S&amp;P 500에서 결과까지 나온 34번 가운데 10거래일 뒤 더 높았던 경우는 59%(중앙값 +0.5%). 아무 날이나 골랐을 때는 60%(+0.7%)입니다.</p></div></div><div class="lesson"><svg class="sch" viewBox="0 0 120 130" role="img" aria-label="교재의 이상적인 캔들 모양"><line x1="40" x2="40" y1="56" y2="76" class="wick"/><rect x="33.0" y="50" width="14" height="14" class="up"/><line x1="78" x2="78" y1="32" y2="102" class="wick"/><rect x="66.0" y="40" width="24" height="50" class="dn"/></svg><div style="display:grid;gap:6px"><h3><span class="no">4</span>하락장악형</h3><p class="f">나온 날: 12/14. 다음 날 -1.3% 더 내린 뒤, 그다음 날부터 반등했습니다.</p><p class="bk">고가권에서는 하락 반전, 횡보·바닥권에서는 추가 하락 신호로 해석합니다.</p><p class="rec">지난 5년 S&amp;P 500에서 결과까지 나온 38번 가운데 10거래일 뒤 더 높았던 경우는 66%(중앙값 +1.2%). 아무 날이나 골랐을 때는 60%(+0.7%)입니다.</p></div></div></div>
+</section>
+
+<section>
+  <div class="sh"><h2>시장 분위기</h2><p>금리는 1년 중 높은 자리에 있는데 주가는 반등했습니다. 11월 이후 하루 2% 넘게 움직인 날이 7일로, 그 전 열 달(4일)보다 많습니다. AI 대형주가 흔들리는 동안 나머지 기업이 받쳐 주는 시장입니다.</p></div>
+  <div class="drivers"><div class="drv"><div class="hd"><b>미국 10년 실질금리</b><span class="num">2.86%</span></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="최근 90거래일 추이"><polyline points="4.0,50.2 7.3,48.6 10.6,46.1 13.8,48.6 17.1,53.5 20.4,53.5 23.7,49.4 27.0,51.0 30.2,56.0 33.5,54.3 36.8,54.3 40.1,47.7 43.4,46.1 46.7,46.1 49.9,45.3 53.2,47.7 56.5,46.9 59.8,46.9 63.1,44.4 66.3,37.0 69.6,32.9 72.9,32.9 76.2,31.2 79.5,26.3 82.7,32.1 86.0,26.3 89.3,31.2 92.6,30.4 95.9,19.7 99.1,12.3 102.4,13.9 105.7,8.1 109.0,7.3 112.3,5.7 115.6,9.8 118.8,6.5 122.1,4.0 125.4,7.3 128.7,6.5 132.0,10.6 135.2,7.3 138.5,9.8 141.8,13.1 145.1,18.0 148.4,21.3 151.6,16.4 154.9,18.9 158.2,19.7 161.5,29.6 164.8,27.9 168.0,27.9 171.3,29.6 174.6,27.1 177.9,30.4 181.2,32.9 184.4,31.2 187.7,28.8 191.0,29.6 194.3,32.9 197.6,30.4 200.9,27.9 204.1,18.0 207.4,11.4 210.7,7.3 214.0,6.5 217.3,9.0 220.5,9.8 223.8,9.8 227.1,18.9 230.4,17.2 233.7,17.2 236.9,22.2 240.2,17.2 243.5,18.0 246.8,9.8 250.1,7.3 253.3,4.0 256.6,8.1 259.9,9.0 263.2,9.8 266.5,15.6 269.8,16.4 273.0,17.2 276.3,18.0 279.6,18.9 282.9,15.6 286.2,11.4 289.4,13.1 292.7,10.6 296.0,11.4" class="sp" vector-effect="non-scaling-stroke"/><circle cx="296.0" cy="11.4" r="3" class="spd"/></svg><span class="tag r">주식에 부담</span><p>물가를 뺀 진짜 이자로, 1년 기준 100점 중 90점입니다. 높을수록 먼 미래의 이익을 보고 사는 성장주에 부담입니다. 다만 최근 60거래일에는 주가와 10년 금리가 같은 방향으로 움직인 날이 많았습니다(상관 0.42, 1년은 -0.08). 금리만으로 이번 등락을 설명하기는 어렵습니다.</p></div><div class="drv"><div class="hd"><b>나스닥 ÷ S&amp;P 500</b><span class="num">3.39</span></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="최근 90거래일 추이"><polyline points="4.0,27.5 7.3,28.5 10.6,28.5 13.8,31.8 17.1,29.5 20.4,29.9 23.7,24.2 27.0,26.0 30.2,24.6 33.5,26.8 36.8,26.8 40.1,24.5 43.4,23.9 46.7,22.2 49.9,23.2 53.2,23.7 56.5,23.0 59.8,23.5 63.1,25.8 66.3,22.8 69.6,19.0 72.9,17.5 76.2,12.3 79.5,9.1 82.7,11.8 86.0,11.5 89.3,11.7 92.6,12.7 95.9,12.2 99.1,8.8 102.4,9.8 105.7,6.7 109.0,4.0 112.3,4.9 115.6,4.9 118.8,10.5 122.1,10.2 125.4,12.9 128.7,13.8 132.0,19.2 135.2,20.9 138.5,28.2 141.8,23.4 145.1,25.5 148.4,22.3 151.6,32.0 154.9,29.8 158.2,29.0 161.5,25.1 164.8,25.1 168.0,32.4 171.3,39.5 174.6,43.3 177.9,40.3 181.2,41.2 184.4,49.3 187.7,44.3 191.0,41.7 194.3,44.1 197.6,42.2 200.9,42.5 204.1,45.8 207.4,49.7 210.7,47.8 214.0,43.5 217.3,45.1 220.5,56.0 223.8,44.9 227.1,51.5 230.4,53.9 233.7,49.3 236.9,44.1 240.2,40.8 243.5,43.5 246.8,41.7 250.1,47.7 253.3,50.9 256.6,48.5 259.9,47.6 263.2,48.4 266.5,43.0 269.8,43.2 273.0,40.3 276.3,38.3 279.6,32.1 282.9,29.0 286.2,29.9 289.4,34.4 292.7,32.3 296.0,32.8" class="sp" vector-effect="non-scaling-stroke"/><circle cx="296.0" cy="32.8" r="3" class="spd"/></svg><span class="tag m">주식에 엇갈림</span><p>내려가면 나스닥이 뒤처진다는 뜻입니다. 1년 기준 100점 중 38점. 11/20 이후에는 나스닥이 +11.4%로 S&amp;P 500(+7.5%)보다 빨리 올랐지만 10월에 벌어진 차이를 다 메우지는 못했습니다.</p></div><div class="drv"><div class="hd"><b>똑같이 나눠 담은 지수 ÷ S&amp;P 500</b><span class="num">0.294</span></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="최근 90거래일 추이"><polyline points="4.0,26.1 7.3,26.0 10.6,25.0 13.8,23.0 17.1,24.8 20.4,24.3 23.7,28.8 27.0,29.3 30.2,30.8 33.5,31.5 36.8,31.3 40.1,33.2 43.4,33.7 46.7,35.9 49.9,38.4 53.2,38.7 56.5,39.1 59.8,36.5 63.1,36.7 66.3,38.4 69.6,41.4 72.9,43.1 76.2,49.3 79.5,49.0 82.7,49.0 86.0,50.8 89.3,51.5 92.6,51.0 95.9,50.8 99.1,53.0 102.4,51.6 105.7,53.5 109.0,53.5 112.3,53.5 115.6,56.0 118.8,51.3 122.1,51.6 125.4,51.0 128.7,50.6 132.0,48.3 135.2,43.3 138.5,40.1 141.8,43.6 145.1,39.7 148.4,40.6 151.6,31.5 154.9,32.7 158.2,34.4 161.5,36.5 164.8,38.4 168.0,30.8 171.3,26.0 174.6,19.9 177.9,23.0 181.2,22.1 184.4,14.2 187.7,17.8 191.0,18.3 194.3,16.6 197.6,19.1 200.9,21.6 204.1,18.8 207.4,14.2 210.7,16.4 214.0,15.7 217.3,14.7 220.5,6.2 223.8,16.4 227.1,11.2 230.4,5.7 233.7,7.7 236.9,12.4 240.2,14.4 243.5,12.1 246.8,11.5 250.1,4.2 253.3,4.0 256.6,6.2 259.9,5.3 263.2,4.5 266.5,6.5 269.8,5.0 273.0,5.2 276.3,7.0 279.6,14.7 282.9,14.7 286.2,18.1 289.4,16.7 292.7,17.1 296.0,16.9" class="sp" vector-effect="non-scaling-stroke"/><circle cx="296.0" cy="16.9" r="3" class="spd"/></svg><span class="tag b">주식에 넓은 버팀목</span><p>올라가면 상승이 여러 기업으로 퍼졌다는 뜻입니다. 1년 기준 100점 중 81점. 10/6 이후 S&amp;P 500이 -5.0%인 동안 RSP는 +2.6%입니다. 12월 중순 이후에는 대형주가 다시 앞서면서 조금 내려왔습니다.</p></div></div>
+</section>
+
+<section>
+  <div class="sh"><h2>앞으로의 일정</h2><p>다음 몇 주 동안 심리를 바꿀 수 있는 일들입니다.</p></div>
+  <div class="cal"><div><span class="d">12/30 무렵</span><span class="e"><b>12월 FOMC 의사록</b><span>내년 추가 인상을 두고 의견이 얼마나 갈렸는지</span></span><span class="s">관례상 3주 뒤</span></div><div><span class="d">1/1 (금)</span><span class="e"><b>새해 휴장</b><span>앞뒤로 거래가 얇아 작은 거래에도 크게 흔들릴 수 있음</span></span><span class="s"></span></div><div><span class="d">1/8 (금)</span><span class="e"><b>미국 12월 고용</b><span>11월 감소가 일시적이었는지</span></span><span class="s">BLS 확정</span></div><div><span class="d">1/13 (수)</span><span class="e"><b>미국 12월 소비자물가</b><span>1월 FOMC 전 가장 큰 물가 지표</span></span><span class="s">BLS 확정</span></div><div><span class="d">1/14 (목)</span><span class="e"><b>JP모건·웰스파고 4분기 실적</b><span>실적 시즌의 시작. 은행이 보는 AI 대출 위험도 관심</span></span><span class="s">일정 집계 기준</span></div><div><span class="d">1/26~27</span><span class="e"><b>1월 FOMC</b><span>추가 인상 여부</span></span><span class="s">연준 공지</span></div></div>
+</section>
+
+</div></main>
+
+<footer><div class="in"><p>가격: S&amp;P 500(^GSPC)과 나스닥 종합(^IXIC)의 Yahoo 일봉 종가입니다. 12/24는 오후 1시(미 동부) 조기 마감이었습니다. 지수 거래량도 Yahoo 값입니다. RSP와 SPY는 배당을 뺀 가격 기준입니다. RSP의 올해 상승률은 12/24까지 계산한 값이라, 12/22까지를 다룬 Fortune의 약 12%와 다릅니다.</p><p>AAII: 미국개인투자자협회 회원에게 앞으로 6개월을 묻는 주간 설문입니다. 응답 인원은 공개되지 않습니다. 회원 설문이라 전체 개인 투자자를 대표하지는 않습니다. 반올림 때문에 합이 100.1%입니다.</p><p>기관 운용사 선물: CFTC 금융선물 보고서의 Asset Manager, E-mini S&amp;P 500입니다. 선물 만기 때 미결제약정이 크게 줄어 (롱−숏)÷(롱+숏)으로 계산했습니다. 12/18 만기가 끼어 12/16과 12/21 비교에는 만기 이월의 영향도 섞여 있습니다.</p><p>회사채 가산금리: FRED BAMLH0A0HYM2(ICE BofA 미국 하이일드)입니다. 위치는 최근 3년(2023-12-26부터) 안에서만 비교한 것입니다. 이 기간은 가산금리가 낮았던 때가 많아, 더 긴 역사와 비교하면 결과가 다를 수 있습니다.</p><p>1년 뒤 전망: CNBC 집계(12/15)를 인용한 Yahoo Finance(12/16)와 BigGo Finance(12/23) 보도 기준이며 원문 보고서는 확인하지 못했습니다. 웰스파고는 보도마다 8,200과 8,300으로 달라 본문에 적지 않았습니다. 도이체방크는 투자은행 전략가의 숫자이고, 같은 은행 자산관리 부문은 8,200을 봅니다.</p><p>사건: CNBC, Yahoo Finance, Fortune, BNN Bloomberg, Chase, AAII, Reuters 보도를 바탕으로 했습니다. 하루 등락의 이유는 언론의 해석이며 원인이 증명된 것은 아닙니다. (배경)으로 적은 두 건은 30일보다 앞선 일입니다.</p><p>이익 증가율: 팩트셋 12월 18일 자료입니다. 4분기 29.1%는 검색 결과에 인용된 부분으로만 확인했습니다. 데이터센터 가산금리는 아폴로 자료를 인용한 Boyce &amp; Associates(12/20)입니다.</p><p>실제 흔들림: 최근 20거래일 일간 로그수익률의 표준편차를 1년으로 환산했습니다. VIX는 앞으로 30일을 보는 값이라 기간이 서로 다릅니다. 상관은 함께 움직인 정도일 뿐 원인을 뜻하지 않습니다.</p><p>예측시장: Polymarket은 확률이 1% 안팎인 항목에서는 가격이 정확하지 않을 수 있습니다. 한 해 종가 구간을 묻는 시장은 자료를 다 읽지 못해 구간 미확인으로 뺐습니다.</p><p>캔들: 교재에 숫자 기준이 없는 부분은 직접 정했습니다. 기준을 바꾸면 횟수와 성적도 달라집니다. 교재는 한국 주식 일봉용이라 미국 지수에 그대로 맞는다는 보장은 없습니다.</p><p>이 리포트는 시장 심리를 정리한 자료이며 어떤 거래도 권하지 않습니다.</p></div></footer>
