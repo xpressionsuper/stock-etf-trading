@@ -63,7 +63,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           envsubst '$ASSET $DATE $FOLDER' < scripts/weekly_prompt.md | timeout 50m claude -p --model opus --permission-mode acceptEdits \
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Skill,Bash(python:*)" \
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Skill,Bash(python:*),Bash(python3:*)" \
             --output-format stream-json --verbose > "$RUNNER_TEMP/claude.jsonl" || echo "claude 종료 코드 $?"
           python scripts/run_summary.py "$RUNNER_TEMP/claude.jsonl"
       - name: 배포 전 검사

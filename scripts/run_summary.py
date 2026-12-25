@@ -22,5 +22,5 @@ if __name__ == "__main__":
         t, s, r = summary(l); assert t["Skill"] == 1 and s["commodities"] == 1 and r["is_error"] is False; print("ok"); sys.exit()
     t, s, r = summary(open(sys.argv[1], encoding="utf-8", errors="replace"))
     print("스킬:", dict(s) or "없음"); print("도구:", dict(t)); print("걸린 시간(분):", round(r.get("duration_ms", 0) / 60000, 1), "| 차례:", r.get("num_turns"))
-    print("거부된 도구:", collections.Counter(d.get("tool_name") for d in r.get("permission_denials") or [])); print(r.get("result", "결과 없음"))
+    print("거부된 도구:", [f"{d.get('tool_name')}: {str(d.get('tool_input'))[:150]}" for d in r.get("permission_denials") or []]); print(r.get("result", "결과 없음"))
     sys.exit(1 if r.get("is_error", True) else 0)
