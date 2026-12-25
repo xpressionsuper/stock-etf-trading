@@ -26,7 +26,7 @@ ap.add_argument("--template", default=os.path.join(os.path.dirname(__file__), "s
 a = ap.parse_args()
 J = lambda p: json.load(open(p, encoding="utf-8"))
 D, P, C = J(a.data), J(a.prices), J(a.crowd)
-COT = (J(a.cot) if a.cot else [])[-14:]
+COT = (J(a.cot) if a.cot else [])[-15:]  # 변화를 14번 보이려면 15회가 필요하다
 DRV = J(a.drivers) if a.drivers else {}
 LBL = {"bull": "강세", "bear": "약세", "end_bull": "오를 것으로 보는 쪽", "end_bear": "내릴 것으로 보는 쪽",
        "side_bull": "오를 것으로 보는 이유", "side_bear": "내릴 것으로 보는 이유"}
@@ -35,12 +35,13 @@ LBL.update(D.get("labels", {}))
 
 def ticks(lo, hi, want=5):
     span = hi - lo
-    for st in (1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000):
+    for st in (1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000):
         if span / st <= want:
             break
     v = math.ceil(lo / st) * st; out = []
     while v <= hi:
         out.append(v); v += st
+    assert len(out) <= want + 1, f"눈금이 너무 많다: {len(out)}개"
     return out
 
 
@@ -91,24 +92,44 @@ layers = "".join(
 
 # ---------- COT 롱/숏 막대 ----------
 def cot_svg():
-    if not COT:
+    """롱·숏을 각각 확대한 선(눈금 한 칸의 계약 수는 같게) + 직전 보고서 대비 순롱 변화 막대."""
+    if len(COT) < 3:
         return ""
-    W, H, L, R, T, Bm = 680, 210, 52, 10, 14, 30
-    mx = max(max(c["ml"], c["ms"]) for c in COT) * 1.1
-    n = len(COT); gw = (W - L - R) / n; bw = gw * 0.36
-    Y = lambda v: T + (H - T - Bm) * (1 - v / mx)
-    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{E(D.get("cot_name", "선물 투기 자금"))} 롱·숏 계약 수 추이">']
-    for v in range(0, int(mx), 40000 if mx < 300000 else 400000):
-        g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/><text x="{L-6}" y="{Y(v)+4:.1f}" class="ax" text-anchor="end">{v//1000:,}k</text>')
-    for i, c in enumerate(COT):
-        x = L + gw * i + gw * 0.12
-        g.append(f'<rect x="{x:.1f}" y="{Y(c["ml"]):.1f}" width="{bw:.1f}" height="{Y(0)-Y(c["ml"]):.1f}" class="fb"/>')
-        g.append(f'<rect x="{x+bw+2:.1f}" y="{Y(c["ms"]):.1f}" width="{bw:.1f}" height="{Y(0)-Y(c["ms"]):.1f}" class="fs"/>')
-        if i % 2 == 0 or i == n - 1:
-            m, d = c["date"][5:7], c["date"][8:10]
-            g.append(f'<text x="{x+bw:.1f}" y="{H-10}" class="ax" text-anchor="middle">{int(m)}/{int(d)}</text>')
-    g.append("</svg>")
-    return "".join(g)
+    C15 = COT; win = C15[1:]; n = len(win)
+    W, L, R, PH, GAP = 760, 74, 92, 92, 34
+    X = lambda i: L + (W - L - R) * (i + 0.5) / n
+    span = max(max(c[k] for c in win) - min(c[k] for c in win) for k in ("ml", "ms")) * 1.25 or 1
+    g = []; top = 26
+    for k, name, cls in (("ml", "롱", "b"), ("ms", "숏", "s")):
+        v = [c[k] for c in win]; mid = (max(v) + min(v)) / 2
+        Y = lambda x, t=top, m=mid: t + PH * (0.5 - (x - m) / span)
+        g.append(f'<text x="{L}" y="{top-10}" class="lbl cot-t">{name} 계약 수</text>')
+        for q in ticks(mid - span / 2, mid + span / 2, 3):
+            g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(q):.1f}" y2="{Y(q):.1f}" class="grid"/><text x="{L-8}" y="{Y(q)+4:.1f}" class="ax" text-anchor="end">{q:,.0f}</text>')
+        g.append(f'<polyline points="' + " ".join(f"{X(i):.1f},{Y(x):.1f}" for i, x in enumerate(v)) + f'" class="cl {cls}"/>')
+        g += [f'<circle cx="{X(i):.1f}" cy="{Y(x):.1f}" r="{4.5 if i == n - 1 else 2.6}" class="f{cls}"/>' for i, x in enumerate(v)]
+        g.append(f'<text x="{W-R+8}" y="{Y(v[-1])-1:.1f}" class="lbl cot-t">{v[-1]:,}</text>'
+                 f'<text x="{W-R+8}" y="{Y(v[-1])+14:.1f}" class="lbl-m">{v[-1]-v[0]:+,}</text>')
+        top += PH + GAP
+    net = [(b["ml"] - b["ms"]) - (a["ml"] - a["ms"]) for a, b in zip(C15, C15[1:])]; mx = max(map(abs, net)) or 1
+    top += 14; z = top + PH / 2; bw = (W - L - R) / n * 0.56
+    g.append(f'<text x="{L}" y="{top-20}" class="lbl cot-t">직전 보고서보다 순롱(롱−숏)이 늘고 준 폭, 천 계약</text><line x1="{L}" x2="{W-R}" y1="{z:.1f}" y2="{z:.1f}" class="zero"/>')
+    for i, v in enumerate(net):
+        h = abs(v) / mx * (PH / 2 - 4)
+        g.append(f'<rect x="{X(i)-bw/2:.1f}" y="{z-h if v > 0 else z:.1f}" width="{bw:.1f}" height="{max(h, 1):.1f}" class="{"fb" if v > 0 else "fs"}"/>')
+        g.append(f'<text x="{X(i):.1f}" y="{z-h-5 if v > 0 else z+h+13:.1f}" class="ax" text-anchor="middle">{v/1000:+.1f}</text>')
+        m, d = win[i]["date"][5:7], win[i]["date"][8:10]
+        g.append(f'<text x="{X(i):.1f}" y="{top+PH+26}" class="ax" text-anchor="middle">{int(m)}/{int(d)}</text>')
+    H = top + PH + 34; name = E(D.get("cot_name", "선물 투기 자금"))
+    lab = f'{name}: 롱 {win[0]["ml"]:,}에서 {win[-1]["ml"]:,}, 숏 {win[0]["ms"]:,}에서 {win[-1]["ms"]:,} 계약, 최근 {n}회'
+    return f'<svg viewBox="0 0 {W} {H:.0f}" role="img" aria-label="{lab}">' + "".join(g) + "</svg>"
+
+
+def cot_cap():
+    days = [(int(b["date"][8:]) - int(a["date"][8:])) for a, b in zip(COT[1:], COT[2:]) if a["date"][:7] == b["date"][:7]]
+    return (f'{D.get("cot_name", "선물 투기 자금")}의 최근 {len(COT) - 1}회 보고서입니다. 변화가 보이도록 롱과 숏을 따로 확대했고, 눈금 간격은 같은 계약 수로 맞췄습니다(0부터 시작하지 않음). '
+            f'오른쪽 작은 숫자는 그림의 첫 보고서와 비교한 증감입니다. 아래 막대가 위로 솟으면 순롱이 늘어난 것입니다.'
+            + (" 보고서 간격이 일주일보다 짧은 구간이 있어 막대끼리 크기를 견줄 때 주의가 필요합니다." if any(0 < x < 6 for x in days) else ""))
 
 # ---------- 가격 + 심리 겹침 ----------
 def overlay_svg():
@@ -211,7 +232,7 @@ def cycle_section():
 def money_fig():
     dv = D["divergence"]; out = ""
     if COT:
-        out += f'<div class="fig">{cot_svg()}</div>\n    <p class="figcap">{E(dv.get("cot_cap", dv.get("figcap", "")) if not dv.get("money_split") else dv.get("cot_cap", "선물 투기 자금의 롱(초록)과 숏(붉은색) 계약 수, 매주 화요일 기준."))}</p>'
+        out += f'<div class="fig wide cot">{cot_svg()}</div>\n    <p class="figcap">{E(cot_cap())}</p>'
     ms = dv.get("money_split")
     if ms:
         col = lambda t, xs, c: (f'<div><h4 class="{c}">{E(t)}</h4><ul>' + "".join(f'<li>{E(x["t"])} <span>{E(x["b"])}</span></li>' for x in xs) + '</ul></div>')
@@ -235,6 +256,32 @@ def sma(i, k):
         return None
     return sum(p["close"] for p in P[i - k + 1:i + 1]) / k
 
+def bars(win, base, X, Y, cw):
+    """캔들 + 20일선·5일선"""
+    g = []
+    for i, p in enumerate(win):
+        x = X(i); up = p["close"] >= p["open"]; top, bot = max(p["open"], p["close"]), min(p["open"], p["close"])
+        g.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{Y(p["high"]):.1f}" y2="{Y(p["low"]):.1f}" class="wick"/>')
+        g.append(f'<rect x="{x-cw*0.32:.1f}" y="{Y(top):.1f}" width="{cw*0.64:.1f}" height="{max(Y(bot)-Y(top),1.2):.1f}" class="{"up" if up else "dn"}"/>')
+    for k in (20, 5):
+        g.append('<polyline points="' + " ".join(f"{X(i):.1f},{Y(v):.1f}" for i in range(len(win)) if (v := sma(base + i, k))) + f'" class="ma{k}"/>')
+    return g
+
+
+def hero_svg():
+    nb = 30; base = len(P) - nb; win = P[base:]; W, H, T, Bm, R = 480, 230, 8, 24, 48
+    ma = [v for i in range(nb) for k in (5, 20) if (v := sma(base + i, k))]
+    lo = min(ma + [p["low"] for p in win]); hi = max(ma + [p["high"] for p in win]); cw = (W - R) / nb
+    X = lambda i: cw * (i + 0.5)
+    Y = lambda v: T + (H - T - Bm) * (hi - v) / (hi - lo)
+    d = lambda p: f'{int(p["date"][5:7])}/{int(p["date"][8:])}'
+    g = [f'<line x1="0" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="hg"/><text x="{W-R+6}" y="{Y(v)+4:.1f}" class="hx">{v:,.0f}</text>' for v in ticks(lo, hi, 4)]
+    g += bars(win, base, X, Y, cw)
+    g += [f'<text x="{X(i):.1f}" y="{H-5}" class="hx" text-anchor="{a}">{d(win[i])}</text>' for i, a in ((0, "start"), (nb // 2, "middle"), (nb - 1, "end"))]
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{E(CD["asset"])} 최근 {nb}거래일 일봉과 5일선, 20일선">' + "".join(g) + '</svg>'
+            f'<figcaption><span>{E(CD["asset"])} 일봉 · 최근 {nb}거래일</span><span><i class="k5"></i>5일선</span><span><i class="k20"></i>20일선</span></figcaption>')
+
+
 def candle_svg():
     nb = NB; base = len(P) - nb; win = P[base:]
     W, H, L, R, T, Bm = 1000, 330, 56, 16, 20, 34
@@ -250,18 +297,11 @@ def candle_svg():
             p = win[i]; lift = 14 * sum(1 for f in FOUND[:no - 1] if i + base in f[2])
             g.append(f'<rect x="{X(i)-cw*0.75:.1f}" y="{Y(p["high"])-8:.1f}" width="{cw*1.5:.1f}" height="{Y(p["low"])-Y(p["high"])+16:.1f}" rx="4" class="hl"/>')
             g.append(f'<text x="{X(i):.1f}" y="{Y(p["high"])-14-lift:.1f}" class="hln" text-anchor="middle">{no}</text>')
-    ma = [(X(i), sma(base + i, 20)) for i in range(nb)]
-    g.append('<polyline points="' + " ".join(f"{x:.1f},{Y(v):.1f}" for x, v in ma if v) + '" class="ma"/>')
+    g += bars(win, base, X, Y, cw)
     for i, p in enumerate(win):
-        x = X(i); up = p["close"] >= p["open"]
-        g.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{Y(p["high"]):.1f}" y2="{Y(p["low"]):.1f}" class="wick"/>')
-        top, bot = (p["close"], p["open"]) if up else (p["open"], p["close"])
-        g.append(f'<rect x="{x-cw*0.32:.1f}" y="{Y(top):.1f}" width="{cw*0.64:.1f}" height="{max(Y(bot)-Y(top),1.2):.1f}" class="{"up" if up else "dn"}"/>')
+        x = X(i)
         if i % 5 == 0 or i == nb - 1:
             g.append(f'<text x="{x:.1f}" y="{H-12}" class="ax" text-anchor="middle">{int(p["date"][5:7])}/{int(p["date"][8:10])}</text>')
-    lx, ly = next(((x, v) for x, v in ma if v), (None, None))
-    if ly:
-        g.append(f'<text x="{lx+4:.1f}" y="{Y(ly)-8:.1f}" class="lbl-m">20일선</text>')
     g.append("</svg>")
     return "".join(g)
 
@@ -352,7 +392,7 @@ for k, v in rep.items():
 for k, v in {"{{CANDLE_N}}": NB}.items():
     html = html.replace(k, str(v))
 for k, v in {"{{GAUGE}}": gauge(), "{{LAYERS}}": layers, "{{MONEY_FIG}}": money_fig(), "{{OVERLAY_SVG}}": overlay_svg(), "{{CYCLE_SECTION}}": cycle_section(), "{{TIMELINE}}": timeline, "{{BULL}}": bull, "{{BEAR}}": bear, "{{FUNDAMENTALS}}": fund,
-             "{{CANDLE_SVG}}": candle_svg(), "{{LESSONS}}": lessons, "{{DRIVERS}}": drivers, "{{CAL}}": cal, "{{FOOT}}": foot, "{{CALLS}}": calls}.items():
+             "{{CANDLE_SVG}}": candle_svg(), "{{HERO_SVG}}": hero_svg(), "{{LESSONS}}": lessons, "{{DRIVERS}}": drivers, "{{CAL}}": cal, "{{FOOT}}": foot, "{{CALLS}}": calls}.items():
     html = html.replace(k, v)
 assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
 open(a.out, "w", encoding="utf-8").write(html)
