@@ -1,0 +1,35 @@
+name: 접속 시험
+
+on:
+  workflow_dispatch:   # 수동 실행만
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 데이터 사이트
+        run: python scripts/check_sources.py
+      - name: yfinance
+        if: always()
+        run: |
+          pip install -q yfinance
+          python -c "import yfinance as yf; [print(t, len(yf.Ticker(t).history(period='5y'))) for t in ('GC=F','KRW=X','DX-Y.NYB','^GVZ')]"
+
+  claude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Claude 토큰과 웹 검색
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          npm install -g --silent @anthropic-ai/claude-code
+          claude -p "Search the web once for the latest Kitco weekly gold survey. Reply in one line with its date and URL." --allowedTools WebSearch
