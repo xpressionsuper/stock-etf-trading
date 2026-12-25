@@ -115,6 +115,14 @@ def thermo(asset, date):
     return dict(asset=asset, date=date, pos=mean(parts, "pos"), prev=mean(parts, "prev"), parts=parts, weekly=weekly)
 
 
+def fx_open(rows):
+    """Yahoo 환율 자료는 시가가 종가와 같게 적힌 날이 많다. 환율은 이어서 거래되므로 시가를 전날 종가로 바꾼다."""
+    out = [dict(rows[0])]
+    for p, r in zip(rows, rows[1:]):
+        o = p["close"]; out.append(dict(r, open=o, high=max(o, r["high"], r["close"]), low=min(o, r["low"], r["close"])))
+    return out
+
+
 def collect(asset, date):
     import yfinance as yf
     a, out = ASSETS[asset], folder(asset, date); out.mkdir(parents=True, exist_ok=True)
@@ -125,7 +133,7 @@ def collect(asset, date):
         assert len(h) > 200, f"{t}: {len(h)}일치뿐"
         return [dict(date=str(i.date()), **{k.lower(): round(float(r[k]), 4) for k in ("Open", "High", "Low", "Close", "Volume")})
                 for i, r in h.iterrows() if str(i.date()) < date]  # 덜 끝난 오늘 봉은 뺀다
-    px = bars(a["px"]); W("raw_prices.json", px)
+    px = bars(a["px"]); px = fx_open(px) if asset == "USDKRW" else px; W("raw_prices.json", px)
     drv = {t: [[r["date"], r["close"]] for r in bars(t) if r["date"] >= ago(date, 400)] for t in a["yf"]}
     if asset == "XAUUSD":
         W("cot.json", M.cot("GOLD - COMMODITY EXCHANGE%")); drv["DFII10"] = M.fred("DFII10", ago(date, 400))
@@ -146,6 +154,8 @@ def test():
     f = [[(D("2026-01-01") + dt.timedelta(days=i)).isoformat(), 10] for i in range(25)]
     k = krw_series([dict(date="2026-01-06", ml=3, ms=1, oi=10)], f, [["2026-01", 100], ["2026-02", 200]], [dict(date="2026-01-01", close=1000)])
     assert k[0][1][0][1] == -200 and k[1][1] == [["2026-02", 1.0]] and k[2][1][0][1] == 20, k
+    b = fx_open([dict(open=5, high=6, low=4, close=5), dict(open=8, high=9, low=7, close=8)])
+    assert b[1] == dict(open=5, high=9, low=5, close=8), b
     t = [part(n, x, "2026-12-23")["pos"] for n, x in gold_series(read(ROOT / "reports/gold/sent1223/cot.json"), "2026-12-23")]
     assert t == [12, 30, 49], t   # 12/23 리포트와 같은 값이 나와야 한다
     print("ok")

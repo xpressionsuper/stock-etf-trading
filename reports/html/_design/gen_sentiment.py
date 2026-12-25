@@ -79,7 +79,7 @@ def layer_viz(l):
         out += bar(l["bull"], l["neutral"], l["bear"])
     if l.get("pos") is not None:
         w = M.word(l["pos"]).replace("강세", LBL["bull"]).replace("약세", LBL["bear"])
-        out += f'<div class="posrow">{track(l["pos"], l.get("prev"), "pos")}<span>{E(l["span"])}와 비교해 100점 중 {l["pos"]}점(50이 평소) · <b>{w}</b></span></div>'
+        out += f'<div class="posrow">{track(l["pos"], l.get("prev"), "pos")}<span>{E(l["span"])}의 기록과 비교해 100점 중 {l["pos"]}점(50이 평소) · <b>{w}</b></span></div>'
     return out
 
 
