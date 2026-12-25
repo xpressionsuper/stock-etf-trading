@@ -15,7 +15,7 @@ SRC = [  # 이름, 주소, 헤더, 본문에 있어야 할 정규식, 필수 여
     ("Yahoo 원달러", "https://query1.finance.yahoo.com/v8/finance/chart/KRW=X?range=5d&interval=1d", UA, r'"close":\[', True),
     ("금 현물 gold-api", "https://api.gold-api.com/price/XAU", CURL, r'"price"', True),
     ("Polymarket", "https://gamma-api.polymarket.com/public-search?q=gold", UA, r'"events"', False),
-    ("네이버 외국인 순매수", "https://finance.naver.com/sise/investorDealTrendDay.naver?bizdate=20261223&sosok=01", UA, r"26\.12\.\d\d", True),
+    ("한국은행 외국인 순매수", "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/802Y001/D/20261201/20261211/0030000", CURL, r"DATA_VALUE", True),
     ("한국은행", "https://www.bok.or.kr/portal/main/main.do", UA, r"<title", False),
     ("BEA", "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026", UA, r"PCE", False),
     ("Reddit", "https://www.reddit.com/r/Gold/new.json?limit=5", UA, r'"children"', False),
