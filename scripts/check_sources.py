@@ -18,6 +18,8 @@ SRC = [  # 이름, 주소, 헤더, 본문에 있어야 할 정규식, 필수 여
     ("한국은행 외국인 순매수", "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/802Y001/D/20261201/20261211/0030000", CURL, r"DATA_VALUE", True),
     ("한국은행", "https://www.bok.or.kr/portal/main/main.do", UA, r"<title", False),
     ("BEA", "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026", UA, r"PCE", False),
+    ("AAII 설문", "https://www.aaii.com/sentimentsurvey/sent_results", UA, r"\d+\.\d%", True),
+    ("FRED 회사채 가산금리", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2026-12-01", CURL, r"2026-12-\d\d,\d", True),
     ("Reddit", "https://www.reddit.com/r/Gold/new.json?limit=5", UA, r'"children"', False),
 ]
 

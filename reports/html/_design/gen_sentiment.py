@@ -8,6 +8,7 @@ data.json: 문구와 층별 비율(예: reports/gold/sent1223/data.json)
   layers[]: 비율(bull/neutral/bear)을 내려면 n_num>=30 이거나 panel=true(매번 같은 질문을 받는 고정 패널)여야 한다
   divergence.horizon: 비교한 두 층의 공통 기간. candles.asset: 패턴 성적 문구에 쓸 이름
 prices.json: [{date, open, high, low, close, volume}, ...] 일봉
+crowd.json: 선택 "compare": {"name": "나스닥", "series": [[날짜, 값], ...]} — 시작일을 본 자산과 같게 맞춘 점선
 crowd.json: {"periods": [{label, name, start, end}], "gauge": [[날짜, 0~100], ...]} — gauge는 온도계의 과거 값(없으면 가격만)
 cot.json: [{date, ml, ms, oi}] (선물이 없는 자산은 생략)
 drivers.json: {티커: [[date, value], ...]}
@@ -96,9 +97,9 @@ def cot_svg():
     mx = max(max(c["ml"], c["ms"]) for c in COT) * 1.1
     n = len(COT); gw = (W - L - R) / n; bw = gw * 0.36
     Y = lambda v: T + (H - T - Bm) * (1 - v / mx)
-    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="선물 투기 자금 롱·숏 계약 수 추이">']
-    for v in range(0, int(mx), 40000):
-        g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/><text x="{L-6}" y="{Y(v)+4:.1f}" class="ax" text-anchor="end">{v//1000}k</text>')
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{E(D.get("cot_name", "선물 투기 자금"))} 롱·숏 계약 수 추이">']
+    for v in range(0, int(mx), 40000 if mx < 300000 else 400000):
+        g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/><text x="{L-6}" y="{Y(v)+4:.1f}" class="ax" text-anchor="end">{v//1000:,}k</text>')
     for i, c in enumerate(COT):
         x = L + gw * i + gw * 0.12
         g.append(f'<rect x="{x:.1f}" y="{Y(c["ml"]):.1f}" width="{bw:.1f}" height="{Y(0)-Y(c["ml"]):.1f}" class="fb"/>')
@@ -120,6 +121,11 @@ def overlay_svg():
     T2, B2 = 312, 372                    # 심리 패널
     n = len(px)
     lo = min(p["low"] for p in px); hi = max(p["high"] for p in px)
+    cmp = C.get("compare"); cs = {}
+    if cmp:
+        raw = {d: v for d, v in cmp["series"]}; k0 = next(p for p in px if p["date"] in raw)
+        cs = {i: raw[p["date"]] * k0["close"] / raw[k0["date"]] for i, p in enumerate(px) if p["date"] in raw}
+        lo, hi = min(lo, *cs.values()), max(hi, *cs.values())
     pad = (hi - lo) * 0.06; lo -= pad; hi += pad
     X = lambda i: L + (W - L - R) * i / (n - 1)
     Y = lambda v: T1 + (B1 - T1) * (hi - v) / (hi - lo)
@@ -148,6 +154,11 @@ def overlay_svg():
             g.append(f'<circle cx="{X(xi(d)):.1f}" cy="{G(v):.1f}" r="4" class="{"fb" if v > 60 else "fs" if v < 40 else "fn"}"/>')
             g.append(f'<text x="{X(xi(d)):.1f}" y="{G(v)-9:.1f}" class="ax" text-anchor="middle">{v}</text>')
     g.append('<polyline points="' + " ".join(f"{X(i):.1f},{Y(p['close']):.1f}" for i, p in enumerate(px)) + '" class="px"/>')
+    if cs:
+        g.append('<polyline points="' + " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in cs.items()) + '" class="px cmp"/>')
+        pc = lambda s: f"{100 * (s[-1] / s[0] - 1):+.1f}%"
+        g.append(f'<line x1="{L+8}" x2="{L+32}" y1="{B1-24}" y2="{B1-24}" class="px"/><text x="{L+38}" y="{B1-20}" class="lbl">{E(cmp["asset"])} {pc([p["close"] for p in px])}</text>'
+                 f'<line x1="{L+8}" x2="{L+32}" y1="{B1-6}" y2="{B1-6}" class="px cmp"/><text x="{L+38}" y="{B1-2}" class="lbl">{E(cmp["name"])} {pc(list(cs.values()))} (시작일을 같게 맞춤)</text>')
     for i, p in enumerate(px):
         if i % 10 == 0 and n - 1 - i > 5 or i == n - 1:
             g.append(f'<text x="{X(i):.1f}" y="{(B2 if has else B1)+22}" class="ax" text-anchor="middle">{int(p["date"][5:7])}/{int(p["date"][8:10])}</text>')

@@ -79,6 +79,7 @@
      | 금(XAU/USD) | Kitco 개인 설문 · Kitco 월가 설문 · CFTC 투기 자금 순롱/미결제약정(3년) |
      | 원달러 | 외국인 코스피 순매수 **금액**(20거래일 합) · 거주자 외화예금 증감 · 달러지수 선물 투기 자금(CFTC) |
      | 원화 금 | 금 온도계와 원달러 온도계를 나란히 두 개. 하나로 합치지 않는다 |
+     | S&P 500 | AAII 개인 설문(3년) · CFTC 기관 운용사 순롱/(롱+숏)(3년, 만기 왜곡 때문에 미결제약정으로 나누지 않음) · 하이일드 회사채 가산금리(뒤집음, 3년). 나스닥은 같은 리포트 안 비교선으로만 |
      | 개별 주식 | 추정치 상향·하향(30일) · 공매도 비율 · 업종 ETF 대비 3개월 상대 수익률 |
 
      원달러·주식 재료는 과거 기록을 처음 모으는 날부터 쓴다. 기록이 모자라면 온도계를 비우고 층별 숫자만 보여준다.
@@ -215,7 +216,7 @@ FMP 무료 키를 `.env`에 `FMP_API_KEY=...`로 둔다(커밋 금지). macro-re
 
 ## 주간 자동 실행 (2026-12-25)
 
-- `.github/workflows/weekly.yml`이 매주 토요일 09:17 KST에 금·원달러 리포트를 GitHub 서버에서 만들고, `scripts/gate.py`를 통과한 것만 커밋·배포한다.
+- `.github/workflows/weekly.yml`이 매주 토요일 09:17 KST에 금·원달러·S&P 500 리포트를 GitHub 서버에서 만들고, `scripts/gate.py`를 통과한 것만 커밋·배포한다.
   PC는 꺼져 있어도 된다. 수동 실행: `gh workflow run weekly.yml -f publish=true`(false면 시험만).
 - 자료 수집·온도계 계산 `scripts/collect.py`, 지시문 `scripts/weekly_prompt.md`, 스킬 설치(버전 고정) `scripts/install_skills.sh`.
 - 봇이 main에 직접 커밋하므로 이 PC에서 작업하기 전에 `git pull`을 먼저 한다.

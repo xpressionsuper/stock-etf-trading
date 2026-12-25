@@ -9,6 +9,11 @@ on:
         description: 검사를 통과하면 페이지에 올리기
         type: boolean
         default: false
+      asset:
+        description: 분석할 자산
+        type: choice
+        options: [all, XAUUSD, USDKRW, SPX]
+        default: all
 
 permissions:
   contents: read
@@ -22,9 +27,13 @@ jobs:
     outputs:
       date: ${{ steps.d.outputs.date }}
       run: ${{ steps.d.outputs.run }}
+      assets: ${{ steps.d.outputs.assets }}
     steps:
       - id: d
+        env:
+          PICK: ${{ inputs.asset || 'all' }}
         run: |
+          if [ "$PICK" = all ]; then A='["XAUUSD","USDKRW","SPX"]'; else A="[\"$PICK\"]"; fi; echo "assets=$A" >> "$GITHUB_OUTPUT"
           D=$(TZ=Asia/Seoul date +%F); echo "date=$D" >> "$GITHUB_OUTPUT"
           # 첫 정기 실행은 2027-01-02 (성탄 연휴 주는 건너뛴다)
           if [ "$GITHUB_EVENT_NAME" = schedule ] && [[ "$D" < "2027-01-01" ]]; then echo "run=no"; else echo "run=yes"; fi >> "$GITHUB_OUTPUT"
@@ -37,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        asset: [XAUUSD, USDKRW]
+        asset: ${{ fromJSON(needs.plan.outputs.assets) }}
     env:
       ASSET: ${{ matrix.asset }}
       DATE: ${{ needs.plan.outputs.date }}
@@ -96,7 +105,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        asset: [XAUUSD, USDKRW]
+        asset: ${{ fromJSON(needs.plan.outputs.assets) }}
     env:
       ASSET: ${{ matrix.asset }}
       DATE: ${{ needs.plan.outputs.date }}
@@ -116,8 +125,11 @@ jobs:
           pip install -q playwright && playwright install --with-deps chromium > /dev/null
           F=$(python -c "import sys; sys.path.insert(0,'scripts'); import collect as C; print(C.folder('$ASSET','$DATE').relative_to(C.ROOT).as_posix())")
           mkdir -p "$F"; cp incoming/"$F"/*.json incoming/"$F"/*.py "$F"/
-          if [ "$ASSET" = XAUUSD ]; then cp incoming/state/surveys/kitco_gold.csv state/surveys/
-          else cp incoming/state/surveys/{krx_foreign,fx_deposit,kr_3y}.csv state/surveys/; fi
+          case "$ASSET" in
+            XAUUSD) cp incoming/state/surveys/kitco_gold.csv state/surveys/ ;;
+            USDKRW) cp incoming/state/surveys/{krx_foreign,fx_deposit,kr_3y}.csv state/surveys/ ;;
+            SPX) cp incoming/state/surveys/aaii.csv state/surveys/ ;;
+          esac
           rm -r incoming
           python scripts/gate.py "$ASSET" "$DATE" /tmp/shots
       - name: 커밋과 배포

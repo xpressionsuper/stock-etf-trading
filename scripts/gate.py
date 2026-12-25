@@ -44,10 +44,11 @@ def main(asset, date, shots=None):
     if (d.get("asset_id"), d.get("date")) != (asset, date): bad.append(f"asset_id·date가 {asset}·{date}가 아니다")
     bad += compare(d, t)
     if asset == "XAUUSD": bad += survey(list(csv.DictReader(open(C.SV / "kitco_gold.csv", encoding="utf-8"))))
+    if asset == "SPX" and not C.read(f / "crowd.json").get("compare"): bad.append("나스닥 비교선(crowd.json compare)이 없다")
     out = C.ROOT / "reports/html" / f"{a['ticker']}_sentiment_{date}.html"
     cmd = [sys.executable, "-X", "utf8", str(DESIGN / "gen_sentiment.py"), "--data", rel(f / "data.json"), "--prices", rel(f / "prices.json"),
            "--crowd", rel(f / "crowd.json"), "--drivers", rel(f / "drivers.json"), "--out", rel(out)]
-    if asset == "XAUUSD": cmd += ["--cot", rel(f / "cot.json")]
+    if asset in ("XAUUSD", "SPX"): cmd += ["--cot", rel(f / "cot.json")]
     r = subprocess.run(cmd, cwd=C.ROOT, capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
         sys.exit("생성기 실패:\n" + r.stderr[-1500:])
@@ -56,7 +57,7 @@ def main(asset, date, shots=None):
     tpl = (DESIGN / "sentiment_template.html").read_text(encoding="utf-8")
     if html.count("<script") != tpl.count("<script") or re.search(r"<iframe|javascript:|\son\w+=", re.sub(r"<script.*?</script>", "", html, flags=re.S)):
         bad.append("허용되지 않은 스크립트가 들어 있다")
-    for p in [out, C.SV / "kitco_gold.csv", *f.glob("*")]:
+    for p in [out, *C.SV.glob("*.csv"), *f.glob("*")]:
         s = p.read_text(encoding="utf-8", errors="replace")
         if SECRET.search(s) or any(v and len(v) > 12 and v in s for k, v in os.environ.items() if k.endswith(("_TOKEN", "_KEY"))): bad.append(f"열쇠로 보이는 글자: {p.name}")
     r = subprocess.run([sys.executable, "-X", "utf8", str(DESIGN / "render_full.py"), str(out), shots or tempfile.mkdtemp()], capture_output=True, text=True, encoding="utf-8")
