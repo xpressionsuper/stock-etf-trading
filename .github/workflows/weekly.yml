@@ -52,7 +52,8 @@ jobs:
         run: |
           pip install -q yfinance playwright & npm install -g --silent @anthropic-ai/claude-code & wait
           playwright install --with-deps chromium > /dev/null
-          python scripts/collect.py --test && python scripts/gate.py --test && python reports/html/_design/metrics.py
+          bash scripts/install_skills.sh
+          python scripts/run_summary.py --test && python scripts/collect.py --test && python scripts/gate.py --test && python reports/html/_design/metrics.py
       - name: 자료 수집
         run: |
           python scripts/collect.py "$ASSET" "$DATE"
@@ -62,7 +63,9 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           envsubst '$ASSET $DATE $FOLDER' < scripts/weekly_prompt.md | timeout 50m claude -p --model opus --permission-mode acceptEdits \
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(python:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Skill,Bash(python:*)" \
+            --output-format stream-json --verbose > "$RUNNER_TEMP/claude.jsonl" || echo "claude 종료 코드 $?"
+          python scripts/run_summary.py "$RUNNER_TEMP/claude.jsonl"
       - name: 배포 전 검사
         run: python scripts/gate.py "$ASSET" "$DATE" shots
       - uses: actions/upload-artifact@v4
