@@ -1,0 +1,294 @@
+<title>케어트러스트 리츠 심리 지도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* VOICE: 신문 그래픽 데스크의 시장 심리 지면 — 차분하고 정확하게, 행동 지시 없이
+   IDEA: 여론조사 결과표 — 누가 어느 쪽에 서 있고, 그게 평소와 얼마나 다른지를 한눈에
+   PICTURE: 첫 화면의 큰 심리 온도계(평소 대비 위치), 이어지는 층별 비율 막대
+   COLOUR: 흰 종이 위 잉크, 강세 초록·약세 붉은 흙빛·중립 회색은 의미 색, 강조는 깊은 청록 하나
+   TYPE: 제목 Nanum Myeongjo, 본문 IBM Plex Sans KR, 숫자 IBM Plex Mono
+   LAYOUT: 한 단 기사 흐름(최대 1080px), 표·그림은 전폭, 폰에서는 한 줄씩 쌓임 */
+:root{
+  --bg:#eef1f5; --paper:#ffffff; --sunk:#e4e9f0; --ink:#0f1a2a; --muted:#536075; --line:#d3dae4;
+  --accent:#1f4f8a; --bull:#137044; --bear:#b8352a; --neu:#5f6b7a; --on:#ffffff;
+  --bull-t:rgba(19,112,68,.13); --bear-t:rgba(184,53,42,.11); --accent-t:rgba(31,79,138,.10);
+  /* 히어로는 두 테마 모두 '야간 시장' 남색 톤으로 고정 */
+  --h-bg:#0c1522; --h-bg2:#13233a; --h-fg:#eef2f8; --h-muted:#9aa8bd; --h-line:rgba(154,168,189,.18);
+  --h-good:#5fd39a; --h-bad:#ff8b7b; --h-neu:#8796ab; --h-on:#0c1522;
+  --display:"Nanum Myeongjo","Batang",serif; --sans:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a0f17; --paper:#111a26; --sunk:#0d1520; --ink:#e7ecf3; --muted:#95a2b6; --line:#223042;
+  --accent:#86b2ee; --bull:#55c98d; --bear:#f2806f; --neu:#7f8da0; --on:#0a0f17;
+  --bull-t:rgba(85,201,141,.15); --bear-t:rgba(242,128,111,.14); --accent-t:rgba(134,178,238,.12);
+  --h-bg:#070c14; --h-bg2:#0f1c2f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0f17; --paper:#111a26; --sunk:#0d1520; --ink:#e7ecf3; --muted:#95a2b6; --line:#223042;
+  --accent:#86b2ee; --bull:#55c98d; --bear:#f2806f; --neu:#7f8da0; --on:#0a0f17;
+  --bull-t:rgba(85,201,141,.15); --bear-t:rgba(242,128,111,.14); --accent-t:rgba(134,178,238,.12);
+  --h-bg:#070c14; --h-bg2:#0f1c2f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+a{color:var(--accent)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.b{color:var(--bull)}.r{color:var(--bear)}.m{color:var(--muted)}
+
+/* 첫 화면: 남색 히어로 밴드 */
+.hero{background:radial-gradient(120% 90% at 85% 0%,var(--h-bg2),var(--h-bg) 60%);color:var(--h-fg)}
+.hero .in{padding-block:44px 28px;display:grid;gap:24px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:24px 48px;align-items:start}
+.hl-col,.hr-col{display:grid;gap:22px;min-width:0}
+.hcnd{margin:0;display:grid;gap:8px}
+.hcnd svg{display:block;width:100%;height:auto}
+.hcnd figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--h-muted)}
+.hcnd figcaption span:first-child{margin-right:auto}
+.hcnd figcaption i{display:inline-block;width:18px;height:0;border-radius:0;border-top:2px solid;vertical-align:4px;margin-right:6px}
+.hcnd .k5{color:#e9bd5b}.hcnd .k20{color:#86b2ee}
+.hg{stroke:var(--h-line)}.hx{fill:var(--h-muted);font-family:var(--mono);font-size:11px}
+.hcnd .wick{stroke:var(--h-muted);stroke-width:1.1}
+.hcnd .up{fill:var(--h-bg);stroke:var(--h-good);stroke-width:1.4}
+.hcnd .dn{fill:var(--h-bad);stroke:var(--h-bad);stroke-width:1.4}
+.ma5,.ma20{fill:none;stroke-width:1.7;stroke-linejoin:round}
+.hcnd .ma5{stroke:#e9bd5b}.hcnd .ma20{stroke:#86b2ee}
+.cl{fill:none;stroke-width:2.2;stroke-linejoin:round}.cl.b{stroke:var(--bull)}.cl.s{stroke:var(--bear)}
+.zero{stroke:var(--muted)}.cot-t{font-weight:600}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4.2vw,3.1rem);line-height:1.22;letter-spacing:-.01em;max-width:20ch}
+.meta{color:var(--h-muted);font-size:.9rem;margin-top:14px}
+.meta b{color:var(--h-fg);font-weight:600}
+.quote{text-align:right;display:grid;gap:2px}
+.quote .px{font-family:var(--mono);font-size:clamp(2.4rem,5.5vw,4rem);font-weight:500;line-height:1;letter-spacing:-.03em}
+.quote .chg{font-variant-numeric:tabular-nums;color:var(--h-muted);font-size:.95rem}
+.quote small{color:var(--h-muted);font-size:.8rem}
+.lede{font-size:1.04rem;max-width:68ch;color:var(--h-fg);opacity:.92}
+.thermo{display:grid;gap:10px}
+.thermo .cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--h-muted)}
+.thermo .cap b{font-family:var(--display);font-size:1.15rem;color:var(--h-fg)}
+.gv{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.gv b{font-size:2.6rem;font-weight:500;line-height:1}
+.zones{position:relative;display:grid;grid-template-columns:40fr 20fr 40fr;height:52px;border-radius:8px;overflow:hidden}
+.zones .z{display:flex;align-items:center;justify-content:center;color:var(--h-on);font-weight:600;font-size:.92rem;padding-inline:4px;text-align:center;line-height:1.2}
+.zones .zs{background:var(--h-bad);justify-content:flex-start;padding-left:14px}.zones .zn{background:var(--h-neu)}.zones .zb{background:var(--h-good);justify-content:flex-end;padding-right:14px}
+.trk{position:absolute;inset:0}
+.trk i{position:absolute;top:0;bottom:0}
+.trk .mid{display:none}
+.trk .now{width:6px;margin-left:-3px;background:var(--h-fg);box-shadow:0 0 0 3px var(--h-bg)}
+.trk .prev{width:4px;margin-left:-2px;bottom:auto;height:13px;background:var(--h-bg)}
+.chgline{font-size:.95rem;max-width:80ch}
+.chgline b{color:var(--h-muted);font-weight:600;margin-right:8px}
+.nogauge{color:var(--h-muted)}
+.ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--h-muted)}
+.how{font-size:.8rem;color:var(--h-muted)}
+.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--h-line)}
+.calls>div{padding:18px 20px 4px 0;display:grid;gap:4px;min-width:0;align-content:start}
+.calls>div+div{padding-left:20px;border-left:1px solid var(--h-line)}
+.calls span{font-size:.8rem;color:var(--h-muted)}
+.calls b{font-size:1.1rem;font-weight:600}
+.calls p{font-size:.85rem;color:var(--h-muted)}
+.money2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.money2>div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.money2 h4{margin:0;font-size:.95rem}
+.money2 ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.9rem}
+.money2 li span{color:var(--muted)}
+.lyr .na{font-size:.88rem;color:var(--muted);background:var(--sunk);border-radius:6px;padding:6px 10px}
+.calls .g{color:var(--h-good)}.calls .rr{color:var(--h-bad)}.calls .w{color:var(--h-fg)}
+
+/* 섹션 */
+main .in{display:grid;gap:64px;padding-block:52px 72px}
+section{display:grid;gap:20px;min-width:0}
+.sh{display:grid;gap:6px;max-width:70ch}
+.sh h2{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,2.6vw,1.85rem);line-height:1.3}
+.sh p{color:var(--muted)}
+
+/* 층별 막대 */
+.layers{display:grid;border-top:1px solid var(--line)}
+.lyr{display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.lyr .nm b{display:block;font-size:1rem}
+.lyr .nm span{font-size:.8rem;color:var(--muted)}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;font-family:var(--mono);font-size:.82rem;font-weight:600}
+.bar>div{display:flex;align-items:center;padding-inline:8px;color:var(--on);min-width:0;white-space:nowrap;overflow:hidden}
+.bar .sb{background:var(--bull)}.bar .sn{background:var(--neu)}.bar .ss{background:var(--bear)}
+.lyr .rd{grid-column:2;font-size:.9rem;color:var(--muted)}
+.lyr .cnt{font-size:.78rem;color:var(--muted)}
+.lyr .viz{display:grid;gap:6px}
+.excl{font-size:.86rem;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.callout{background:var(--accent-t);border-radius:12px;padding:22px 24px;display:grid;gap:12px}
+.callout h3{font-family:var(--display);font-size:1.25rem;color:var(--accent)}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto}
+.fig.wide svg{min-width:640px}
+.fig.cot{direction:rtl}.fig.cot svg{direction:ltr} /* 좁은 화면에서 최근 구간부터 보이게 */
+.figcap{font-size:.84rem;color:var(--muted)}
+svg text{font-family:var(--sans)}
+.ax{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.grid{stroke:var(--line)}
+.px{fill:none;stroke:var(--ink);stroke-width:2}.px.cmp{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 4}
+.pin circle{fill:var(--accent)}.pin text{fill:var(--on);font-family:var(--mono);font-size:11px;font-weight:600}
+.pinline{stroke:var(--accent);stroke-dasharray:2 3}
+.band{fill:var(--sunk)}
+.lbl{fill:var(--ink);font-size:12px}.lbl-m{fill:var(--muted);font-size:11px}
+.fb{fill:var(--bull)}.fn{fill:var(--neu)}.fs{fill:var(--bear)}
+
+/* 사이클 */
+.cyc path.curve{fill:none;stroke:var(--muted);stroke-width:2}
+.cyc .stage{fill:var(--muted);font-size:12px}
+.cyc .now{fill:var(--accent)}
+.cyc .halo{fill:var(--accent-t)}
+.cyc .nowlbl{fill:var(--accent);font-size:13px;font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quotes blockquote{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;align-content:space-between}
+.quotes q{font-size:.93rem;line-height:1.55;quotes:"“" "”"}
+.quotes cite{font-style:normal;font-size:.78rem;color:var(--muted)}
+.quotes cite a{color:var(--muted)}
+
+.posrow{display:grid;gap:4px;font-size:.84rem;color:var(--muted)}
+.posrow b{color:var(--ink)}
+.pos{position:relative;height:10px;border-radius:5px;background:var(--sunk);border:1px solid var(--line)}
+.pos i{position:absolute}
+.pos .mid{left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--muted)}
+.pos .now{width:12px;height:12px;border-radius:50%;background:var(--accent);top:-2px;margin-left:-6px}
+.pos .prev{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);background:var(--paper);top:-2px;margin-left:-6px}
+.gl{fill:none;stroke:var(--accent);stroke-width:2}
+.dh{font-size:.84rem;color:var(--muted)}
+
+/* 타임라인 */
+.tl{display:grid;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:2.2em 4.2em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.ev .no{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on);font-family:var(--mono);font-size:.8rem;font-weight:600;display:grid;place-items:center;margin-top:2px}
+.ev .dt{font-family:var(--mono);font-size:.9rem;color:var(--muted);padding-top:1px}
+.ev .tx{display:grid;gap:3px}
+.ev .tx b{font-weight:600}
+.ev .tx span{font-size:.9rem;color:var(--muted)}
+
+/* 양쪽 이야기 */
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.side{display:grid;gap:14px;align-content:start}
+.side h3{font-family:var(--display);font-size:1.15rem}
+.arg{display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
+.arg b{font-size:.98rem}
+.arg p{font-size:.92rem;color:var(--muted)}
+.arg .w{font-size:.84rem;color:var(--ink)}
+.arg .w::before{content:"지켜볼 것 · ";color:var(--muted)}
+
+/* 분위기 */
+.drivers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.drv{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.drv .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.drv .hd b{font-size:.95rem}
+.drv .hd .num{font-size:1.1rem}
+.drv svg{width:100%;height:60px;display:block}
+.drv .sp{fill:none;stroke:var(--ink);stroke-width:1.6}
+.drv .spd{fill:var(--ink)}
+.drv .tag{font-size:.78rem;font-weight:600}
+.drv p{font-size:.88rem;color:var(--muted)}
+
+/* 일정 */
+.cal{display:grid;border-top:1px solid var(--line)}
+.cal>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cal .d{font-variant-numeric:tabular-nums;font-size:.9rem}
+.cal .e b{font-weight:600}.cal .e span{display:block;font-size:.88rem;color:var(--muted)}
+.cal .s{font-size:.76rem;color:var(--muted);white-space:nowrap}
+
+footer{border-top:1px solid var(--line)}
+footer .in{padding-block:26px 40px;display:grid;gap:8px;font-size:.82rem;color:var(--muted)}
+footer p{max-width:95ch}
+
+@media (max-width:760px){
+  .lyr{grid-template-columns:1fr}.lyr .rd{grid-column:1}
+  .split2,.sides,.hero-top,.money2{grid-template-columns:1fr}
+  .quote{text-align:left}
+  .hl-col,.hr-col{display:contents}.hd{order:1}.quote{order:2}.lede{order:3}.hcnd{order:4;max-width:560px}
+  .quotes,.drivers{grid-template-columns:1fr}
+  .cal>div{grid-template-columns:6em minmax(0,1fr)}.cal .s{grid-column:2}
+}
+@media (max-width:560px){
+  .calls{grid-template-columns:1fr}.calls>div+div{padding-left:0;border-left:0;border-top:1px solid var(--h-line)}.calls>div{padding-bottom:14px}
+}
+</style>
+
+<div class="hero"><div class="in">
+  <div class="hero-top">
+    <div class="hl-col">
+      <div class="hd"><h1>회사는 20% 자랐는데, 주가는 업종만큼만 올랐다</h1>
+      <p class="meta"><b>케어트러스트 리츠(CTRE)</b> · 2026-12-24 조기 마감 종가 · 2026-12-26 작성 · 시장 심리 리포트</p></div>
+      <p class="lede">미국 요양시설과 영국 요양원을 사서 빌려주는 리츠입니다. 3분기 주당 FFO(임대로 실제 번 돈)는 20% 늘었지만 올해 주가는 10.2% 올라 부동산 업종(11.9%)에 조금 못 미칩니다. 애널리스트는 14명 중 11명이 긍정적입니다. 반면 최근 석 달 성과는 업종보다 약하고, 공매도는 2주 새 39% 늘었습니다. 10년 국채가 5.03%를 주는데 이 주식의 배당은 3.91%라는 점이 가장 큰 부담입니다.</p>
+    </div>
+    <div class="hr-col">
+      <div class="quote">
+        <div class="px">$39.86</div>
+        <div class="chg">일주일 전(12/17) 대비 +3.5% · 7/21 고점 43.40 대비 -8.2% · 올해 +10.2%</div>
+        <small>달러 · 12/24 종가</small>
+      </div>
+      <figure class="hcnd"><svg viewBox="0 0 480 230" role="img" aria-label="CTRE 최근 30거래일 일봉과 5일선, 20일선"><line x1="0" x2="432" y1="189.8" y2="189.8" class="hg"/><text x="438" y="193.8" class="hx">37</text><line x1="0" x2="432" y1="127.3" y2="127.3" class="hg"/><text x="438" y="131.3" class="hx">38</text><line x1="0" x2="432" y1="64.8" y2="64.8" class="hg"/><text x="438" y="68.8" class="hx">39</text><line x1="7.2" x2="7.2" y1="112.9" y2="156.7" class="wick"/><rect x="2.6" y="117.9" width="9.2" height="28.1" class="up"/><line x1="21.6" x2="21.6" y1="96.1" y2="135.4" class="wick"/><rect x="17.0" y="104.8" width="9.2" height="18.1" class="dn"/><line x1="36.0" x2="36.0" y1="96.7" y2="168.5" class="wick"/><rect x="31.4" y="101.1" width="9.2" height="64.3" class="dn"/><line x1="50.4" x2="50.4" y1="165.4" y2="191.6" class="wick"/><rect x="45.8" y="181.6" width="9.2" height="5.0" class="up"/><line x1="64.8" x2="64.8" y1="104.2" y2="202.3" class="wick"/><rect x="60.2" y="130.4" width="9.2" height="63.7" class="up"/><line x1="79.2" x2="79.2" y1="133.5" y2="196.6" class="wick"/><rect x="74.6" y="144.2" width="9.2" height="44.3" class="dn"/><line x1="93.6" x2="93.6" y1="149.8" y2="206.0" class="wick"/><rect x="89.0" y="178.5" width="9.2" height="26.9" class="dn"/><line x1="108.0" x2="108.0" y1="156.0" y2="206.0" class="wick"/><rect x="103.4" y="161.0" width="9.2" height="23.1" class="up"/><line x1="122.4" x2="122.4" y1="102.3" y2="178.5" class="wick"/><rect x="117.8" y="105.4" width="9.2" height="59.3" class="up"/><line x1="136.8" x2="136.8" y1="76.1" y2="112.9" class="wick"/><rect x="132.2" y="92.9" width="9.2" height="1.2" class="dn"/><line x1="151.2" x2="151.2" y1="79.8" y2="113.6" class="wick"/><rect x="146.6" y="93.6" width="9.2" height="3.1" class="dn"/><line x1="165.6" x2="165.6" y1="63.6" y2="144.2" class="wick"/><rect x="161.0" y="94.2" width="9.2" height="47.5" class="dn"/><line x1="180.0" x2="180.0" y1="69.8" y2="176.6" class="wick"/><rect x="175.4" y="146.0" width="9.2" height="11.9" class="dn"/><line x1="194.4" x2="194.4" y1="131.0" y2="165.4" class="wick"/><rect x="189.8" y="152.3" width="9.2" height="12.5" class="dn"/><line x1="208.8" x2="208.8" y1="121.1" y2="177.9" class="wick"/><rect x="204.2" y="122.9" width="9.2" height="50.0" class="up"/><line x1="223.2" x2="223.2" y1="65.5" y2="110.4" class="wick"/><rect x="218.6" y="69.8" width="9.2" height="31.2" class="up"/><line x1="237.6" x2="237.6" y1="36.1" y2="78.6" class="wick"/><rect x="233.0" y="51.1" width="9.2" height="18.7" class="dn"/><line x1="252.0" x2="252.0" y1="78.6" y2="109.8" class="wick"/><rect x="247.4" y="78.6" width="9.2" height="20.0" class="dn"/><line x1="266.4" x2="266.4" y1="91.7" y2="129.8" class="wick"/><rect x="261.8" y="95.4" width="9.2" height="19.4" class="up"/><line x1="280.8" x2="280.8" y1="76.7" y2="111.7" class="wick"/><rect x="276.2" y="97.3" width="9.2" height="5.0" class="dn"/><line x1="295.2" x2="295.2" y1="34.2" y2="105.4" class="wick"/><rect x="290.6" y="70.5" width="9.2" height="34.4" class="up"/><line x1="309.6" x2="309.6" y1="13.0" y2="69.2" class="wick"/><rect x="305.0" y="39.2" width="9.2" height="5.6" class="up"/><line x1="324.0" x2="324.0" y1="8.0" y2="94.2" class="wick"/><rect x="319.4" y="29.9" width="9.2" height="60.0" class="dn"/><line x1="338.4" x2="338.4" y1="86.7" y2="127.3" class="wick"/><rect x="333.8" y="112.3" width="9.2" height="1.2" class="dn"/><line x1="352.8" x2="352.8" y1="86.7" y2="132.3" class="wick"/><rect x="348.2" y="95.4" width="9.2" height="35.0" class="up"/><line x1="367.2" x2="367.2" y1="71.1" y2="103.6" class="wick"/><rect x="362.6" y="87.9" width="9.2" height="15.6" class="up"/><line x1="381.6" x2="381.6" y1="48.6" y2="94.8" class="wick"/><rect x="377.0" y="79.8" width="9.2" height="15.0" class="up"/><line x1="396.0" x2="396.0" y1="33.0" y2="70.5" class="wick"/><rect x="391.4" y="49.2" width="9.2" height="14.4" class="up"/><line x1="410.4" x2="410.4" y1="22.4" y2="63.6" class="wick"/><rect x="405.8" y="25.5" width="9.2" height="20.6" class="up"/><line x1="424.8" x2="424.8" y1="9.2" y2="38.6" class="wick"/><rect x="420.2" y="11.1" width="9.2" height="13.7" class="up"/><polyline points="7.2,191.0 21.6,186.3 36.0,181.4 50.4,179.3 64.8,172.1 79.2,170.9 93.6,170.5 108.0,169.0 122.4,162.1 136.8,152.4 151.2,145.4 165.6,141.1 180.0,136.9 194.4,134.7 208.8,134.3 223.2,128.9 237.6,126.7 252.0,127.9 266.4,129.0 280.8,129.6 295.2,127.2 309.6,123.1 324.0,119.3 338.4,115.8 352.8,114.1 367.2,109.1 381.6,102.8 396.0,97.2 410.4,93.2 424.8,89.1" class="ma20"/><polyline points="7.2,93.9 21.6,95.7 36.0,114.1 50.4,135.4 64.8,143.7 79.2,157.8 93.6,174.3 108.0,173.4 122.4,158.2 136.8,150.8 151.2,132.4 165.6,119.7 180.0,119.1 194.4,130.9 208.8,136.8 223.2,131.4 237.6,117.1 252.0,105.2 266.4,91.3 280.8,87.2 295.2,87.3 309.6,81.2 324.0,79.5 338.4,83.0 352.8,81.6 367.2,85.1 381.6,93.2 396.0,85.1 410.4,67.6 424.8,50.7" class="ma5"/><text x="7.2" y="225" class="hx" text-anchor="start">11/12</text><text x="223.2" y="225" class="hx" text-anchor="middle">12/4</text><text x="424.8" y="225" class="hx" text-anchor="end">12/24</text></svg><figcaption><span>CTRE 일봉 · 최근 30거래일</span><span><i class="k5"></i>5일선</span><span><i class="k20"></i>20일선</span></figcaption></figure>
+    </div>
+  </div>
+  <div class="thermo">
+    <div class="cap"><b>지금 시장 심리</b><span>앞으로 몇 주를 보는 시각 · 자기 과거와 비교한 위치</span></div>
+    <p class="nogauge">비교할 과거 기록이 아직 짧아 온도계를 내지 않았습니다. 층별 숫자는 아래에 있습니다.</p>
+    <div class="ends"><span>0 · 비교 기간 중 가장 약세</span><span>100 · 가장 강세</span></div>
+    <p class="chgline"><b>지난번과 달라진 점</b> 이 종목은 첫 리포트라 비교할 지난번이 없습니다.</p>
+    <p class="chgline"><b>1년 뒤 시각</b> 대체로 위쪽입니다. 애널리스트 14명의 12개월 전망가 평균은 $43.14로 지금보다 8% 높고, 범위는 $41~47입니다. 다만 10월 이후 숫자를 낮춘 경우(7건)가 올린 경우(2건)보다 많습니다.</p>
+    <p class="how">개별 주식 온도계는 재료 세 가지가 모두 과거 기록을 가져야 냅니다. 추정치 변화는 오늘부터 기록을 쌓기 시작해 아직 비웁니다. 나머지 둘은 3년 기록과 비교해 공매도 21점, 업종 대비 성과 26점(50이 평소)으로 둘 다 평소보다 약세 쪽입니다.</p>
+  </div>
+  <div class="calls"><div><span>개인 투자자</span><b class="w">확인하지 못했다</b><p>Reddit·유튜브 수집이 막혀 0건. 조용하다는 뜻은 아님</p></div><div><span>전문가</span><b class="g">1년 뒤는 위, 기대 폭은 줄었다</b><p>14명 중 11명 긍정, 3명 중립, 부정 0명. 10월 이후 전망가 하향 7건·상향 2건</p></div><div><span>실제 돈</span><b class="rr">평소보다 조심스럽다</b><p>공매도가 발행주식의 5.8%. 석 달 성과는 업종보다 2.1%p 뒤짐</p></div></div>
+</div></div>
+
+<main><div class="in">
+
+<section>
+  <div class="sh"><h2>누가 어느 쪽인가</h2><p>같은 시장을 보는 무리별로 생각을 나눠서 셌습니다. 막대는 응답 비율, 그 아래 점은 자기 과거와 비교한 위치입니다(채운 점 이번, 빈 점 지난번, 세로선 평소).</p></div>
+  <div class="legend"><span><i style="background:var(--bull)"></i>강세</span><span><i style="background:var(--neu)"></i>중립</span><span><i style="background:var(--bear)"></i>약세</span></div>
+  <div class="layers"><div class="lyr"><div class="nm"><b>개인 투자자</b><span>Reddit·유튜브·Stocktwits</span></div><div class="viz"><p class="na">Reddit과 Stocktwits는 접근이 막혔고 유튜브는 도구 오류로 글과 댓글을 받지 못했습니다.</p><span class="cnt">표본 부족(0건)</span></div><p class="rd">조용하다는 뜻이 아니라 확인하지 못했다는 뜻입니다. 이 주식은 지분의 약 98%를 기관이 들고 있어 원래 개인의 이야기가 적은 편입니다.</p></div><div class="lyr"><div class="nm"><b>전문가 · 1년 뒤</b><span>증권사 의견, 12월</span></div><div class="viz"><div class="bar" role="img" aria-label="강세 79%, 중립 21%, 약세 0%"><div class="sb" style="flex:79">79%</div><div class="sn" style="flex:21">21%</div></div><span class="cnt">애널리스트 14명(Yahoo 집계)</span></div><p class="rd">석 달 전에는 13명 중 12명이 긍정적이었습니다. 그 뒤 JP모건이 중립으로 새로 합류했습니다. 증권사 의견은 원래 긍정 쪽에 몰리는 편이라 비율보다 변화가 중요합니다. 비교 기준 없음(과거 기록이 아직 없습니다).</p></div><div class="lyr"><div class="nm"><b>이익 추정치 변화</b><span>최근 30일, 주당순이익</span></div><div class="viz"><p class="na">내년 추정치는 30일 전 $1.88에서 $1.93로 올랐습니다. 표본이 9건이라 비율은 내지 않습니다.</p><span class="cnt">상향 8건 · 하향 1건</span></div><p class="rd">추정하는 사람이 3~4명뿐입니다. Yahoo 숫자에는 순이익과 FFO 기준이 섞인 것으로 보여 방향만 참고하세요.</p></div><div class="lyr"><div class="nm"><b>공매도</b><span>FINRA, 12/15 기준</span></div><div class="viz"><p class="na">하루 평균 거래량으로 나누면 4.0일치. 주가 하락에 거는 거래라 많을수록 왼쪽(약세)입니다.</p><div class="posrow"><div class="pos" aria-hidden="true"><i class="mid"></i><i class="prev" style="left:38%"></i><i class="now" style="left:21%"></i></div><span>최근 3년 73회의 기록과 비교해 100점 중 21점(50이 평소) · <b>평소보다 약세 쪽</b></span></div><span class="cnt">14.9백만 주 · 발행주식의 5.8%</span></div><p class="rd">11/30 10.7백만 주에서 늘었습니다. 다만 증자를 전후한 11/13에도 21.0백만 주로 뛰었다가 곧 줄었습니다. 이 회사가 쓰는 선도 방식 증자에서는 은행이 주식을 빌려 먼저 팔기 때문에, 전부를 약세 의견으로 볼 수는 없습니다.</p></div><div class="lyr"><div class="nm"><b>업종 대비 성과</b><span>부동산 ETF(XLRE)와 석 달 비교</span></div><div class="viz"><p class="na">찬반 비율이 없는 시장 가격이라 위치만 냅니다.</p><div class="posrow"><div class="pos" aria-hidden="true"><i class="mid"></i><i class="prev" style="left:29%"></i><i class="now" style="left:26%"></i></div><span>최근 3년 756거래일의 기록과 비교해 100점 중 26점(50이 평소) · <b>평소보다 약세 쪽</b></span></div><span class="cnt">CTRE +6.5% · XLRE +8.7%</span></div><p class="rd">빈 점은 일주일 전입니다. 같은 기간 비슷한 리츠인 사브라는 +14.1%, 오메가는 +6.5%였습니다.</p></div><div class="lyr"><div class="nm"><b>기관과 임원</b><span>9월 말 보유 보고, 최근 90일</span></div><div class="viz"><p class="na">코헨앤드스티어스가 3분기에 보유 주식을 28% 늘려 지분 6.4%가 됐습니다. 블랙록은 7% 늘렸습니다.</p><span class="cnt">임원 공개시장 거래 0건</span></div><p class="rd">3분기에 전체 주식 수가 9% 늘었으므로, 블랙록의 증가는 지분율로는 오히려 줄어든 셈입니다. 리츠 전문 운용사인 코헨앤드스티어스의 증가는 그보다 뚜렷합니다.</p></div><div class="lyr"><div class="nm"><b>옵션 시장의 긴장도</b><span>가까운 만기 3개</span></div><div class="viz"><p class="na">1/15 만기 옵션은 그때까지 위아래 약 4%의 움직임을 예상합니다.</p><span class="cnt">콜 139계약 · 풋 42계약</span></div><p class="rd">거래가 하루 200계약도 안 돼 의미를 크게 두기 어렵습니다. 방향이 아니라 흔들림의 크기라 강세·약세로 세지 않습니다.</p></div><div class="lyr"><div class="nm"><b>예측시장</b><span>Polymarket</span></div><div class="viz"><p class="na">케어트러스트를 다루는 시장이 없습니다.</p><span class="cnt">관련 시장 없음</span></div><p class="rd">해당 사항이 없습니다.</p></div></div>
+  <p class="excl">CTRE에는 개별 주식 선물이 없어 CFTC 투기 자금 자료가 없습니다.</p>
+  <div class="callout">
+    <h3>이번 주는 뚜렷한 엇갈림 없음</h3>
+    <p>짧은 기간을 보는 두 지표는 공매도 21점, 업종 대비 성과 26점으로 같은 방향입니다. 애널리스트의 긍정적인 시각은 1년 뒤 이야기라 여기에 맞붙이지 않습니다. 아래는 지금 주가를 위로 미는 돈과 아래로 누르는 돈입니다.</p>
+    <p class="dh">비교 기간: 공매도(12/15)와 석 달 성과(12/24). 1년 뒤를 보는 애널리스트 의견과는 맞비교하지 않았습니다</p>
+    <div class="money2"><div><h4 class="b">위로 미는 돈</h4><ul><li>리츠 전문 운용사 <span>코헨앤드스티어스 3분기 보유 +28%</span></li><li>회사의 투자 여력 <span>11/4 기준 현금과 한도 약 $2.3B. 증자 없이도 예정된 투자를 할 수 있다고 설명</span></li><li>배당 <span>분기 $0.39, 1/15 지급</span></li></ul></div><div><h4 class="r">아래로 누르는 돈</h4><ul><li>새 주식 공급 <span>11월 1,700만 주(발행주식의 약 7%), 추가 최대 255만 주</span></li><li>공매도 <span>2주 새 10.7백만에서 14.9백만 주로</span></li><li>국채와의 경쟁 <span>10년 금리 5.03%, 배당수익률 3.91%</span></li></ul></div></div><p class="figcap">회사 발표, FINRA, 9월 말 기관 보유 보고를 모았습니다. 항목끼리 금액을 더하거나 뺄 수는 없습니다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><h2>가격과 사건을 겹쳐 보기</h2><p>실선은 CTRE 종가, 점선은 시작일을 같게 맞춘 부동산 업종 ETF입니다. 10월 말까지 업종보다 약했다가 그 뒤 차이를 좁혔습니다.</p></div>
+  <div class="fig wide"><svg viewBox="0 0 1000 300" role="img" aria-label="케어트러스트 리츠(CTRE) 종가와 심리 온도계 추이"><rect x="56.0" y="16" width="361.2" height="254" class="band"/><text x="236.6" y="30" class="lbl-m" text-anchor="middle">10월</text><text x="572.4" y="30" class="lbl-m" text-anchor="middle">11월</text><rect x="727.5" y="16" width="256.5" height="254" class="band"/><text x="855.8" y="30" class="lbl-m" text-anchor="middle">12월</text><line x1="56" x2="984" y1="222.7" y2="222.7" class="grid" opacity=".6"/><text x="48" y="226.7" class="ax" text-anchor="end">36</text><line x1="56" x2="984" y1="143.5" y2="143.5" class="grid" opacity=".6"/><text x="48" y="147.5" class="ax" text-anchor="end">38</text><line x1="56" x2="984" y1="64.3" y2="64.3" class="grid" opacity=".6"/><text x="48" y="68.3" class="ax" text-anchor="end">40</text><polyline points="56.0,166.5 71.0,175.2 85.9,199.8 100.9,226.3 115.9,210.9 130.8,214.8 145.8,201.0 160.8,229.9 175.7,231.0 190.7,221.5 205.7,197.4 220.6,200.6 235.6,210.5 250.6,199.4 265.5,201.0 280.5,229.1 295.5,204.9 310.5,236.6 325.4,198.2 340.4,198.2 355.4,183.9 370.3,217.2 385.3,244.5 400.3,212.4 415.2,207.3 430.2,217.2 445.2,194.6 460.1,145.5 475.1,176.0 490.1,135.2 505.0,109.5 520.0,110.3 535.0,119.4 549.9,137.6 564.9,140.8 579.9,167.7 594.8,178.0 609.8,145.5 624.8,182.3 639.7,193.0 654.7,164.9 669.7,129.7 684.6,122.1 699.6,124.1 714.6,152.6 729.5,162.9 744.5,167.3 759.5,140.8 774.5,107.1 789.4,107.1 804.4,125.3 819.4,123.3 834.3,127.7 849.3,107.5 864.3,87.7 879.2,119.8 894.2,134.4 909.2,123.3 924.1,118.6 939.1,113.4 954.1,94.0 969.0,79.0 984.0,69.9" class="px"/><polyline points="56.0,166.5 71.0,166.9 85.9,182.3 100.9,190.5 115.9,185.9 130.8,190.9 145.8,175.5 160.8,194.5 175.7,184.4 190.7,157.2 205.7,146.1 220.6,149.3 235.6,161.5 250.6,143.6 265.5,137.5 280.5,155.0 295.5,129.6 310.5,141.1 325.4,124.6 340.4,122.8 355.4,114.5 370.3,127.4 385.3,138.5 400.3,105.2 415.2,101.3 430.2,84.4 445.2,83.4 460.1,31.4 475.1,60.8 490.1,71.5 505.0,48.6 520.0,50.8 535.0,50.4 549.9,58.6 564.9,58.3 579.9,62.6 594.8,86.2 609.8,85.2 624.8,111.7 639.7,126.7 654.7,111.0 669.7,90.9 684.6,76.6 699.6,66.5 714.6,82.6 729.5,87.3 744.5,79.1 759.5,75.5 774.5,58.6 789.4,64.7 804.4,69.0 819.4,64.4 834.3,94.1 849.3,86.9 864.3,88.0 879.2,89.1 894.2,80.1 909.2,64.0 924.1,60.8 939.1,73.7 954.1,62.9 969.0,48.6 984.0,29.6" class="px cmp"/><line x1="64" x2="88" y1="246" y2="246" class="px"/><text x="94" y="250" class="lbl">CTRE +6.5%</text><line x1="64" x2="88" y1="264" y2="264" class="px cmp"/><text x="94" y="268" class="lbl">부동산 업종 ETF +9.2% (시작일을 같게 맞춤)</text><text x="56.0" y="292" class="ax" text-anchor="middle">9/28</text><text x="205.7" y="292" class="ax" text-anchor="middle">10/12</text><text x="355.4" y="292" class="ax" text-anchor="middle">10/26</text><text x="505.0" y="292" class="ax" text-anchor="middle">11/9</text><text x="654.7" y="292" class="ax" text-anchor="middle">11/23</text><text x="804.4" y="292" class="ax" text-anchor="middle">12/8</text><text x="984.0" y="292" class="ax" text-anchor="middle">12/24</text><line x1="490.1" x2="490.1" y1="69.0" y2="135.2" class="pinline"/><g class="pin"><circle cx="490.1" cy="60.0" r="9"/><text x="490.1" y="64.0" text-anchor="middle">1</text></g><line x1="549.9" x2="549.9" y1="51.0" y2="137.6" class="pinline"/><g class="pin"><circle cx="549.9" cy="42.0" r="9"/><text x="549.9" y="46.0" text-anchor="middle">2</text></g><line x1="714.6" x2="714.6" y1="69.0" y2="152.6" class="pinline"/><g class="pin"><circle cx="714.6" cy="60.0" r="9"/><text x="714.6" y="64.0" text-anchor="middle">3</text></g><line x1="774.5" x2="774.5" y1="51.0" y2="107.1" class="pinline"/><g class="pin"><circle cx="774.5" cy="42.0" r="9"/><text x="774.5" y="46.0" text-anchor="middle">4</text></g><line x1="834.3" x2="834.3" y1="69.0" y2="127.7" class="pinline"/><g class="pin"><circle cx="834.3" cy="60.0" r="9"/><text x="834.3" y="64.0" text-anchor="middle">5</text></g><line x1="849.3" x2="849.3" y1="51.0" y2="107.5" class="pinline"/><g class="pin"><circle cx="849.3" cy="42.0" r="9"/><text x="849.3" y="46.0" text-anchor="middle">6</text></g><line x1="879.2" x2="879.2" y1="69.0" y2="119.8" class="pinline"/><g class="pin"><circle cx="879.2" cy="60.0" r="9"/><text x="879.2" y="64.0" text-anchor="middle">7</text></g><line x1="909.2" x2="909.2" y1="51.0" y2="123.3" class="pinline"/><g class="pin"><circle cx="909.2" cy="42.0" r="9"/><text x="909.2" y="46.0" text-anchor="middle">8</text></g><line x1="984.0" x2="984.0" y1="69.0" y2="69.9" class="pinline"/><g class="pin"><circle cx="984.0" cy="60.0" r="9"/><text x="984.0" y="64.0" text-anchor="middle">9</text></g></svg></div>
+  <p class="figcap">온도계 기록이 아직 없어 심리 추이는 그리지 않았습니다. 번호는 아래 &#x27;무슨 일이 있었나&#x27;의 사건입니다.</p>
+</section>
+
+
+
+<section>
+  <div class="sh"><h2>무슨 일이 있었나</h2><p>사건마다 가격이 어떻게 움직였고, 커뮤니티가 어떻게 반응했는지입니다.</p></div>
+  <div class="tl"><div class="ev"><span class="no">1</span><span class="dt">11/6</span><div class="tx"><b>(배경) 전날 장 마감 뒤 3분기 실적. 주당 FFO 20% 증가, 올해 전망 하단을 올림</b><span>시장 · CTRE +2.8%, 부동산 업종 ETF -0.7%</span><span>여론 · 실적 설명회에서 도이체방크는 &#x27;20% 성장인데 주가는 제자리&#x27;라며 2028년 이후 성장이 이어질지를 물음</span></div></div><div class="ev"><span class="no">2</span><span class="dt">11/12</span><div class="tx"><b>(배경) 새 주식 1,700만 주를 주당 약 $37.50, 모두 $637.5M에 팔기로 결정(선도 방식)</b><span>시장 · CTRE -1.2%, 부동산 업종 ETF -0.5%. 거래량 15.4백만 주</span><span>여론 · UBS는 전날 12개월 전망가를 $46으로 올림</span></div></div><div class="ev"><span class="no">3</span><span class="dt">11/30</span><div class="tx"><b>BMO, 12개월 전망가를 $45에서 $43으로 낮춤(긍정 의견 유지)</b><span>시장 · CTRE -1.9%, 부동산 업종 ETF -1.0%</span><span>여론 · 10월 이후 전망가 하향 7건, 상향 2건</span></div></div><div class="ev"><span class="no">4</span><span class="dt">12/4</span><div class="tx"><b>미국 11월 고용 6천 명 감소</b><span>시장 · CTRE +2.2%, 부동산 업종 ETF +1.1%</span><span>여론 · 확인된 반응 없음(커뮤니티 수집 실패)</span></div></div><div class="ev"><span class="no">5</span><span class="dt">12/10</span><div class="tx"><b>전날 연준이 0.25%p 올림(4.00~4.25%), 내년 추가 인상 예고</b><span>시장 · CTRE -0.3%, 부동산 업종 ETF -1.9%</span><span>여론 · Zacks는 12월 인상으로 변동금리 빚이 많은 리츠의 배당을 걱정함. 케어트러스트는 차입의 약 79%를 고정금리로 묶어 둠</span></div></div><div class="ev"><span class="no">6</span><span class="dt">12/11</span><div class="tx"><b>회계 책임자 로런 빌이 2026년 연차보고서 뒤 물러난다고 공시. 후임은 내부의 크리스토퍼 리스</b><span>시장 · CTRE +1.3%, 부동산 업종 ETF +0.5%</span><span>여론 · 확인된 반응 없음(커뮤니티 수집 실패)</span></div></div><div class="ev"><span class="no">7</span><span class="dt">12/15</span><div class="tx"><b>분기 배당 $0.39 발표(장 마감 뒤, 지난 분기와 같음)</b><span>시장 · CTRE -2.1%, 부동산 업종 ETF -0.1%</span><span>여론 · 장중 하락의 원인은 미확인</span></div></div><div class="ev"><span class="no">8</span><span class="dt">12/17</span><div class="tx"><b>덴버포스트 탐사보도: 콜로라도에서 엔사인과 PACS 시설의 돌봄 시간이 필요량보다 33%, 32% 적음</b><span>시장 · CTRE +0.7%, 부동산 업종 ETF +1.0%</span><span>여론 · 두 회사는 케어트러스트 임대료의 약 26%를 내는 세입자</span></div></div><div class="ev"><span class="no">9</span><span class="dt">12/24</span><div class="tx"><b>조기 마감. 10/28 저점 이후 최고 종가</b><span>시장 · CTRE +0.6%, 부동산 업종 ETF +1.2%</span><span>여론 · 확인된 반응 없음(커뮤니티 수집 실패)</span></div></div></div>
+</section>
+
+<section>
+  <div class="sh"><h2>양쪽 이야기</h2><p>오를 것으로 보는 쪽과 내릴 것으로 보는 쪽의 근거입니다. 각 근거 아래에 어느 쪽이 맞는지 드러낼 지표를 적었습니다.</p></div>
+  <div class="sides">
+    <div class="side"><h3 class="b">오를 것으로 보는 이유</h3><div class="arg"><b>세입자가 임대료를 낼 힘이 있다</b><p>전문요양시설 세입자는 임대료의 2.62배를 벌어 회사 기록을 새로 썼습니다. 정부 지원이 줄어도 버틸 완충 폭이 있다는 주장입니다. <a href="https://www.fool.com/earnings/call-transcripts/2026/11/06/caretrust-reit-ctre-q3-2026-earnings-call-transcript/">실적 설명회</a></p><span class="w">2월 실적의 세입자 보상 배율(2.62배)</span></div><div class="arg"><b>빚이 적어 금리 상승기에 유리하다</b><p>순부채는 연간 이익의 1.4배, 10월 이후 투자를 넣어도 2.7배입니다. 회사는 주식을 더 찍지 않고도 2027년 두 자릿수 성장이 가능하다고 말합니다. <a href="https://www.fool.com/earnings/call-transcripts/2026/11/06/caretrust-reit-ctre-q3-2026-earnings-call-transcript/">실적 설명회</a></p><span class="w">2027년 회사 전망과 추가 증자 여부</span></div><div class="arg"><b>영국 LNT가 새 성장길을 열었다</b><p>새로 지은 요양원 45곳을 약 £1.1B에 차례로 사들입니다. 2027년 말부터 차례로 직접 운영으로 바꾸면 첫해 수익률이 7% 후반이 된다고 회사는 봅니다. <a href="https://www.fool.com/earnings/call-transcripts/2026/11/06/caretrust-reit-ctre-q3-2026-earnings-call-transcript/">실적 설명회</a></p><span class="w">1~9월 예정된 나머지 22곳의 인수 속도와 입주율</span></div></div>
+    <div class="side"><h3 class="r">내릴 것으로 보는 이유</h3><div class="arg"><b>국채보다 낮은 배당</b><p>배당수익률 3.91%는 10년 국채 5.03%보다 1%p 넘게 낮습니다. 성장이 느려지면 이 차이를 설명하기 어려워집니다. <a href="https://finviz.com/news/417864/caretrust-reit-announces-third-quarter-2026-operating-results-updates-2026-guidance">3분기 실적</a></p><span class="w">10년 금리와 배당수익률의 차이</span></div><div class="arg"><b>성장이 새 주식에 기대고 있다</b><p>희석 주식 수가 1년 새 13% 늘었습니다. 11월 증자 가격은 약 $37.50으로, 3분기에 판 평균 $40.11보다 낮았습니다. LNT의 첫 수익률도 5.8%로 올해 평균 8.1%보다 낮습니다. <a href="https://www.stocktitan.net/news/CTRE/care-trust-reit-inc-announces-pricing-of-public-offering-of-common-bvr7nwgcv99y.html">증자 가격 발표</a></p><span class="w">주식 수 증가율과 주당 FFO 증가율의 차이</span></div><div class="arg"><b>정부 지급 규칙이 바뀔 수 있다</b><p>정부는 5월 메디케이드 추가 지급의 상한을 낮추는 규칙을 제안했습니다. 요양시설 세입자의 수입에 영향을 줄 수 있습니다. 12/26 현재 최종 규칙은 찾지 못했습니다. <a href="https://www.federalregister.gov/documents/2026/05/22/2026-10292/medicaid-program-medicaid-managed-care-state-directed-payments-and-medicaid-fee-for-service-targeted">연방관보</a></p><span class="w">최종 규칙 발표와 엔사인·PACS의 실적</span></div></div>
+  </div>
+</section>
+
+<section><style>.ft{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}.ft th,.ft td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}.ft th{color:var(--muted);font-weight:500}.ft td+td{white-space:nowrap}.ft th:first-child,.ft td:first-child{text-align:left}@media(max-width:600px){.ft th,.ft td{padding:8px 5px;font-size:.82rem}}.ft tr:last-child td{border-bottom:0}.fh{font-family:var(--display);font-size:1.15rem;margin-top:10px}</style><div class="sh"><h2>펀더멘털</h2><p>리츠는 건물 감가상각이 커서 순이익보다 FFO(임대로 실제 번 돈)와 FAD(배당으로 나눠 줄 수 있는 돈)로 봅니다.</p></div><h3 class="fh">사업은 커지고 있나</h3><div class="fig"><table class="ft"><thead><tr><th>3분기</th><th>2025</th><th>2026</th><th>변화</th></tr></thead><tbody><tr><td>매출</td><td>$132.4M</td><td>$176.4M</td><td>+33%</td></tr><tr><td>정상화 FFO(전체)</td><td>$94.7M</td><td>$129.2M</td><td>+37%</td></tr><tr><td>희석 주식 수(평균)</td><td>212.6M</td><td>241.2M</td><td>+13%</td></tr><tr><td>정상화 FFO(주당)</td><td>$0.45</td><td>$0.54</td><td>+20%</td></tr><tr><td>순이익(주당)</td><td>$0.35</td><td>$0.35</td><td>0%</td></tr><tr><td>정상화 FAD(주당)</td><td>$0.44</td><td>$0.53</td><td>+20%</td></tr></tbody></table></div><p>전체 FFO는 37% 늘었지만 주식 수도 13% 늘어 주당으로는 20% 증가입니다. 새 주식을 찍어 건물을 사는 방식이 지금까지는 주당 이익을 키웠다는 뜻입니다. 순이익이 제자리인 데에는 거래 비용 $8.9M과 투자 평가손 $7.3M이 들어 있습니다.</p><h3 class="fh">이익이 현금으로 뒷받침되나</h3><p>네, 최근 네 분기 영업현금흐름은 $501M으로 순이익 $364M의 1.4배, 배당 지급액 $330M의 1.5배입니다. 3분기 임대료와 이자는 100% 걷혔고 배당은 FAD의 약 74%입니다. 다만 건물을 사는 돈은 이 현금만으로 모자라 증자와 차입에 기댑니다.</p><p>투입 자본 대비 수익률(ROIC)은 약 8.1%, 자본 비용(WACC)은 약 7.9%로 어림됩니다. 차이가 작아서 금리가 오르거나 주가가 내리면 새 투자의 이득이 빠르게 줄어드는 구조입니다. 올해 투자의 안정화 수익률은 8.1%지만, 가장 큰 영국 LNT 주택의 첫 수익률은 5.8%입니다.</p><h3 class="fh">강점과 걱정거리</h3><p><b>강점.</b> 세입자 체력이 두텁습니다. 전문요양시설 세입자는 임대료의 2.62배를 법니다(임대료·세금·이자·감가상각 전 이익 기준, 6월까지 1년). 순부채는 연간 이익(EBITDA)의 1.4배이고, 10월 이후 투자를 넣어도 2.7배로 회사 목표 4~5배보다 낮습니다. 2028년 전에 갚을 빚이 없습니다.</p><p><b>걱정거리.</b> 임대료의 17%를 엔사인, 9%를 PACS가 냅니다. 상위 10곳이 64%입니다. 시니어하우징 임대의 보상 배율은 1.80배로 요양시설보다 얇습니다. 영국이 임대료의 18%로 커져 파운드 환율과 현지 인건비의 영향도 늘었습니다. 회계 책임자는 2026년 연차보고서를 낸 뒤 물러나고 내부 인사가 이어받습니다.</p><h3 class="fh">가격은 어디쯤인가</h3><div class="fig"><table class="ft"><thead><tr><th>회사</th><th>주가</th><th>2026년 회사 전망 FFO</th><th>주가 ÷ FFO</th></tr></thead><tbody><tr><td>케어트러스트</td><td>$39.86</td><td>$2.085</td><td>19.1배</td></tr><tr><td>오메가(OHI)</td><td>$49.27</td><td>$3.290</td><td>15.0배</td></tr><tr><td>사브라(SBRA)</td><td>$22.65</td><td>$1.545</td><td>14.7배</td></tr><tr><td>내셔널헬스(NHI)</td><td>$65.57</td><td>$4.690</td><td>14.0배</td></tr><tr><td>LTC(LTC)</td><td>$45.12</td><td>$2.770</td><td>16.3배</td></tr><tr><td>벤타스(VTR)</td><td>$93.13</td><td>$3.885</td><td>24.0배</td></tr><tr><td>웰타워(WELL)</td><td>$266.81</td><td>$6.500</td><td>41.0배</td></tr></tbody></table></div><p>요양시설·시니어 임대 위주의 네 곳은 14.0~16.3배입니다. 케어트러스트 19.1배는 그보다 비싸고, 직접 운영하는 시니어하우징이 많은 벤타스와 웰타워보다는 쌉니다. 네 곳의 배수를 그대로 대면 $29~34, 벤타스 배수를 대면 $50입니다.</p><div class="fig"><table class="ft"><thead><tr><th>5년간 배당 성장률</th><th>요구 수익률 8.0%</th><th>요구 수익률 8.5%</th><th>요구 수익률 9.0%</th></tr></thead><tbody><tr><td>연 6%</td><td>$37</td><td>$33</td><td>$30</td></tr><tr><td>연 9%</td><td>$42</td><td>$38</td><td>$35</td></tr><tr><td>연 12%</td><td>$47</td><td>$43</td><td>$39</td></tr></tbody></table></div><p>배당을 현재 가치로 바꾼 계산입니다. 연 주당 배당 $1.56에서 출발해 5년 뒤부터 해마다 3%씩 는다고 놓았습니다. 가정에 따라 $30~47로 넓게 벌어집니다. 현재가 $39.86는 요구 수익률 8.5%에 배당이 5년간 해마다 9%쯤 느는 경우($38)와 견줄 수 있습니다. 최근 배당 인상률은 16%였습니다. 즉 지금 가격에는 빠른 성장이 한동안 이어진다는 기대가 이미 들어 있습니다.</p></section>
+
+<section>
+  <div class="sh"><h2>시장 분위기</h2><p>연준이 12월에 금리를 올렸는데도 리츠는 잘 버텼습니다. 최근 석 달 S&amp;P 500이 -4.0%인 동안 부동산 업종은 +8.7%였습니다. 헬스케어 리츠는 11월 말 자산 가치보다 비싸게 거래된 유일한 리츠 업종이었습니다.</p></div>
+  <div class="drivers"><div class="drv"><div class="hd"><b>미국 10년 금리</b><span class="num">5.03%</span></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="최근 90거래일 추이"><polyline points="4.0,54.9 7.3,51.6 10.6,48.3 13.8,51.0 17.1,56.0 20.4,54.1 23.7,53.4 27.0,49.7 30.2,46.8 33.5,43.9 36.8,43.9 40.1,46.5 43.4,44.8 46.7,43.1 49.9,40.7 53.2,32.4 56.5,30.0 59.8,31.1 63.1,28.4 66.3,27.6 69.6,32.2 72.9,28.2 76.2,30.9 79.5,30.5 82.7,19.2 86.0,15.5 89.3,13.8 92.6,9.5 95.9,8.3 99.1,5.4 102.4,9.7 105.7,6.6 109.0,4.0 112.3,7.2 115.6,6.6 118.8,10.2 122.1,9.2 125.4,9.5 128.7,11.3 132.0,13.4 135.2,21.2 138.5,20.5 141.8,17.5 145.1,19.0 148.4,16.8 151.6,31.7 154.9,29.0 158.2,29.1 161.5,28.6 164.8,24.6 168.0,28.9 171.3,33.6 174.6,36.3 177.9,31.8 181.2,36.3 184.4,40.7 187.7,39.0 191.0,38.6 194.3,29.4 197.6,28.2 200.9,20.1 204.1,16.1 207.4,18.7 210.7,20.1 214.0,23.0 217.3,24.0 220.5,34.9 223.8,34.4 227.1,35.5 230.4,39.8 233.7,33.0 236.9,34.0 240.2,23.9 243.5,22.2 246.8,22.2 250.1,26.4 253.3,27.8 256.6,27.8 259.9,32.9 263.2,33.6 266.5,37.1 269.8,39.0 273.0,40.5 276.3,36.2 279.6,30.3 282.9,29.7 286.2,27.3 289.4,27.2 292.7,25.9 296.0,25.9" class="sp" vector-effect="non-scaling-stroke"/><circle cx="296.0" cy="25.9" r="3" class="spd"/></svg><span class="tag r">이 주식에 부담</span><p>최근 1년 중 100점 만점에 87점으로 높은 편입니다. 오르면 배당주의 매력이 줄고 건물을 살 돈도 비싸집니다. 다만 최근 60거래일 하루 움직임의 상관은 -0.22로 약해서 금리만으로 주가를 설명할 수는 없습니다.</p></div><div class="drv"><div class="hd"><b>부동산 업종 ETF</b><span class="num">$45.17</span></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="최근 90거래일 추이"><polyline points="4.0,8.0 7.3,7.0 10.6,7.0 13.8,4.3 17.1,4.0 20.4,6.9 23.7,11.6 27.0,13.6 30.2,17.6 33.5,18.3 36.8,21.7 40.1,16.1 43.4,19.5 46.7,19.8 49.9,25.2 53.2,29.1 56.5,25.1 59.8,28.3 63.1,28.9 66.3,31.7 69.6,30.3 72.9,34.7 76.2,34.1 79.5,35.0 82.7,42.2 86.0,44.3 89.3,45.3 92.6,47.5 95.9,47.6 99.1,52.3 102.4,54.8 105.7,53.4 109.0,54.9 112.3,50.2 115.6,56.0 118.8,53.0 122.1,44.7 125.4,41.3 128.7,42.3 132.0,46.0 135.2,40.6 138.5,38.7 141.8,44.1 145.1,36.4 148.4,39.8 151.6,34.8 154.9,34.3 158.2,31.8 161.5,35.7 164.8,39.1 168.0,29.0 171.3,27.8 174.6,22.7 177.9,22.3 181.2,6.6 184.4,15.5 187.7,18.8 191.0,11.8 194.3,12.5 197.6,12.4 200.9,14.9 204.1,14.7 207.4,16.1 210.7,23.2 214.0,22.9 217.3,30.9 220.5,35.5 223.8,30.7 227.1,24.6 230.4,20.3 233.7,17.2 236.9,22.1 240.2,23.5 243.5,21.0 246.8,20.0 250.1,14.9 253.3,16.7 256.6,18.0 259.9,16.6 263.2,25.6 266.5,23.4 269.8,23.8 273.0,24.1 276.3,21.4 279.6,16.5 282.9,15.5 286.2,19.4 289.4,16.2 292.7,11.8 296.0,6.1" class="sp" vector-effect="non-scaling-stroke"/><circle cx="296.0" cy="6.1" r="3" class="spd"/></svg><span class="tag b">이 주식에 버팀목</span><p>같이 움직이는 정도가 큽니다(상관 0.71). 같은 요양 리츠인 오메가와는 0.85로 더 높습니다. 회사 고유의 소식보다 업종 흐름을 탄 날이 많았다는 뜻입니다.</p></div><div class="drv"><div class="hd"><b>최대 세입자 엔사인 주가</b><span class="num">$202</span></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="최근 90거래일 추이"><polyline points="4.0,34.8 7.3,39.0 10.6,39.6 13.8,39.8 17.1,40.3 20.4,37.7 23.7,49.1 27.0,50.0 30.2,51.1 33.5,49.6 36.8,50.4 40.1,51.4 43.4,53.5 46.7,53.9 49.9,51.9 53.2,50.3 56.5,48.4 59.8,46.9 63.1,50.4 66.3,42.2 69.6,46.9 72.9,48.5 76.2,47.6 79.5,44.6 82.7,46.0 86.0,49.5 89.3,46.5 92.6,44.6 95.9,45.9 99.1,51.6 102.4,55.3 105.7,51.9 109.0,50.1 112.3,51.5 115.6,56.0 118.8,52.4 122.1,51.9 125.4,48.5 128.7,49.5 132.0,45.4 135.2,41.8 138.5,44.1 141.8,49.9 145.1,45.2 148.4,49.4 151.6,41.4 154.9,45.8 158.2,43.7 161.5,55.6 164.8,32.2 168.0,28.6 171.3,36.3 174.6,40.3 177.9,35.2 181.2,25.5 184.4,34.9 187.7,37.0 191.0,35.4 194.3,30.6 197.6,28.9 200.9,28.3 204.1,25.3 207.4,25.6 210.7,29.1 214.0,34.0 217.3,44.2 220.5,44.6 223.8,42.3 227.1,39.3 230.4,35.5 233.7,30.4 236.9,32.5 240.2,33.7 243.5,27.2 246.8,26.3 250.1,17.3 253.3,18.2 256.6,17.0 259.9,18.2 263.2,18.3 266.5,12.9 269.8,11.6 273.0,21.7 276.3,24.3 279.6,16.2 282.9,11.7 286.2,11.0 289.4,8.8 292.7,8.3 296.0,4.0" class="sp" vector-effect="non-scaling-stroke"/><circle cx="296.0" cy="4.0" r="3" class="spd"/></svg><span class="tag b">이 주식에 버팀목</span><p>임대료의 17%를 내는 회사입니다. 석 달간 15.2% 올랐고 PACS도 25.5% 올랐습니다. 시장은 아직 요양시설 운영사의 사정을 나쁘게 보지 않습니다.</p></div></div>
+</section>
+
+<section>
+  <div class="sh"><h2>앞으로의 일정</h2><p>다음 몇 주 동안 심리를 바꿀 수 있는 일들입니다.</p></div>
+  <div class="cal"><div><span class="d">12/31 (목)</span><span class="e"><b>배당 기준일 겸 배당락일</b><span>이날부터는 새 주주가 1월 배당을 받지 못해 주가가 배당만큼 낮게 시작할 수 있음</span></span><span class="s">회사 발표</span></div><div><span class="d">1/8 (금)</span><span class="e"><b>미국 12월 고용</b><span>금리 전망이 움직이면 리츠도 함께 움직임</span></span><span class="s">BLS</span></div><div><span class="d">1/13 (수)</span><span class="e"><b>미국 12월 소비자물가</b><span>1월 연준 회의 전 가장 큰 물가 지표</span></span><span class="s">BLS</span></div><div><span class="d">1/15 (금)</span><span class="e"><b>배당 지급, 옵션 만기</b><span>주당 $0.39</span></span><span class="s">회사 발표</span></div><div><span class="d">1/26~27</span><span class="e"><b>연준 회의</b><span>추가 인상 여부</span></span><span class="s">연준 공지</span></div><div><span class="d">1~9월</span><span class="e"><b>영국 LNT 나머지 요양원 인수</b><span>예정대로 넘어오는지가 2027년 성장의 핵심</span></span><span class="s">회사 설명</span></div><div><span class="d">2/18 무렵</span><span class="e"><b>4분기 실적과 2027년 전망</b><span>회사가 처음으로 2027년 숫자를 내놓을 가능성이 큰 자리</span></span><span class="s">추정, 회사 미확정</span></div></div>
+</section>
+
+</div></main>
+
+<footer><div class="in"><p>가격: Yahoo 일봉 종가(배당 미반영)입니다. 12/24는 조기 마감이었습니다. 올해 성과와 석 달(63거래일) 비교도 배당을 뺀 값입니다.</p><p>개인 심리: last30days로 11/26~12/26을 두 차례 수집했으나 Reddit은 접근 거부(403), Stocktwits는 종목 확인 실패, 유튜브는 형식 오류로 0건이었습니다. Hacker News와 Polymarket은 결과가 없었습니다. X·TikTok·Instagram은 설정돼 있지 않습니다. 근거가 될 댓글이 없어 심리 사이클 그림은 뺐습니다.</p><p>온도계: 개별 주식의 고정 재료 셋 가운데 추정치 변화의 과거 기록이 없어 비웠습니다. 오늘 값부터 state/surveys/stock_inputs.csv에 쌓습니다.</p><p>공매도: FINRA 격주 자료를 그 시점의 발행주식 수(SEC 공시)로 나눴습니다. 3년 새 주식 수가 두 배 넘게 늘어 주식 수만 보면 실제보다 늘어 보이기 때문입니다. 유통주식으로 나눈 Yahoo 값은 6.8%입니다. 증자와 관련된 물량을 따로 떼어 낼 자료는 없습니다.</p><p>애널리스트: Yahoo Finance 집계입니다. Strong Buy·Buy를 강세, Hold를 중립, Sell 이하를 약세 시각으로 옮겼습니다. 전망가 상향·하향은 10/1 이후 Yahoo에 기록된 건수이며 같은 증권사가 두 번 나올 수 있습니다.</p><p>임원 거래: SEC 공시 목록에서 9/26 이후 Form 4가 한 건도 없음을 확인했습니다. 기관 보유는 9월 말 기준이라 11월 증자 이후의 변화는 담지 못합니다.</p><p>실적: 회사의 11/5 발표문과 3분기 부록입니다. 정상화 FFO·FAD는 회사가 일회성 항목을 뺀 값입니다. 세입자 보상 배율은 세입자가 낸 자료로, 회사도 따로 검증하지 않았다고 밝혔습니다. LNT 인수 대상 수는 10/2 발표(24곳+21곳)와 11/5 발표(23곳+22곳)가 달라 최근 것을 썼습니다.</p><p>가치 계산: 리츠에는 일반 현금흐름할인(DCF)이 맞지 않아 배당할인과 FFO 배수를 썼습니다. 요구 수익률은 10년 금리 5.03% + 베타 0.77 × 위험 프리미엄 4.5%(가정) = 8.5%를 가운데에 두었습니다. ROIC는 3분기 연 환산 EBITDA $640M에서 감가상각을 빼고 순투입자본 $6.2B로 나눈 어림값입니다. WACC의 차입 금리는 4.72%입니다.</p><p>비교 회사의 FFO는 각사 3분기 발표의 2026년 전망 중간값입니다. 오메가는 조정 FFO, LTC는 코어 FFO라 정의가 조금씩 다릅니다.</p><p>사건: 회사 발표, SEC 공시, KUNC(덴버포스트 기사 재게재), Zacks, 2nd Market Capital, Yahoo 자료를 바탕으로 했습니다. 같은 날의 등락이 그 사건 때문이라고 증명된 것은 아닙니다. (배경)으로 적은 두 건은 30일보다 앞선 일입니다.</p><p>이 리포트는 시장 심리와 회사 사정을 정리한 자료이며 어떤 거래도 권하지 않습니다.</p></div></footer>

@@ -1,0 +1,5141 @@
+{
+"info": {
+"address1": "24901 Dana Point Harbor Drive",
+"address2": "Suite A200",
+"city": "Dana Point",
+"state": "CA",
+"zip": "92629",
+"country": "United States",
+"phone": "949 542 3130",
+"website": "https://www.caretrustreit.com",
+"industry": "REIT - Healthcare Facilities",
+"industryKey": "reit-healthcare-facilities",
+"industryDisp": "REIT - Healthcare Facilities",
+"sector": "Real Estate",
+"sectorKey": "real-estate",
+"sectorDisp": "Real Estate",
+"longBusinessSummary": "CareTrust REIT, Inc. is a self-administered, publicly-traded real estate investment trust engaged in the ownership, acquisition, development and leasing of skilled nursing, seniors housing and other healthcare-related properties. With a portfolio of long-term net-leased properties spanning the United States and United Kingdom, and a growing portfolio of quality operators leasing them, CareTrust is pursuing both external and organic growth opportunities across the US and internationally. CareTrust REIT, Inc. was established in 2013 and was incorporated in Maryland.",
+"fullTimeEmployees": 43,
+"companyOfficers": [
+{
+"maxAge": 1,
+"name": "Mr. David Matthew Sedgwick",
+"age": 49,
+"title": "CEO, President & Director",
+"yearBorn": 1976,
+"fiscalYear": 2025,
+"totalPay": 8760500,
+"exercisedValue": 0,
+"unexercisedValue": 0
+},
+{
+"maxAge": 1,
+"name": "Mr. James Barton Callister",
+"age": 50,
+"title": "Chief Investment Officer & Secretary",
+"yearBorn": 1975,
+"fiscalYear": 2025,
+"totalPay": 3310500,
+"exercisedValue": 0,
+"unexercisedValue": 0
+},
+{
+"maxAge": 1,
+"name": "Mr. Derek Jonathon Bunker",
+"age": 37,
+"title": "CFO & Treasurer",
+"yearBorn": 1988,
+"fiscalYear": 2025,
+"exercisedValue": 0,
+"unexercisedValue": 0
+},
+{
+"maxAge": 1,
+"name": "Ms. Lauren  Beale",
+"title": "Senior VP & Chief Accounting Officer",
+"fiscalYear": 2025,
+"exercisedValue": 0,
+"unexercisedValue": 0
+},
+{
+"maxAge": 1,
+"name": "Mr. Joseph D. Layne",
+"title": "Senior Vice President of Corporate Counsel",
+"fiscalYear": 2025,
+"exercisedValue": 0,
+"unexercisedValue": 0
+},
+{
+"maxAge": 1,
+"name": "Mr. Eric  Gillis",
+"title": "Senior Vice President of Asset Management",
+"fiscalYear": 2025,
+"exercisedValue": 0,
+"unexercisedValue": 0
+},
+{
+"maxAge": 1,
+"name": "Mr. Tri  Tran",
+"title": "Senior Vice President of Investments",
+"fiscalYear": 2025,
+"exercisedValue": 0,
+"unexercisedValue": 0
+},
+{
+"maxAge": 1,
+"name": "Mr. Roger E. Laty CPA",
+"title": "Senior Vice President of Tax",
+"fiscalYear": 2025,
+"exercisedValue": 0,
+"unexercisedValue": 0
+},
+{
+"maxAge": 1,
+"name": "Mr. Kyle  Bennion",
+"title": "Senior Vice President of Investments & Transactions Counsel",
+"fiscalYear": 2025,
+"exercisedValue": 0,
+"unexercisedValue": 0
+},
+{
+"maxAge": 1,
+"name": "Mr. Rory  Williams",
+"title": "Senior Vice President of Asset Management",
+"fiscalYear": 2025,
+"exercisedValue": 0,
+"unexercisedValue": 0
+}
+],
+"auditRisk": 4,
+"boardRisk": 3,
+"compensationRisk": 4,
+"shareHolderRightsRisk": 6,
+"overallRisk": 4,
+"governanceEpochDate": 1796083200,
+"compensationAsOfEpochDate": 1767139200,
+"executiveTeam": [],
+"maxAge": 86400,
+"priceHint": 2,
+"previousClose": 39.63,
+"open": 39.64,
+"dayLow": 39.425,
+"dayHigh": 39.89,
+"regularMarketPreviousClose": 39.63,
+"regularMarketOpen": 39.64,
+"regularMarketDayLow": 39.425,
+"regularMarketDayHigh": 39.89,
+"dividendRate": 1.56,
+"dividendYield": 3.91,
+"exDividendDate": 1798675200,
+"payoutRatio": 0.9465,
+"fiveYearAvgDividendYield": 4.47,
+"beta": 0.771,
+"trailingPE": 24.757765,
+"forwardPE": 20.706495,
+"volume": 616831,
+"regularMarketVolume": 616831,
+"averageVolume": 3336679,
+"averageVolume10days": 4307910,
+"averageDailyVolume10Day": 4307910,
+"bid": 38.5,
+"ask": 39.85,
+"bidSize": 600,
+"askSize": 400,
+"marketCap": 10270245888,
+"fiftyTwoWeekLow": 34.74,
+"fiftyTwoWeekHigh": 43.62,
+"allTimeHigh": 43.62,
+"allTimeLow": 7.16,
+"fulldayPrice": 39.86,
+"fulldayChange": 0.2199974,
+"fulldayChangePercent": 0.55512846,
+"priceToSalesTrailing12Months": 16.690088,
+"fiftyDayAverage": 37.7418,
+"twoHundredDayAverage": 38.886,
+"trailingAnnualDividendRate": 1.505,
+"trailingAnnualDividendYield": 0.03797628,
+"currency": "USD",
+"tradeable": false,
+"enterpriseValue": 11900479488,
+"profitMargins": 0.59178,
+"floatShares": 255692015,
+"sharesOutstanding": 257657945,
+"sharesShort": 14915551,
+"sharesShortPriorMonth": 20966009,
+"sharesShortPreviousMonthDate": 1794528000,
+"dateShortInterest": 1797292800,
+"sharesPercentSharesOut": 0.0579,
+"heldPercentInsiders": 0.00662,
+"heldPercentInstitutions": 0.97546995,
+"shortRatio": 4.2,
+"shortPercentOfFloat": 0.068,
+"impliedSharesOutstanding": 257657945,
+"bookValue": 20.702,
+"priceToBook": 1.9254179,
+"lastFiscalYearEnd": 1767139200,
+"nextFiscalYearEnd": 1798675200,
+"mostRecentQuarter": 1790726400,
+"earningsQuarterlyGrowth": 0.117,
+"netIncomeToCommon": 364408000,
+"trailingEps": 1.61,
+"forwardEps": 1.925,
+"pegRatio": 1.64,
+"enterpriseToRevenue": 19.339,
+"enterpriseToEbitda": 22.565,
+"52WeekChange": 0.07526302,
+"SandP52WeekChange": 0.076051235,
+"lastDividendValue": 0.39,
+"lastDividendDate": 1790726400,
+"quoteType": "EQUITY",
+"currentPrice": 39.86,
+"targetHighPrice": 47.0,
+"targetLowPrice": 41.0,
+"targetMeanPrice": 43.14286,
+"targetMedianPrice": 43.0,
+"recommendationMean": 1.57143,
+"recommendationKey": "buy",
+"numberOfAnalystOpinions": 14,
+"totalCash": 479876000,
+"totalCashPerShare": 1.862,
+"ebitda": 527388992,
+"totalDebt": 2070497024,
+"quickRatio": 3.988,
+"currentRatio": 7.028,
+"totalRevenue": 615350016,
+"debtToEquity": 38.557,
+"revenuePerShare": 2.674,
+"returnOnAssets": 0.03978,
+"returnOnEquity": 0.07716,
+"grossProfits": 588585024,
+"freeCashflow": -787906112,
+"operatingCashflow": 500956000,
+"earningsGrowth": -0.008,
+"revenueGrowth": 0.332,
+"grossMargins": 0.9565,
+"ebitdaMargins": 0.85706,
+"operatingMargins": 0.66172,
+"financialCurrency": "USD",
+"symbol": "CTRE",
+"language": "en-US",
+"region": "US",
+"typeDisp": "Equity",
+"quoteSourceName": "Delayed Quote",
+"triggerable": true,
+"customPriceAlertConfidence": "HIGH",
+"regularMarketChange": 0.23,
+"regularMarketChangePercent": 0.580367,
+"regularMarketPrice": 39.86,
+"regularMarketDayRange": "39.425 - 39.89",
+"fullExchangeName": "NYSE",
+"averageDailyVolume3Month": 3336679,
+"fiftyTwoWeekLowChange": 5.119999,
+"fiftyTwoWeekLowChangePercent": 0.1473805,
+"fiftyTwoWeekRange": "34.74 - 43.62",
+"fiftyTwoWeekHighChange": -3.7599983,
+"fiftyTwoWeekHighChangePercent": -0.086198956,
+"fiftyTwoWeekChangePercent": 7.5263023,
+"dividendDate": 1799971200,
+"earningsTimestamp": 1793912400,
+"earningsTimestampStart": 1802984400,
+"earningsTimestampEnd": 1802984400,
+"earningsCallTimestampStart": 1793980800,
+"earningsCallTimestampEnd": 1793980800,
+"isEarningsDateEstimate": true,
+"shortName": "CareTrust REIT, Inc.",
+"longName": "CareTrust REIT, Inc.",
+"marketState": "CLOSED",
+"corporateActions": [
+{
+"header": "Dividend",
+"message": "CTRE announced a cash dividend of $0.39 with an ex-date of Dec. 31, 2026",
+"meta": {
+"eventType": "DIVIDEND",
+"dateEpochMs": 1798693200000,
+"amount": "0.39"
+}
+}
+],
+"regularMarketTime": 1798135202,
+"exchange": "NYQ",
+"messageBoardId": "finmb_249997577",
+"exchangeTimezoneName": "America/New_York",
+"exchangeTimezoneShortName": "EST",
+"gmtOffSetMilliseconds": -18000000,
+"market": "us_market",
+"esgPopulated": false,
+"cryptoTradeable": false,
+"epsTrailingTwelveMonths": 1.61,
+"epsForward": 1.925,
+"epsCurrentYear": 1.815,
+"priceEpsCurrentYear": 21.961432,
+"fiftyDayAverageChange": 2.1182022,
+"fiftyDayAverageChangePercent": 0.05612351,
+"twoHundredDayAverageChange": 0.973999,
+"twoHundredDayAverageChangePercent": 0.025047548,
+"sourceInterval": 15,
+"exchangeDataDelayedBy": 20,
+"averageAnalystRating": "1.6 - Buy",
+"hasPrePostMarketData": true,
+"firstTradeDateMilliseconds": 1401370200000,
+"displayName": "CareTrust REIT",
+"isCMEFuture": false,
+"trailingPegRatio": null
+},
+"analyst_price_targets": {
+"current": 39.86,
+"high": 47.0,
+"low": 41.0,
+"mean": 43.14286,
+"median": 43.0
+},
+"recommendations": {
+"columns": [
+"period",
+"strongBuy",
+"buy",
+"hold",
+"sell",
+"strongSell"
+],
+"index": [
+0,
+1,
+2,
+3
+],
+"data": [
+[
+"0m",
+2,
+9,
+3,
+0,
+0
+],
+[
+"-1m",
+2,
+9,
+3,
+0,
+0
+],
+[
+"-2m",
+2,
+10,
+2,
+0,
+0
+],
+[
+"-3m",
+2,
+10,
+1,
+0,
+0
+]
+]
+},
+"earnings_estimate": {
+"columns": [
+"avg",
+"low",
+"high",
+"yearAgoEps",
+"numberOfAnalysts",
+"growth",
+"currency"
+],
+"index": [
+"0q",
+"+1q",
+"0y",
+"+1y"
+],
+"data": [
+[
+0.4475,
+0.36,
+0.56,
+0.3566,
+4,
+0.2549,
+"USD"
+],
+[
+0.47,
+0.42,
+0.57,
+0.3603,
+3,
+0.3045,
+"USD"
+],
+[
+1.815,
+1.54,
+2.09,
+1.3568,
+2,
+0.3377,
+"USD"
+],
+[
+1.925,
+1.69,
+2.38,
+1.815,
+4,
+0.060599998,
+"USD"
+]
+]
+},
+"revenue_estimate": {
+"columns": [
+"avg",
+"low",
+"high",
+"numberOfAnalysts",
+"yearAgoRevenue",
+"growth",
+"currency"
+],
+"index": [
+"0q",
+"+1q",
+"0y",
+"+1y"
+],
+"data": [
+[
+186498140,
+162126000,
+206235000,
+4,
+134859000,
+0.3829,
+"USD"
+],
+[
+192553000,
+168376000,
+216730000,
+2,
+142783000,
+0.3486,
+"USD"
+],
+[
+637376990,
+537484000,
+686726000,
+4,
+476393000,
+0.3379,
+"USD"
+],
+[
+861298500,
+762050250,
+982923000,
+4,
+637376990,
+0.3513,
+"USD"
+]
+]
+},
+"eps_trend": {
+"columns": [
+"current",
+"7daysAgo",
+"30daysAgo",
+"60daysAgo",
+"90daysAgo",
+"currency"
+],
+"index": [
+"0q",
+"+1q",
+"0y",
+"+1y"
+],
+"data": [
+[
+0.4475,
+0.445,
+0.44,
+0.436,
+0.4375,
+"USD"
+],
+[
+0.47,
+0.46333,
+0.46333,
+0.405,
+0.39667,
+"USD"
+],
+[
+1.815,
+1.70333,
+1.71667,
+1.73,
+1.815,
+"USD"
+],
+[
+1.925,
+1.8975,
+1.8775,
+1.774,
+1.775,
+"USD"
+]
+]
+},
+"eps_revisions": {
+"columns": [
+"upLast7days",
+"upLast30days",
+"downLast30days",
+"downLast7Days",
+"currency"
+],
+"index": [
+"0q",
+"+1q",
+"0y",
+"+1y"
+],
+"data": [
+[
+3,
+3,
+1,
+1,
+"USD"
+],
+[
+2,
+2,
+0,
+0,
+"USD"
+],
+[
+0,
+0,
+0,
+0,
+"USD"
+],
+[
+3,
+3,
+0,
+0,
+"USD"
+]
+]
+},
+"growth_estimates": {
+"columns": [
+"stockTrend",
+"indexTrend"
+],
+"index": [
+"0q",
+"+1q",
+"0y",
+"+1y",
+"LTG"
+],
+"data": [
+[
+0.2549,
+0.3048
+],
+[
+0.3045,
+0.2701
+],
+[
+0.3377,
+0.3343
+],
+[
+0.060599998,
+0.1684
+],
+[
+null,
+0.122
+]
+]
+},
+"earnings_history": [
+{
+"quarter": "2025-12-31T00:00:00.000",
+"epsActual": 0.3566,
+"epsEstimate": 0.3825,
+"epsDifference": -0.03,
+"surprisePercent": -0.0677
+},
+{
+"quarter": "2026-03-31T00:00:00.000",
+"epsActual": 0.3603,
+"epsEstimate": 0.365,
+"epsDifference": -0.005,
+"surprisePercent": -0.0128999995
+},
+{
+"quarter": "2026-06-30T00:00:00.000",
+"epsActual": 0.3936,
+"epsEstimate": 0.3925,
+"epsDifference": 0.001,
+"surprisePercent": 0.0028
+},
+{
+"quarter": "2026-09-30T00:00:00.000",
+"epsActual": 0.4137,
+"epsEstimate": 0.426,
+"epsDifference": -0.01,
+"surprisePercent": -0.028900001
+}
+],
+"earnings_dates": [
+{
+"Earnings Date": "2027-02-18T21:00:00.000Z",
+"EPS Estimate": 0.45,
+"Reported EPS": null,
+"Surprise(%)": null
+},
+{
+"Earnings Date": "2026-11-05T21:00:00.000Z",
+"EPS Estimate": 0.43,
+"Reported EPS": 0.41,
+"Surprise(%)": -2.89
+},
+{
+"Earnings Date": "2026-08-06T20:00:00.000Z",
+"EPS Estimate": 0.39,
+"Reported EPS": 0.39,
+"Surprise(%)": 0.28
+},
+{
+"Earnings Date": "2026-05-07T20:00:00.000Z",
+"EPS Estimate": 0.37,
+"Reported EPS": 0.36,
+"Surprise(%)": -1.29
+},
+{
+"Earnings Date": "2026-02-12T21:00:00.000Z",
+"EPS Estimate": 0.38,
+"Reported EPS": 0.36,
+"Surprise(%)": -6.77
+},
+{
+"Earnings Date": "2025-11-05T21:00:00.000Z",
+"EPS Estimate": 0.38,
+"Reported EPS": 0.33,
+"Surprise(%)": -13.17
+},
+{
+"Earnings Date": "2025-08-06T20:00:00.000Z",
+"EPS Estimate": 0.39,
+"Reported EPS": 0.33,
+"Surprise(%)": -15.72
+},
+{
+"Earnings Date": "2025-05-01T20:00:00.000Z",
+"EPS Estimate": 0.39,
+"Reported EPS": 0.33,
+"Surprise(%)": -15.38
+},
+{
+"Earnings Date": "2025-02-12T21:00:00.000Z",
+"EPS Estimate": 0.36,
+"Reported EPS": 0.32,
+"Surprise(%)": -11.11
+},
+{
+"Earnings Date": "2024-10-29T20:00:00.000Z",
+"EPS Estimate": 0.29,
+"Reported EPS": 0.29,
+"Surprise(%)": 0.9
+},
+{
+"Earnings Date": "2024-08-01T22:00:00.000Z",
+"EPS Estimate": 0.26,
+"Reported EPS": 0.27,
+"Surprise(%)": 3.85
+},
+{
+"Earnings Date": "2024-05-02T20:00:00.000Z",
+"EPS Estimate": 0.26,
+"Reported EPS": 0.25,
+"Surprise(%)": -3.3
+},
+{
+"Earnings Date": "2024-02-08T21:00:00.000Z",
+"EPS Estimate": 0.25,
+"Reported EPS": 0.25,
+"Surprise(%)": 1.18
+},
+{
+"Earnings Date": "2023-11-09T21:00:00.000Z",
+"EPS Estimate": 0.24,
+"Reported EPS": 0.23,
+"Surprise(%)": -3.74
+},
+{
+"Earnings Date": "2023-08-03T20:00:00.000Z",
+"EPS Estimate": 0.23,
+"Reported EPS": 0.22,
+"Surprise(%)": -4.09
+},
+{
+"Earnings Date": "2023-05-10T20:00:00.000Z",
+"EPS Estimate": 0.21,
+"Reported EPS": 0.23,
+"Surprise(%)": 9.43
+},
+{
+"Earnings Date": "2023-02-09T21:00:00.000Z",
+"EPS Estimate": 0.23,
+"Reported EPS": 0.25,
+"Surprise(%)": 10.48
+},
+{
+"Earnings Date": "2022-11-08T21:00:00.000Z",
+"EPS Estimate": 0.22,
+"Reported EPS": 0.25,
+"Surprise(%)": 12.18
+},
+{
+"Earnings Date": "2022-08-04T21:00:00.000Z",
+"EPS Estimate": 0.23,
+"Reported EPS": 0.24,
+"Surprise(%)": 5.82
+},
+{
+"Earnings Date": "2022-05-05T20:00:00.000Z",
+"EPS Estimate": 0.24,
+"Reported EPS": 0.23,
+"Surprise(%)": -2.35
+},
+{
+"Earnings Date": "2022-02-16T21:00:00.000Z",
+"EPS Estimate": 0.25,
+"Reported EPS": 0.19,
+"Surprise(%)": -22.82
+},
+{
+"Earnings Date": "2021-11-08T14:00:00.000Z",
+"EPS Estimate": 0.19,
+"Reported EPS": 0.24,
+"Surprise(%)": 27.68
+},
+{
+"Earnings Date": "2021-08-05T20:00:00.000Z",
+"EPS Estimate": 0.22,
+"Reported EPS": 0.22,
+"Surprise(%)": null
+},
+{
+"Earnings Date": "2021-05-06T20:00:00.000Z",
+"EPS Estimate": 0.22,
+"Reported EPS": 0.21,
+"Surprise(%)": -4.55
+},
+{
+"Earnings Date": "2021-02-10T21:00:00.000Z",
+"EPS Estimate": 0.22,
+"Reported EPS": 0.22,
+"Surprise(%)": 0.14
+}
+],
+"calendar": {
+"Dividend Date": "2027-01-15",
+"Ex-Dividend Date": "2026-12-31",
+"Earnings Date": [
+"2027-02-19"
+],
+"Earnings High": 0.56,
+"Earnings Low": 0.36,
+"Earnings Average": 0.4475,
+"Revenue High": 206235000,
+"Revenue Low": 162126000,
+"Revenue Average": 186498140
+},
+"upgrades_downgrades": [
+{
+"GradeDate": "2026-11-30T14:09:55.000",
+"Firm": "BMO Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 43.0,
+"priorPriceTarget": 45.0
+},
+{
+"GradeDate": "2026-11-16T17:55:27.000",
+"Firm": "Mizuho",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 44.0,
+"priorPriceTarget": 45.0
+},
+{
+"GradeDate": "2026-11-16T14:13:18.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 44.0,
+"priorPriceTarget": 43.0
+},
+{
+"GradeDate": "2026-11-16T13:54:43.000",
+"Firm": "Citizens",
+"ToGrade": "Market Outperform",
+"FromGrade": "Market Outperform",
+"Action": "reit",
+"priceTargetAction": "Maintains",
+"currentPriceTarget": 44.0,
+"priorPriceTarget": 44.0
+},
+{
+"GradeDate": "2026-11-16T13:08:57.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 43.0,
+"priorPriceTarget": 46.0
+},
+{
+"GradeDate": "2026-11-11T21:10:02.000",
+"Firm": "UBS",
+"ToGrade": "Buy",
+"FromGrade": "Buy",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 46.0,
+"priorPriceTarget": 44.0
+},
+{
+"GradeDate": "2026-10-19T16:21:20.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 43.0,
+"priorPriceTarget": 44.0
+},
+{
+"GradeDate": "2026-10-16T13:50:51.000",
+"Firm": "JP Morgan",
+"ToGrade": "Neutral",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 41.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2026-10-13T21:09:48.000",
+"Firm": "UBS",
+"ToGrade": "Buy",
+"FromGrade": "Buy",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 44.0,
+"priorPriceTarget": 48.0
+},
+{
+"GradeDate": "2026-10-05T17:27:19.000",
+"Firm": "Raymond James",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 42.0,
+"priorPriceTarget": 45.0
+},
+{
+"GradeDate": "2026-10-05T13:26:50.000",
+"Firm": "RBC Capital",
+"ToGrade": "Sector Perform",
+"FromGrade": "Sector Perform",
+"Action": "reit",
+"priceTargetAction": "Maintains",
+"currentPriceTarget": 43.0,
+"priorPriceTarget": 43.0
+},
+{
+"GradeDate": "2026-10-05T12:06:15.000",
+"Firm": "BMO Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 45.0,
+"priorPriceTarget": 47.0
+},
+{
+"GradeDate": "2026-09-01T15:31:21.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 44.0,
+"priorPriceTarget": 47.0
+},
+{
+"GradeDate": "2026-08-14T14:15:59.000",
+"Firm": "RBC Capital",
+"ToGrade": "Sector Perform",
+"FromGrade": "Outperform",
+"Action": "down",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 43.0,
+"priorPriceTarget": 44.0
+},
+{
+"GradeDate": "2026-08-10T11:06:42.000",
+"Firm": "Cantor Fitzgerald",
+"ToGrade": "Neutral",
+"FromGrade": "Neutral",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 43.0,
+"priorPriceTarget": 42.0
+},
+{
+"GradeDate": "2026-06-15T14:37:24.000",
+"Firm": "BMO Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 47.0,
+"priorPriceTarget": 46.0
+},
+{
+"GradeDate": "2026-06-01T15:16:23.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 47.0,
+"priorPriceTarget": 42.0
+},
+{
+"GradeDate": "2026-04-02T09:25:31.000",
+"Firm": "Mizuho",
+"ToGrade": "Outperform",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 42.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2026-03-26T14:54:46.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 42.0,
+"priorPriceTarget": 41.0
+},
+{
+"GradeDate": "2026-02-24T16:12:50.000",
+"Firm": "RBC Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 44.0,
+"priorPriceTarget": 41.0
+},
+{
+"GradeDate": "2026-02-18T14:54:10.000",
+"Firm": "UBS",
+"ToGrade": "Buy",
+"FromGrade": "Buy",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 48.0,
+"priorPriceTarget": 44.0
+},
+{
+"GradeDate": "2026-02-17T13:11:35.000",
+"Firm": "Cantor Fitzgerald",
+"ToGrade": "Neutral",
+"FromGrade": "Neutral",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 42.0,
+"priorPriceTarget": 37.0
+},
+{
+"GradeDate": "2026-01-22T10:22:04.000",
+"Firm": "Citizens",
+"ToGrade": "Market Outperform",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 44.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2026-01-09T12:24:12.000",
+"Firm": "BMO Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Market Perform",
+"Action": "up",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 43.0,
+"priorPriceTarget": 42.0
+},
+{
+"GradeDate": "2026-01-08T16:25:18.000",
+"Firm": "UBS",
+"ToGrade": "Buy",
+"FromGrade": "Buy",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 43.0,
+"priorPriceTarget": 42.0
+},
+{
+"GradeDate": "2025-12-16T18:47:48.000",
+"Firm": "Jefferies",
+"ToGrade": "Buy",
+"FromGrade": "Buy",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 43.0,
+"priorPriceTarget": 41.0
+},
+{
+"GradeDate": "2025-12-04T13:33:03.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 40.0,
+"priorPriceTarget": 36.0
+},
+{
+"GradeDate": "2025-11-25T16:18:39.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 41.0,
+"priorPriceTarget": 38.0
+},
+{
+"GradeDate": "2025-11-18T12:28:58.000",
+"Firm": "UBS",
+"ToGrade": "Buy",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 42.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2025-11-10T15:28:23.000",
+"Firm": "RBC Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 41.0,
+"priorPriceTarget": 36.0
+},
+{
+"GradeDate": "2025-10-01T13:33:44.000",
+"Firm": "Cantor Fitzgerald",
+"ToGrade": "Neutral",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 37.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2025-08-27T13:56:18.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 38.0,
+"priorPriceTarget": 32.0
+},
+{
+"GradeDate": "2025-08-14T13:26:00.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 36.0,
+"priorPriceTarget": 33.0
+},
+{
+"GradeDate": "2025-06-02T15:38:22.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 32.0,
+"priorPriceTarget": 31.0
+},
+{
+"GradeDate": "2025-03-14T13:41:42.000",
+"Firm": "Wedbush",
+"ToGrade": "Underperform",
+"FromGrade": "Underperform",
+"Action": "reit",
+"priceTargetAction": "Maintains",
+"currentPriceTarget": 26.0,
+"priorPriceTarget": 26.0
+},
+{
+"GradeDate": "2025-03-10T13:45:04.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 31.0,
+"priorPriceTarget": 34.0
+},
+{
+"GradeDate": "2025-02-21T17:45:04.000",
+"Firm": "RBC Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 32.0,
+"priorPriceTarget": 37.0
+},
+{
+"GradeDate": "2025-01-02T15:35:34.000",
+"Firm": "Wedbush",
+"ToGrade": "Underperform",
+"FromGrade": "Neutral",
+"Action": "down",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 26.0,
+"priorPriceTarget": 34.0
+},
+{
+"GradeDate": "2024-12-09T13:25:10.000",
+"Firm": "BMO Capital",
+"ToGrade": "Market Perform",
+"FromGrade": "Outperform",
+"Action": "down",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 32.0,
+"priorPriceTarget": 34.0
+},
+{
+"GradeDate": "2024-10-07T14:05:36.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 34.0,
+"priorPriceTarget": 27.0
+},
+{
+"GradeDate": "2024-10-07T12:17:23.000",
+"Firm": "BMO Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 34.0,
+"priorPriceTarget": 33.0
+},
+{
+"GradeDate": "2024-10-01T14:34:41.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "Equal-Weight",
+"Action": "up",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 34.0,
+"priorPriceTarget": 28.0
+},
+{
+"GradeDate": "2024-08-22T14:52:54.000",
+"Firm": "RBC Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 31.0,
+"priorPriceTarget": 27.0
+},
+{
+"GradeDate": "2024-07-01T11:42:21.000",
+"Firm": "Deutsche Bank",
+"ToGrade": "Hold",
+"FromGrade": "Hold",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 27.0,
+"priorPriceTarget": 23.0
+},
+{
+"GradeDate": "2024-05-30T17:11:01.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Equal-Weight",
+"FromGrade": "Equal-Weight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 26.0,
+"priorPriceTarget": 24.0
+},
+{
+"GradeDate": "2024-05-29T12:14:20.000",
+"Firm": "Wedbush",
+"ToGrade": "Neutral",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 26.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2024-05-09T15:20:55.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 27.0,
+"priorPriceTarget": 25.0
+},
+{
+"GradeDate": "2024-01-31T15:30:31.000",
+"Firm": "RBC Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 24.0,
+"priorPriceTarget": 25.0
+},
+{
+"GradeDate": "2024-01-05T10:11:34.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 25.0,
+"priorPriceTarget": 22.0
+},
+{
+"GradeDate": "2023-11-27T13:58:19.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Equal-Weight",
+"FromGrade": "Equal-Weight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 23.0,
+"priorPriceTarget": 22.0
+},
+{
+"GradeDate": "2023-09-20T09:30:17.000",
+"Firm": "Jefferies",
+"ToGrade": "Buy",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 23.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2023-09-12T08:21:43.000",
+"Firm": "RBC Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Sector Perform",
+"Action": "up",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 23.0,
+"priorPriceTarget": 19.0
+},
+{
+"GradeDate": "2023-08-16T09:41:33.000",
+"Firm": "BMO Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Market Perform",
+"Action": "up",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 24.0,
+"priorPriceTarget": 23.5
+},
+{
+"GradeDate": "2023-07-27T10:43:10.000",
+"Firm": "Berenberg",
+"ToGrade": "Buy",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 23.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2023-05-16T12:17:46.000",
+"Firm": "RBC Capital",
+"ToGrade": "Sector Perform",
+"FromGrade": "",
+"Action": "reit",
+"priceTargetAction": "Maintains",
+"currentPriceTarget": 19.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2023-05-11T12:44:47.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Equal-Weight",
+"FromGrade": "Equal-Weight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 22.0,
+"priorPriceTarget": 21.0
+},
+{
+"GradeDate": "2023-04-20T10:24:49.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Equal-Weight",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 21.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2023-04-19T22:16:24.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Equal-Weight",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 21.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2023-02-14T09:29:41.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 22.0,
+"priorPriceTarget": 21.0
+},
+{
+"GradeDate": "2022-12-06T09:29:31.000",
+"Firm": "Raymond James",
+"ToGrade": "Strong Buy",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 24.0,
+"priorPriceTarget": 22.0
+},
+{
+"GradeDate": "2022-11-01T11:58:19.000",
+"Firm": "Raymond James",
+"ToGrade": "Strong Buy",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 22.0,
+"priorPriceTarget": 23.0
+},
+{
+"GradeDate": "2022-10-21T10:57:30.000",
+"Firm": "Barclays",
+"ToGrade": "Equal-Weight",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 19.0,
+"priorPriceTarget": 20.0
+},
+{
+"GradeDate": "2022-08-08T12:00:02.000",
+"Firm": "Barclays",
+"ToGrade": "Equal-Weight",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 20.0,
+"priorPriceTarget": 17.0
+},
+{
+"GradeDate": "2022-07-07T11:01:15.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 21.0,
+"priorPriceTarget": 23.0
+},
+{
+"GradeDate": "2022-04-27T08:37:50.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 23.0,
+"priorPriceTarget": 25.0
+},
+{
+"GradeDate": "2022-04-18T12:09:45.000",
+"Firm": "Barclays",
+"ToGrade": "Equal-Weight",
+"FromGrade": "Overweight",
+"Action": "down",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 17.0,
+"priorPriceTarget": 22.0
+},
+{
+"GradeDate": "2022-03-18T11:25:43.000",
+"Firm": "Raymond James",
+"ToGrade": "Strong Buy",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 23.0,
+"priorPriceTarget": 27.0
+},
+{
+"GradeDate": "2022-03-11T11:54:52.000",
+"Firm": "BMO Capital",
+"ToGrade": "Market Perform",
+"FromGrade": "Outperform",
+"Action": "down",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 20.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2022-02-01T17:13:12.000",
+"Firm": "Credit Suisse",
+"ToGrade": "Neutral",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 22.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2021-11-18T12:00:45.000",
+"Firm": "RBC Capital",
+"ToGrade": "Sector Perform",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 22.0,
+"priorPriceTarget": 24.0
+},
+{
+"GradeDate": "2021-10-08T09:27:07.000",
+"Firm": "Baird",
+"ToGrade": "Outperform",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 23.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2021-08-11T10:11:38.000",
+"Firm": "RBC Capital",
+"ToGrade": "Sector Perform",
+"FromGrade": "Outperform",
+"Action": "down",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2021-05-24T11:13:02.000",
+"Firm": "RBC Capital",
+"ToGrade": "Outperform",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 26.0,
+"priorPriceTarget": 24.0
+},
+{
+"GradeDate": "2021-01-08T12:25:10.000",
+"Firm": "BMO Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Market Perform",
+"Action": "up",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 26.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2020-12-14T09:48:21.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "Sector Weight",
+"Action": "up",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 24.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2020-12-02T15:01:08.000",
+"Firm": "Berenberg",
+"ToGrade": "Buy",
+"FromGrade": "Hold",
+"Action": "up",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2020-11-11T11:03:34.000",
+"Firm": "RBC Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Sector Perform",
+"Action": "up",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 22.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2020-08-10T13:42:58.000",
+"Firm": "Raymond James",
+"ToGrade": "Strong Buy",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 22.0,
+"priorPriceTarget": 21.0
+},
+{
+"GradeDate": "2020-08-03T11:34:17.000",
+"Firm": "Raymond James",
+"ToGrade": "Strong Buy",
+"FromGrade": "Outperform",
+"Action": "up",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 21.0,
+"priorPriceTarget": 20.0
+},
+{
+"GradeDate": "2020-06-17T12:04:06.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 21.0,
+"priorPriceTarget": 20.0
+},
+{
+"GradeDate": "2020-04-29T09:28:09.000",
+"Firm": "Raymond James",
+"ToGrade": "Outperform",
+"FromGrade": "Market Perform",
+"Action": "up",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 19.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2020-04-06T11:55:34.000",
+"Firm": "Mizuho",
+"ToGrade": "Neutral",
+"FromGrade": "Underperform",
+"Action": "up",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 13.0,
+"priorPriceTarget": 19.0
+},
+{
+"GradeDate": "2020-03-26T12:46:25.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Overweight",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 20.0,
+"priorPriceTarget": 24.0
+},
+{
+"GradeDate": "2020-01-07T13:18:05.000",
+"Firm": "BMO Capital",
+"ToGrade": "Market Perform",
+"FromGrade": "Outperform",
+"Action": "down",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 22.0,
+"priorPriceTarget": 26.0
+},
+{
+"GradeDate": "2019-09-03T11:19:14.000",
+"Firm": "Barclays",
+"ToGrade": "Overweight",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 26.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2019-08-21T13:22:22.000",
+"Firm": "Capital One",
+"ToGrade": "Overweight",
+"FromGrade": "Equal-Weight",
+"Action": "up",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 25.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2019-05-31T12:55:32.000",
+"Firm": "Raymond James",
+"ToGrade": "Market Perform",
+"FromGrade": "Strong Buy",
+"Action": "down",
+"priceTargetAction": "Maintains",
+"currentPriceTarget": 25.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2019-04-09T13:24:31.000",
+"Firm": "BMO Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 25.0,
+"priorPriceTarget": 22.0
+},
+{
+"GradeDate": "2019-01-09T13:27:32.000",
+"Firm": "BMO Capital",
+"ToGrade": "Outperform",
+"FromGrade": "Market Perform",
+"Action": "up",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2019-01-08T15:13:15.000",
+"Firm": "Raymond James",
+"ToGrade": "Strong Buy",
+"FromGrade": "Outperform",
+"Action": "up",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2018-12-20T11:15:43.000",
+"Firm": "Keybanc",
+"ToGrade": "Sector Weight",
+"FromGrade": "Overweight",
+"Action": "down",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2018-12-04T14:13:43.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 22.0,
+"priorPriceTarget": 18.5
+},
+{
+"GradeDate": "2018-11-29T10:41:35.000",
+"Firm": "Stifel",
+"ToGrade": "Buy",
+"FromGrade": "Hold",
+"Action": "up",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 21.0,
+"priorPriceTarget": 17.0
+},
+{
+"GradeDate": "2018-08-21T10:38:04.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 20.0,
+"priorPriceTarget": 16.0
+},
+{
+"GradeDate": "2018-08-10T14:12:49.000",
+"Firm": "RBC Capital",
+"ToGrade": "Sector Perform",
+"FromGrade": "Sector Perform",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 18.0,
+"priorPriceTarget": 16.0
+},
+{
+"GradeDate": "2018-05-31T12:47:02.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Outperform",
+"FromGrade": "Outperform",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 19.0,
+"priorPriceTarget": 16.5
+},
+{
+"GradeDate": "2018-05-24T15:43:27.000",
+"Firm": "RBC Capital",
+"ToGrade": "Sector Perform",
+"FromGrade": "Sector Perform",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 16.0,
+"priorPriceTarget": 15.0
+},
+{
+"GradeDate": "2018-03-06T12:35:10.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "Overweight",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 16.0,
+"priorPriceTarget": 20.0
+},
+{
+"GradeDate": "2018-03-06T12:08:15.000",
+"Firm": "Cantor Fitzgerald",
+"ToGrade": "Overweight",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 16.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2018-02-28T15:51:57.000",
+"Firm": "Stifel",
+"ToGrade": "Hold",
+"FromGrade": "Hold",
+"Action": "main",
+"priceTargetAction": "Lowers",
+"currentPriceTarget": 17.0,
+"priorPriceTarget": 19.0
+},
+{
+"GradeDate": "2017-12-19T11:57:23.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Outperform",
+"FromGrade": "Market Perform",
+"Action": "up",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 20.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2017-10-23T12:26:55.000",
+"Firm": "Capital One",
+"ToGrade": "Equal-Weight",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 21.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2017-06-20T11:18:13.000",
+"Firm": "BMO Capital",
+"ToGrade": "Market Perform",
+"FromGrade": "Outperform",
+"Action": "down",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2017-03-30T10:02:26.000",
+"Firm": "Canaccord Genuity",
+"ToGrade": "Buy",
+"FromGrade": "",
+"Action": "reit",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 19.0,
+"priorPriceTarget": 18.0
+},
+{
+"GradeDate": "2017-01-03T11:39:51.000",
+"Firm": "RBC Capital",
+"ToGrade": "Sector Perform",
+"FromGrade": "Outperform",
+"Action": "down",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2016-10-24T04:00:00.000",
+"Firm": "JMP Securities",
+"ToGrade": "Market Perform",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2016-09-14T11:24:54.000",
+"Firm": "Stephens & Co.",
+"ToGrade": "Overweight",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 16.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2016-08-22T07:45:13.000",
+"Firm": "Barclays",
+"ToGrade": "Equal-Weight",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 16.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2016-08-16T03:13:24.000",
+"Firm": "Canaccord Genuity",
+"ToGrade": "Buy",
+"FromGrade": "",
+"Action": "main",
+"priceTargetAction": "Raises",
+"currentPriceTarget": 18.0,
+"priorPriceTarget": 16.0
+},
+{
+"GradeDate": "2016-07-26T10:43:08.000",
+"Firm": "Wells Fargo",
+"ToGrade": "Market Perform",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2016-01-14T12:52:45.000",
+"Firm": "BMO Capital",
+"ToGrade": "Outperform",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2015-09-24T10:33:41.000",
+"Firm": "RBC Capital",
+"ToGrade": "Outperform",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 13.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2015-09-10T10:17:53.000",
+"Firm": "Keybanc",
+"ToGrade": "Overweight",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "",
+"currentPriceTarget": 0.0,
+"priorPriceTarget": 0.0
+},
+{
+"GradeDate": "2015-08-25T11:39:27.000",
+"Firm": "Raymond James",
+"ToGrade": "Outperform",
+"FromGrade": "",
+"Action": "init",
+"priceTargetAction": "Announces",
+"currentPriceTarget": 13.5,
+"priorPriceTarget": 0.0
+}
+],
+"institutional_holders": {
+"columns": [
+"Date Reported",
+"Holder",
+"pctHeld",
+"Shares",
+"Value",
+"pctChange"
+],
+"index": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9
+],
+"data": [
+[
+"2026-09-30T00:00:00.000",
+"Blackrock Inc.",
+0.16870001,
+43477621,
+1733017999,
+0.067600004
+],
+[
+"2026-09-30T00:00:00.000",
+"Vanguard Portfolio Management LLC",
+0.08270001,
+21316071,
+849658603,
+0.020299999
+],
+[
+"2026-09-30T00:00:00.000",
+"Cohen & Steers Inc.",
+0.0635,
+16362429,
+652206429,
+0.2832
+],
+[
+"2026-09-30T00:00:00.000",
+"State Street Corporation",
+0.050300002,
+12965446,
+516802685,
+0.0416
+],
+[
+"2026-09-30T00:00:00.000",
+"FMR, LLC",
+0.0419,
+10805399,
+430703210,
+0.0278
+],
+[
+"2026-09-30T00:00:00.000",
+"Vanguard Capital Management LLC",
+0.041300002,
+10632992,
+423831067,
+-0.0003
+],
+[
+"2026-09-30T00:00:00.000",
+"T. Rowe Price Investment Management, Inc.",
+0.039100002,
+10078370,
+401723834,
+-0.0053
+],
+[
+"2026-09-30T00:00:00.000",
+"Wellington Management Group, LLP",
+0.0368,
+9472917,
+377590477,
+-0.0229
+],
+[
+"2026-09-30T00:00:00.000",
+"Geode Capital Management, LLC",
+0.0274,
+7051333,
+281066137,
+-0.058000002
+],
+[
+"2026-09-30T00:00:00.000",
+"Charles Schwab Investment Management, Inc.",
+0.019299999,
+4961888,
+197780858,
+0.0596
+]
+]
+},
+"major_holders": {
+"columns": [
+"Value"
+],
+"index": [
+"insidersPercentHeld",
+"institutionsPercentHeld",
+"institutionsFloatPercentHeld",
+"institutionsCount"
+],
+"data": [
+[
+0.00662
+],
+[
+0.97546995
+],
+[
+0.98197
+],
+[
+729.0
+]
+]
+},
+"insider_transactions": {
+"columns": [
+"Shares",
+"Value",
+"URL",
+"Text",
+"Insider",
+"Position",
+"Transaction",
+"Start Date",
+"Ownership"
+],
+"index": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10
+],
+"data": [
+[
+99240,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"SEDGWICK DAVID M",
+"Chief Executive Officer",
+"",
+"2026-01-30T00:00:00.000",
+"D"
+],
+[
+58379,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"CALLISTER JAMES",
+"Chief Investment Officer",
+"",
+"2026-01-30T00:00:00.000",
+"D"
+],
+[
+11133,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"BEALE LAUREN",
+"Officer",
+"",
+"2026-01-02T00:00:00.000",
+"D"
+],
+[
+5037,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"LAING DIANA M",
+"Director",
+"",
+"2025-04-29T00:00:00.000",
+"D"
+],
+[
+5037,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"PLUMB SPENCER G",
+"Director",
+"",
+"2025-04-29T00:00:00.000",
+"D"
+],
+[
+5037,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"OLSON ANNE M",
+"Director",
+"",
+"2025-04-29T00:00:00.000",
+"D"
+],
+[
+5037,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"WILLIAMS CAREINA D.",
+"Director",
+"",
+"2025-04-29T00:00:00.000",
+"D"
+],
+[
+65636,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"WAGNER WILLIAM M.",
+"Chief Financial Officer",
+"",
+"2025-01-28T00:00:00.000",
+"D"
+],
+[
+104701,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"SEDGWICK DAVID M",
+"Chief Executive Officer",
+"",
+"2025-01-28T00:00:00.000",
+"D"
+],
+[
+21168,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"CALLISTER JAMES",
+"Chief Investment Officer",
+"",
+"2025-01-28T00:00:00.000",
+"D"
+],
+[
+7361,
+0,
+"",
+"Stock Award(Grant) at price 0.00 per share.",
+"BEALE LAUREN",
+"Officer",
+"",
+"2025-01-28T00:00:00.000",
+"D"
+]
+]
+},
+"insider_purchases": {
+"columns": [
+"Insider Purchases Last 6m",
+"Shares",
+"Trans"
+],
+"index": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+],
+"data": [
+[
+"Purchases",
+0,
+0
+],
+[
+"Sales",
+null,
+0
+],
+[
+"Net Shares Purchased (Sold)",
+0,
+0
+],
+[
+"Total Insider Shares Held",
+1705695,
+null
+],
+[
+"% Net Shares Purchased (Sold)",
+null,
+null
+],
+[
+"% Buy Shares",
+null,
+null
+],
+[
+"% Sell Shares",
+null,
+null
+]
+]
+},
+"income_stmt": {
+"columns": [
+"2025-12-31T00:00:00.000",
+"2024-12-31T00:00:00.000",
+"2023-12-31T00:00:00.000",
+"2022-12-31T00:00:00.000",
+"2021-12-31T00:00:00.000"
+],
+"index": [
+"Tax Effect Of Unusual Items",
+"Tax Rate For Calcs",
+"Normalized EBITDA",
+"Total Unusual Items",
+"Total Unusual Items Excluding Goodwill",
+"Net Income From Continuing Operation Net Minority Interest",
+"Reconciled Depreciation",
+"Reconciled Cost Of Revenue",
+"EBIT",
+"Net Interest Income",
+"Interest Expense",
+"Interest Income",
+"Normalized Income",
+"Net Income From Continuing And Discontinued Operation",
+"Total Expenses",
+"Diluted NI Availto Com Stockholders",
+"Net Income Common Stockholders",
+"Otherunder Preferred Stock Dividend",
+"Net Income",
+"Minority Interests",
+"Net Income Including Noncontrolling Interests",
+"Net Income Continuous Operations",
+"Tax Provision",
+"Pretax Income",
+"Other Income Expense",
+"Other Non Operating Income Expenses",
+"Special Income Charges",
+"Other Special Charges",
+"Impairment Of Capital Assets",
+"Restructuring And Mergern Acquisition",
+"Gain On Sale Of Security",
+"Net Non Operating Interest Income Expense",
+"Total Other Finance Cost",
+"Interest Expense Non Operating",
+"Interest Income Non Operating",
+"Operating Income",
+"Operating Expense",
+"Other Operating Expenses",
+"Other Taxes",
+"Provision For Doubtful Accounts",
+"Depreciation Amortization Depletion Income Statement",
+"Depreciation And Amortization In Income Statement",
+"Selling General And Administration",
+"General And Administrative Expense",
+"Other Gand A",
+"Salaries And Wages",
+"Gross Profit",
+"Cost Of Revenue",
+"Operating Revenue"
+],
+"data": [
+[
+663992.686458,
+0.0,
+0.0,
+0.0,
+null
+],
+[
+0.015374,
+0.0,
+0.0,
+0.0,
+null
+],
+[
+418696000.0,
+248911000.0,
+186372000.0,
+162813000.0,
+null
+],
+[
+43189000.0,
+-37371000.0,
+-40568000.0,
+-89933000.0,
+null
+],
+[
+43189000.0,
+-37371000.0,
+-40568000.0,
+-89933000.0,
+null
+],
+[
+320538000.0,
+125080000.0,
+53735000.0,
+-7506000.0,
+null
+],
+[
+86440000.0,
+54069000.0,
+50873000.0,
+50378000.0,
+null
+],
+[
+16033000.0,
+16314000.0,
+9919000.0,
+9310000.0,
+null
+],
+[
+368994000.0,
+154709000.0,
+94605000.0,
+22502000.0,
+null
+],
+[
+63267000.0,
+37715000.0,
+-21712000.0,
+-21382000.0,
+null
+],
+[
+43707000.0,
+30310000.0,
+40883000.0,
+30008000.0,
+null
+],
+[
+106974000.0,
+68025000.0,
+19171000.0,
+8626000.0,
+null
+],
+[
+278012992.686458,
+162451000.0,
+94303000.0,
+82427000.0,
+null
+],
+[
+320538000.0,
+125080000.0,
+53735000.0,
+-7506000.0,
+null
+],
+[
+154938000.0,
+104206000.0,
+82597000.0,
+83697000.0,
+null
+],
+[
+319799000.0,
+124635000.0,
+53335000.0,
+-7946000.0,
+null
+],
+[
+319799000.0,
+124635000.0,
+53335000.0,
+-7946000.0,
+null
+],
+[
+739000.0,
+445000.0,
+400000.0,
+440000.0,
+null
+],
+[
+320538000.0,
+125080000.0,
+53735000.0,
+-7506000.0,
+null
+],
+[
+252000.0,
+681000.0,
+13000.0,
+0.0,
+null
+],
+[
+320286000.0,
+124399000.0,
+53722000.0,
+-7506000.0,
+null
+],
+[
+320286000.0,
+124399000.0,
+53722000.0,
+-7506000.0,
+null
+],
+[
+5001000.0,
+0.0,
+0.0,
+null,
+null
+],
+[
+325287000.0,
+124399000.0,
+53722000.0,
+-7506000.0,
+null
+],
+[
+47539000.0,
+-37371000.0,
+-40568000.0,
+-89933000.0,
+null
+],
+[
+4350000.0,
+null,
+null,
+null,
+null
+],
+[
+-8202000.0,
+-44208000.0,
+-36301000.0,
+-79062000.0,
+null
+],
+[
+390000.0,
+657000.0,
+null,
+null,
+10827000.0
+],
+[
+2483000.0,
+42225000.0,
+36301000.0,
+79062000.0,
+null
+],
+[
+5329000.0,
+1326000.0,
+0.0,
+0.0,
+null
+],
+[
+51391000.0,
+6837000.0,
+-4267000.0,
+-10871000.0,
+null
+],
+[
+63267000.0,
+37715000.0,
+-21712000.0,
+-21382000.0,
+null
+],
+[
+null,
+1326000.0,
+null,
+null,
+null
+],
+[
+43707000.0,
+30310000.0,
+40883000.0,
+30008000.0,
+null
+],
+[
+106974000.0,
+68025000.0,
+19171000.0,
+8626000.0,
+null
+],
+[
+214481000.0,
+124055000.0,
+116002000.0,
+103809000.0,
+null
+],
+[
+145356000.0,
+90654000.0,
+73004000.0,
+74325000.0,
+null
+],
+[
+952000.0,
+4900000.0,
+null,
+3844000.0,
+null
+],
+[
+1934000.0,
+1019000.0,
+908000.0,
+897000.0,
+null
+],
+[
+0.0,
+4900000.0,
+0.0,
+3844000.0,
+null
+],
+[
+92891000.0,
+56831000.0,
+51199000.0,
+50316000.0,
+null
+],
+[
+92891000.0,
+56831000.0,
+51199000.0,
+50316000.0,
+null
+],
+[
+50531000.0,
+27904000.0,
+20897000.0,
+19268000.0,
+null
+],
+[
+50531000.0,
+27904000.0,
+20897000.0,
+19268000.0,
+null
+],
+[
+20172000.0,
+12075000.0,
+10394000.0,
+9960000.0,
+null
+],
+[
+30359000.0,
+15829000.0,
+10503000.0,
+9308000.0,
+null
+],
+[
+359837000.0,
+214709000.0,
+189006000.0,
+178134000.0,
+null
+],
+[
+9582000.0,
+13552000.0,
+9593000.0,
+9372000.0,
+null
+],
+[
+369419000.0,
+228261000.0,
+198599000.0,
+187506000.0,
+null
+]
+]
+},
+"quarterly_income_stmt": {
+"columns": [
+"2026-09-30T00:00:00.000",
+"2026-06-30T00:00:00.000",
+"2026-03-31T00:00:00.000",
+"2025-12-31T00:00:00.000",
+"2025-09-30T00:00:00.000",
+"2025-06-30T00:00:00.000",
+"2025-03-31T00:00:00.000"
+],
+"index": [
+"Tax Effect Of Unusual Items",
+"Tax Rate For Calcs",
+"Normalized EBITDA",
+"Total Unusual Items",
+"Total Unusual Items Excluding Goodwill",
+"Net Income From Continuing Operation Net Minority Interest",
+"Reconciled Depreciation",
+"Reconciled Cost Of Revenue",
+"EBIT",
+"Net Interest Income",
+"Interest Expense",
+"Interest Income",
+"Normalized Income",
+"Net Income From Continuing And Discontinued Operation",
+"Total Expenses",
+"Diluted NI Availto Com Stockholders",
+"Net Income Common Stockholders",
+"Otherunder Preferred Stock Dividend",
+"Net Income",
+"Minority Interests",
+"Net Income Including Noncontrolling Interests",
+"Net Income Continuous Operations",
+"Tax Provision",
+"Pretax Income",
+"Other Income Expense",
+"Special Income Charges",
+"Other Special Charges",
+"Impairment Of Capital Assets",
+"Restructuring And Mergern Acquisition",
+"Gain On Sale Of Security",
+"Net Non Operating Interest Income Expense",
+"Interest Expense Non Operating",
+"Interest Income Non Operating",
+"Operating Income",
+"Operating Expense",
+"Other Operating Expenses",
+"Other Taxes",
+"Provision For Doubtful Accounts",
+"Depreciation Amortization Depletion Income Statement",
+"Depreciation And Amortization In Income Statement",
+"Selling General And Administration",
+"General And Administrative Expense",
+"Other Gand A",
+"Salaries And Wages",
+"Gross Profit",
+"Cost Of Revenue",
+"Operating Revenue"
+],
+"data": [
+[
+-553151.921789,
+40438.906699,
+-3971.250734,
+509209.0053,
+51326.905346,
+null,
+null
+],
+[
+0.034417,
+0.027927,
+0.027771,
+0.016591,
+0.026972,
+null,
+null
+],
+[
+152198000.0,
+135057000.0,
+122683000.0,
+121996000.0,
+114419000.0,
+null,
+null
+],
+[
+-16072000.0,
+1448000.0,
+-143000.0,
+30691000.0,
+1903000.0,
+null,
+null
+],
+[
+-16072000.0,
+1448000.0,
+-143000.0,
+30691000.0,
+1903000.0,
+null,
+null
+],
+[
+83653000.0,
+88996000.0,
+80210000.0,
+111290000.0,
+74901000.0,
+null,
+null
+],
+[
+33307000.0,
+30410000.0,
+29522000.0,
+27154000.0,
+21966000.0,
+null,
+null
+],
+[
+8547000.0,
+5843000.0,
+5763000.0,
+1740000.0,
+7332000.0,
+null,
+null
+],
+[
+102819000.0,
+106095000.0,
+93018000.0,
+125533000.0,
+89629000.0,
+null,
+null
+],
+[
+24182000.0,
+23176000.0,
+13493000.0,
+16006000.0,
+15557000.0,
+null,
+null
+],
+[
+17716000.0,
+15324000.0,
+11242000.0,
+11378000.0,
+12622000.0,
+null,
+null
+],
+[
+41898000.0,
+38500000.0,
+24735000.0,
+27384000.0,
+28179000.0,
+null,
+null
+],
+[
+99171848.078211,
+87588438.906699,
+80349028.749266,
+81108209.0053,
+73049326.905346,
+null,
+null
+],
+[
+83653000.0,
+88996000.0,
+80210000.0,
+111290000.0,
+74901000.0,
+null,
+null
+],
+[
+57469000.0,
+56701000.0,
+49622000.0,
+44367000.0,
+44718000.0,
+null,
+null
+],
+[
+83559000.0,
+88900000.0,
+80105000.0,
+111105000.0,
+74715000.0,
+null,
+null
+],
+[
+83559000.0,
+88900000.0,
+80105000.0,
+111105000.0,
+74715000.0,
+null,
+null
+],
+[
+94000.0,
+96000.0,
+105000.0,
+185000.0,
+186000.0,
+null,
+null
+],
+[
+83653000.0,
+88996000.0,
+80210000.0,
+111290000.0,
+74901000.0,
+null,
+null
+],
+[
+1479000.0,
+760000.0,
+705000.0,
+-971000.0,
+-29000.0,
+null,
+null
+],
+[
+82174000.0,
+88236000.0,
+79505000.0,
+112261000.0,
+74930000.0,
+null,
+null
+],
+[
+82174000.0,
+88236000.0,
+79505000.0,
+112261000.0,
+74930000.0,
+null,
+null
+],
+[
+2929000.0,
+2535000.0,
+2271000.0,
+1894000.0,
+2077000.0,
+null,
+null
+],
+[
+85103000.0,
+90771000.0,
+81776000.0,
+114155000.0,
+77007000.0,
+null,
+null
+],
+[
+-16072000.0,
+1448000.0,
+-143000.0,
+35041000.0,
+1903000.0,
+null,
+null
+],
+[
+-8933000.0,
+-352000.0,
+-207000.0,
+-5851000.0,
+-1402000.0,
+null,
+null
+],
+[
+null,
+null,
+null,
+0.0,
+390000.0,
+null,
+null
+],
+[
+0.0,
+null,
+null,
+2031000.0,
+452000.0,
+0.0,
+0.0
+],
+[
+8933000.0,
+352000.0,
+207000.0,
+3820000.0,
+560000.0,
+null,
+null
+],
+[
+-7139000.0,
+1800000.0,
+64000.0,
+36542000.0,
+3305000.0,
+null,
+null
+],
+[
+24182000.0,
+23176000.0,
+13493000.0,
+16006000.0,
+15557000.0,
+null,
+null
+],
+[
+17716000.0,
+15324000.0,
+11242000.0,
+11378000.0,
+12622000.0,
+null,
+null
+],
+[
+41898000.0,
+38500000.0,
+24735000.0,
+27384000.0,
+28179000.0,
+null,
+null
+],
+[
+76993000.0,
+66147000.0,
+68426000.0,
+63108000.0,
+59547000.0,
+null,
+null
+],
+[
+48873000.0,
+50810000.0,
+43767000.0,
+42615000.0,
+42113000.0,
+null,
+null
+],
+[
+null,
+4671000.0,
+null,
+null,
+null,
+null,
+null
+],
+[
+278000.0,
+218000.0,
+233000.0,
+722000.0,
+523000.0,
+null,
+null
+],
+[
+0.0,
+4671000.0,
+null,
+null,
+0.0,
+0.0,
+null
+],
+[
+33258000.0,
+30362000.0,
+29430000.0,
+27142000.0,
+26693000.0,
+null,
+null
+],
+[
+33258000.0,
+30362000.0,
+29430000.0,
+27142000.0,
+26693000.0,
+null,
+null
+],
+[
+15337000.0,
+15559000.0,
+14104000.0,
+14751000.0,
+14897000.0,
+null,
+null
+],
+[
+15337000.0,
+15559000.0,
+14104000.0,
+14751000.0,
+14897000.0,
+null,
+null
+],
+[
+6304000.0,
+6435000.0,
+6572000.0,
+5511000.0,
+5362000.0,
+null,
+null
+],
+[
+9033000.0,
+9124000.0,
+7532000.0,
+9240000.0,
+9535000.0,
+null,
+null
+],
+[
+125866000.0,
+116957000.0,
+112193000.0,
+105723000.0,
+101660000.0,
+null,
+null
+],
+[
+8596000.0,
+5891000.0,
+5855000.0,
+1752000.0,
+2605000.0,
+null,
+null
+],
+[
+134462000.0,
+122848000.0,
+118048000.0,
+107475000.0,
+104265000.0,
+null,
+null
+]
+]
+},
+"balance_sheet": {
+"columns": [
+"2025-12-31T00:00:00.000",
+"2024-12-31T00:00:00.000",
+"2023-12-31T00:00:00.000",
+"2022-12-31T00:00:00.000",
+"2021-12-31T00:00:00.000"
+],
+"index": [
+"Ordinary Shares Number",
+"Share Issued",
+"Net Debt",
+"Total Debt",
+"Tangible Book Value",
+"Invested Capital",
+"Working Capital",
+"Net Tangible Assets",
+"Common Stock Equity",
+"Total Capitalization",
+"Total Equity Gross Minority Interest",
+"Minority Interest",
+"Stockholders Equity",
+"Gains Losses Not Affecting Retained Earnings",
+"Other Equity Adjustments",
+"Retained Earnings",
+"Additional Paid In Capital",
+"Capital Stock",
+"Common Stock",
+"Preferred Stock",
+"Total Liabilities Net Minority Interest",
+"Total Non Current Liabilities Net Minority Interest",
+"Long Term Debt And Capital Lease Obligation",
+"Long Term Debt",
+"Current Liabilities",
+"Current Debt And Capital Lease Obligation",
+"Current Debt",
+"Line Of Credit",
+"Payables And Accrued Expenses",
+"Payables",
+"Dividends Payable",
+"Accounts Payable",
+"Total Assets",
+"Total Non Current Assets",
+"Other Non Current Assets",
+"Non Current Deferred Assets",
+"Investment Properties",
+"Goodwill And Other Intangible Assets",
+"Other Intangible Assets",
+"Current Assets",
+"Other Current Assets",
+"Assets Held For Sale Current",
+"Prepaid Assets",
+"Receivables",
+"Other Receivables",
+"Accrued Interest Receivable",
+"Accounts Receivable",
+"Cash Cash Equivalents And Short Term Investments",
+"Cash And Cash Equivalents"
+],
+"data": [
+[
+222746343.0,
+186993010.0,
+129992796.0,
+99010112.0,
+null
+],
+[
+222746343.0,
+186993010.0,
+129992796.0,
+99010112.0,
+null
+],
+[
+696178000.0,
+183105000.0,
+301150000.0,
+706320000.0,
+null
+],
+[
+894220000.0,
+396927000.0,
+595598000.0,
+719498000.0,
+null
+],
+[
+3986948000.0,
+2904029000.0,
+1411536000.0,
+846541000.0,
+null
+],
+[
+4929500000.0,
+3305344000.0,
+2012417000.0,
+1568871000.0,
+null
+],
+[
+105355000.0,
+257555000.0,
+239331000.0,
+-151025000.0,
+null
+],
+[
+3986948000.0,
+2904029000.0,
+1411536000.0,
+846541000.0,
+null
+],
+[
+4035280000.0,
+2908417000.0,
+1416819000.0,
+849373000.0,
+null
+],
+[
+4929500000.0,
+3305344000.0,
+2012417000.0,
+1443871000.0,
+null
+],
+[
+4058968000.0,
+2929383000.0,
+1418717000.0,
+849373000.0,
+null
+],
+[
+23688000.0,
+20966000.0,
+1898000.0,
+0.0,
+null
+],
+[
+4035280000.0,
+2908417000.0,
+1416819000.0,
+849373000.0,
+null
+],
+[
+5872000.0,
+0.0,
+null,
+null,
+null
+],
+[
+5872000.0,
+null,
+null,
+null,
+null
+],
+[
+-491796000.0,
+-532570000.0,
+-467628000.0,
+-396954000.0,
+null
+],
+[
+4518977000.0,
+3439117000.0,
+1883147000.0,
+1245337000.0,
+null
+],
+[
+2227000.0,
+1870000.0,
+1300000.0,
+990000.0,
+null
+],
+[
+2227000.0,
+1870000.0,
+1300000.0,
+990000.0,
+null
+],
+[
+0.0,
+0.0,
+0.0,
+0.0,
+null
+],
+[
+1089468000.0,
+507633000.0,
+666121000.0,
+771408000.0,
+null
+],
+[
+894220000.0,
+396927000.0,
+595598000.0,
+594498000.0,
+null
+],
+[
+894220000.0,
+396927000.0,
+595598000.0,
+594498000.0,
+null
+],
+[
+894220000.0,
+396927000.0,
+595598000.0,
+594498000.0,
+null
+],
+[
+195248000.0,
+110706000.0,
+70523000.0,
+176910000.0,
+null
+],
+[
+null,
+null,
+null,
+125000000.0,
+80000000.0
+],
+[
+null,
+null,
+null,
+125000000.0,
+80000000.0
+],
+[
+null,
+null,
+0.0,
+125000000.0,
+80000000.0
+],
+[
+195248000.0,
+110706000.0,
+70523000.0,
+51910000.0,
+null
+],
+[
+195248000.0,
+110706000.0,
+70523000.0,
+51910000.0,
+null
+],
+[
+74806000.0,
+54388000.0,
+36531000.0,
+27550000.0,
+null
+],
+[
+120442000.0,
+56318000.0,
+33992000.0,
+24360000.0,
+null
+],
+[
+5148436000.0,
+3437016000.0,
+2084838000.0,
+1620781000.0,
+null
+],
+[
+4847833000.0,
+3068755000.0,
+1774984000.0,
+1594896000.0,
+null
+],
+[
+230427000.0,
+35608000.0,
+23337000.0,
+11690000.0,
+null
+],
+[
+8568000.0,
+11204000.0,
+4160000.0,
+5428000.0,
+null
+],
+[
+4560506000.0,
+3017555000.0,
+1742204000.0,
+1574946000.0,
+null
+],
+[
+48332000.0,
+4388000.0,
+5283000.0,
+2832000.0,
+null
+],
+[
+48332000.0,
+4388000.0,
+5283000.0,
+2832000.0,
+null
+],
+[
+300603000.0,
+368261000.0,
+309854000.0,
+25885000.0,
+null
+],
+[
+null,
+null,
+null,
+11690000.0,
+7512000.0
+],
+[
+0.0,
+57261000.0,
+15011000.0,
+12291000.0,
+null
+],
+[
+null,
+null,
+null,
+null,
+7512000.0
+],
+[
+102561000.0,
+97178000.0,
+395000.0,
+416000.0,
+null
+],
+[
+91280000.0,
+95723000.0,
+null,
+null,
+null
+],
+[
+913000.0,
+281000.0,
+null,
+null,
+null
+],
+[
+10368000.0,
+1174000.0,
+395000.0,
+416000.0,
+null
+],
+[
+198042000.0,
+213822000.0,
+294448000.0,
+13178000.0,
+null
+],
+[
+198042000.0,
+213822000.0,
+294448000.0,
+13178000.0,
+null
+]
+]
+},
+"quarterly_balance_sheet": {
+"columns": [
+"2026-09-30T00:00:00.000",
+"2026-06-30T00:00:00.000",
+"2026-03-31T00:00:00.000",
+"2025-12-31T00:00:00.000",
+"2025-09-30T00:00:00.000",
+"2025-06-30T00:00:00.000",
+"2025-03-31T00:00:00.000"
+],
+"index": [
+"Ordinary Shares Number",
+"Share Issued",
+"Net Debt",
+"Total Debt",
+"Tangible Book Value",
+"Invested Capital",
+"Working Capital",
+"Net Tangible Assets",
+"Common Stock Equity",
+"Total Capitalization",
+"Total Equity Gross Minority Interest",
+"Minority Interest",
+"Stockholders Equity",
+"Gains Losses Not Affecting Retained Earnings",
+"Other Equity Adjustments",
+"Retained Earnings",
+"Additional Paid In Capital",
+"Capital Stock",
+"Common Stock",
+"Preferred Stock",
+"Total Liabilities Net Minority Interest",
+"Total Non Current Liabilities Net Minority Interest",
+"Long Term Debt And Capital Lease Obligation",
+"Long Term Debt",
+"Current Liabilities",
+"Current Debt And Capital Lease Obligation",
+"Current Debt",
+"Line Of Credit",
+"Payables And Accrued Expenses",
+"Payables",
+"Dividends Payable",
+"Accounts Payable",
+"Total Assets",
+"Total Non Current Assets",
+"Other Non Current Assets",
+"Non Current Deferred Assets",
+"Investment Properties",
+"Goodwill And Other Intangible Assets",
+"Other Intangible Assets",
+"Current Assets",
+"Assets Held For Sale Current",
+"Restricted Cash",
+"Receivables",
+"Other Receivables",
+"Accrued Interest Receivable",
+"Accounts Receivable",
+"Cash Cash Equivalents And Short Term Investments",
+"Cash And Cash Equivalents"
+],
+"data": [
+[
+257475662.0,
+236054579.0,
+226531431.0,
+222746343.0,
+222746343.0,
+null,
+null
+],
+[
+257475662.0,
+236054579.0,
+226531431.0,
+222746343.0,
+222746343.0,
+null,
+null
+],
+[
+1590621000.0,
+1157480000.0,
+671439000.0,
+696178000.0,
+181315000.0,
+null,
+null
+],
+[
+2070497000.0,
+1205071000.0,
+894646000.0,
+894220000.0,
+893795000.0,
+null,
+null
+],
+[
+5277168000.0,
+4441193000.0,
+4082684000.0,
+3986948000.0,
+3947120000.0,
+null,
+null
+],
+[
+7400885000.0,
+5696464000.0,
+5026242000.0,
+4929500000.0,
+4887961000.0,
+null,
+null
+],
+[
+-375206000.0,
+102462000.0,
+141593000.0,
+105355000.0,
+668151000.0,
+null,
+null
+],
+[
+5277168000.0,
+4441193000.0,
+4082684000.0,
+3986948000.0,
+3947120000.0,
+null,
+null
+],
+[
+5330388000.0,
+4491393000.0,
+4131596000.0,
+4035280000.0,
+3994166000.0,
+null,
+null
+],
+[
+6225885000.0,
+5386464000.0,
+5026242000.0,
+4929500000.0,
+4887961000.0,
+null,
+null
+],
+[
+5370001000.0,
+4513254000.0,
+4153869000.0,
+4058968000.0,
+4017210000.0,
+null,
+null
+],
+[
+39613000.0,
+21861000.0,
+22273000.0,
+23688000.0,
+23044000.0,
+null,
+null
+],
+[
+5330388000.0,
+4491393000.0,
+4131596000.0,
+4035280000.0,
+3994166000.0,
+null,
+null
+],
+[
+-2201000.0,
+-3998000.0,
+-8967000.0,
+5872000.0,
+3711000.0,
+null,
+null
+],
+[
+-2201000.0,
+-3998000.0,
+-8967000.0,
+5872000.0,
+3711000.0,
+null,
+null
+],
+[
+-520056000.0,
+-503199000.0,
+-500038000.0,
+-491796000.0,
+-528281000.0,
+null,
+null
+],
+[
+5850070000.0,
+4996230000.0,
+4638336000.0,
+4518977000.0,
+4516509000.0,
+null,
+null
+],
+[
+2575000.0,
+2360000.0,
+2265000.0,
+2227000.0,
+2227000.0,
+null,
+null
+],
+[
+2575000.0,
+2360000.0,
+2265000.0,
+2227000.0,
+2227000.0,
+null,
+null
+],
+[
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+null,
+null
+],
+[
+2336316000.0,
+1415997000.0,
+1083266000.0,
+1089468000.0,
+1071710000.0,
+null,
+null
+],
+[
+895497000.0,
+895071000.0,
+894646000.0,
+894220000.0,
+893795000.0,
+null,
+null
+],
+[
+895497000.0,
+895071000.0,
+894646000.0,
+894220000.0,
+893795000.0,
+null,
+null
+],
+[
+895497000.0,
+895071000.0,
+894646000.0,
+894220000.0,
+893795000.0,
+null,
+null
+],
+[
+1440819000.0,
+520926000.0,
+188620000.0,
+195248000.0,
+177915000.0,
+null,
+null
+],
+[
+1175000000.0,
+310000000.0,
+null,
+null,
+null,
+null,
+null
+],
+[
+1175000000.0,
+310000000.0,
+null,
+null,
+null,
+null,
+null
+],
+[
+1175000000.0,
+310000000.0,
+null,
+null,
+null,
+null,
+null
+],
+[
+265819000.0,
+210926000.0,
+188620000.0,
+195248000.0,
+177915000.0,
+null,
+null
+],
+[
+265819000.0,
+210926000.0,
+188620000.0,
+195248000.0,
+177915000.0,
+null,
+null
+],
+[
+100606000.0,
+92253000.0,
+88547000.0,
+74806000.0,
+74806000.0,
+null,
+null
+],
+[
+165213000.0,
+118673000.0,
+100073000.0,
+120442000.0,
+103109000.0,
+null,
+null
+],
+[
+7706317000.0,
+5929251000.0,
+5237135000.0,
+5148436000.0,
+5088920000.0,
+null,
+null
+],
+[
+6640704000.0,
+5305863000.0,
+4906922000.0,
+4847833000.0,
+4242854000.0,
+null,
+null
+],
+[
+818347000.0,
+87358000.0,
+90859000.0,
+230427000.0,
+90314000.0,
+null,
+null
+],
+[
+6484000.0,
+7179000.0,
+7874000.0,
+8568000.0,
+9263000.0,
+null,
+null
+],
+[
+5762653000.0,
+5161126000.0,
+4759277000.0,
+4560506000.0,
+4096231000.0,
+null,
+null
+],
+[
+53220000.0,
+50200000.0,
+48912000.0,
+48332000.0,
+47046000.0,
+null,
+null
+],
+[
+53220000.0,
+50200000.0,
+48912000.0,
+48332000.0,
+47046000.0,
+null,
+null
+],
+[
+1065613000.0,
+623388000.0,
+330213000.0,
+300603000.0,
+846066000.0,
+null,
+null
+],
+[
+null,
+null,
+null,
+0.0,
+28143000.0,
+55166000.0,
+16736000.0
+],
+[
+5449000.0,
+1676000.0,
+null,
+null,
+null,
+null,
+606000000.0
+],
+[
+580288000.0,
+574121000.0,
+107006000.0,
+102561000.0,
+105443000.0,
+null,
+null
+],
+[
+556962000.0,
+556155000.0,
+91280000.0,
+91280000.0,
+98054000.0,
+null,
+null
+],
+[
+null,
+null,
+1261000.0,
+913000.0,
+null,
+null,
+905000.0
+],
+[
+23326000.0,
+17966000.0,
+14465000.0,
+10368000.0,
+7389000.0,
+null,
+null
+],
+[
+479876000.0,
+47591000.0,
+223207000.0,
+198042000.0,
+712480000.0,
+null,
+null
+],
+[
+479876000.0,
+47591000.0,
+223207000.0,
+198042000.0,
+712480000.0,
+null,
+null
+]
+]
+},
+"cashflow": {
+"columns": [
+"2025-12-31T00:00:00.000",
+"2024-12-31T00:00:00.000",
+"2023-12-31T00:00:00.000",
+"2022-12-31T00:00:00.000",
+"2021-12-31T00:00:00.000"
+],
+"index": [
+"Free Cash Flow",
+"Repurchase Of Capital Stock",
+"Repayment Of Debt",
+"Issuance Of Debt",
+"Issuance Of Capital Stock",
+"Capital Expenditure",
+"Interest Paid Supplemental Data",
+"End Cash Position",
+"Beginning Cash Position",
+"Effect Of Exchange Rate Changes",
+"Changes In Cash",
+"Financing Cash Flow",
+"Cash Flow From Continuing Financing Activities",
+"Net Other Financing Charges",
+"Cash Dividends Paid",
+"Common Stock Dividend Paid",
+"Net Common Stock Issuance",
+"Common Stock Payments",
+"Common Stock Issuance",
+"Net Issuance Payments Of Debt",
+"Net Short Term Debt Issuance",
+"Short Term Debt Payments",
+"Short Term Debt Issuance",
+"Net Long Term Debt Issuance",
+"Long Term Debt Payments",
+"Long Term Debt Issuance",
+"Investing Cash Flow",
+"Cash Flow From Continuing Investing Activities",
+"Net Other Investing Changes",
+"Net Investment Purchase And Sale",
+"Purchase Of Investment",
+"Net Investment Properties Purchase And Sale",
+"Sale Of Investment Properties",
+"Purchase Of Investment Properties",
+"Net PPE Purchase And Sale",
+"Purchase Of PPE",
+"Operating Cash Flow",
+"Cash Flow From Continuing Operating Activities",
+"Interest Received Cfo",
+"Change In Working Capital",
+"Change In Payables And Accrued Expense",
+"Change In Payable",
+"Change In Account Payable",
+"Change In Prepaid Assets",
+"Change In Receivables",
+"Other Non Cash Items",
+"Stock Based Compensation",
+"Provisionand Write Offof Assets",
+"Asset Impairment Charge",
+"Depreciation Amortization Depletion",
+"Depreciation And Amortization",
+"Amortization Cash Flow",
+"Amortization Of Intangibles",
+"Depreciation",
+"Operating Gains Losses",
+"Gain Loss On Investment Securities",
+"Net Income From Continuing Operations"
+],
+"data": [
+[
+379037000.0,
+236197000.0,
+143791000.0,
+137123000.0,
+null
+],
+[
+null,
+null,
+null,
+null,
+-1331000.0
+],
+[
+-906178000.0,
+-275000000.0,
+-310000000.0,
+-115000000.0,
+null
+],
+[
+1150000000.0,
+75000000.0,
+185000000.0,
+160000000.0,
+null
+],
+[
+1071495000.0,
+1552894000.0,
+634446000.0,
+47236000.0,
+null
+],
+[
+-14992000.0,
+-8054000.0,
+-10976000.0,
+-7292000.0,
+null
+],
+[
+39857000.0,
+27933000.0,
+40028000.0,
+25912000.0,
+null
+],
+[
+198042000.0,
+213822000.0,
+294448000.0,
+13178000.0,
+null
+],
+[
+213822000.0,
+294448000.0,
+13178000.0,
+19895000.0,
+null
+],
+[
+515000.0,
+0.0,
+0.0,
+null,
+null
+],
+[
+-16295000.0,
+-80626000.0,
+281270000.0,
+-6717000.0,
+null
+],
+[
+1051019000.0,
+1188806000.0,
+394318000.0,
+-23732000.0,
+null
+],
+[
+1051019000.0,
+1188806000.0,
+394318000.0,
+-23732000.0,
+null
+],
+[
+-4951000.0,
+8077000.0,
+364000.0,
+-9830000.0,
+null
+],
+[
+-259347000.0,
+-172165000.0,
+-115492000.0,
+-106138000.0,
+null
+],
+[
+-259347000.0,
+-172165000.0,
+-115492000.0,
+-106138000.0,
+null
+],
+[
+1071495000.0,
+1552894000.0,
+634446000.0,
+47236000.0,
+null
+],
+[
+null,
+null,
+null,
+null,
+-1331000.0
+],
+[
+1071495000.0,
+1552894000.0,
+634446000.0,
+47236000.0,
+null
+],
+[
+243822000.0,
+-200000000.0,
+-125000000.0,
+45000000.0,
+null
+],
+[
+null,
+0.0,
+-125000000.0,
+45000000.0,
+30000000.0
+],
+[
+null,
+0.0,
+-310000000.0,
+-115000000.0,
+-190000000.0
+],
+[
+null,
+0.0,
+185000000.0,
+160000000.0,
+220000000.0
+],
+[
+243822000.0,
+-200000000.0,
+-125000000.0,
+0.0,
+null
+],
+[
+-906178000.0,
+-275000000.0,
+-310000000.0,
+0.0,
+null
+],
+[
+1150000000.0,
+75000000.0,
+185000000.0,
+0.0,
+null
+],
+[
+-1461343000.0,
+-1513683000.0,
+-267815000.0,
+-127400000.0,
+null
+],
+[
+-1461343000.0,
+-1513683000.0,
+-267815000.0,
+-127400000.0,
+null
+],
+[
+-139810000.0,
+-100890000.0,
+-3800000.0,
+6308000.0,
+null
+],
+[
+-30000000.0,
+-52000000.0,
+-1782000.0,
+0.0,
+null
+],
+[
+-30000000.0,
+-52000000.0,
+-1782000.0,
+0.0,
+null
+],
+[
+-1276541000.0,
+-1352739000.0,
+-251257000.0,
+-120108000.0,
+null
+],
+[
+154419000.0,
+18451000.0,
+42838000.0,
+51457000.0,
+null
+],
+[
+-1430960000.0,
+-1371190000.0,
+-294095000.0,
+-171565000.0,
+null
+],
+[
+-14992000.0,
+-8054000.0,
+-10976000.0,
+-7292000.0,
+null
+],
+[
+-14992000.0,
+-8054000.0,
+-10976000.0,
+-7292000.0,
+null
+],
+[
+394029000.0,
+244251000.0,
+154767000.0,
+144415000.0,
+null
+],
+[
+394029000.0,
+244251000.0,
+154767000.0,
+144415000.0,
+null
+],
+[
+null,
+null,
+null,
+0.0,
+0.0
+],
+[
+26075000.0,
+19518000.0,
+2393000.0,
+-322000.0,
+null
+],
+[
+28034000.0,
+24045000.0,
+2423000.0,
+-1049000.0,
+null
+],
+[
+28034000.0,
+24045000.0,
+2423000.0,
+-1049000.0,
+null
+],
+[
+28034000.0,
+24045000.0,
+2423000.0,
+-1049000.0,
+null
+],
+[
+-1772000.0,
+-3719000.0,
+-21000.0,
+123000.0,
+null
+],
+[
+-187000.0,
+-808000.0,
+-9000.0,
+604000.0,
+null
+],
+[
+-6162000.0,
+-435000.0,
+2058000.0,
+2330000.0,
+null
+],
+[
+11896000.0,
+6130000.0,
+5153000.0,
+5758000.0,
+null
+],
+[
+0.0,
+4900000.0,
+0.0,
+3844000.0,
+null
+],
+[
+2483000.0,
+42225000.0,
+36301000.0,
+79062000.0,
+null
+],
+[
+86440000.0,
+54069000.0,
+50873000.0,
+50378000.0,
+null
+],
+[
+86440000.0,
+54069000.0,
+50873000.0,
+50378000.0,
+null
+],
+[
+-6605000.0,
+-2863000.0,
+-384000.0,
+0.0,
+null
+],
+[
+-6605000.0,
+-2863000.0,
+-384000.0,
+0.0,
+null
+],
+[
+93045000.0,
+56932000.0,
+51257000.0,
+50378000.0,
+null
+],
+[
+-46989000.0,
+-6555000.0,
+4267000.0,
+10871000.0,
+null
+],
+[
+-47379000.0,
+-6837000.0,
+4267000.0,
+10871000.0,
+null
+],
+[
+320286000.0,
+124399000.0,
+53722000.0,
+-7506000.0,
+null
+]
+]
+},
+"quarterly_cashflow": {
+"columns": [
+"2026-09-30T00:00:00.000",
+"2026-06-30T00:00:00.000",
+"2026-03-31T00:00:00.000",
+"2025-12-31T00:00:00.000",
+"2025-09-30T00:00:00.000",
+"2025-06-30T00:00:00.000",
+"2025-03-31T00:00:00.000"
+],
+"index": [
+"Free Cash Flow",
+"Repayment Of Debt",
+"Issuance Of Debt",
+"Issuance Of Capital Stock",
+"Capital Expenditure",
+"Interest Paid Supplemental Data",
+"Income Tax Paid Supplemental Data",
+"End Cash Position",
+"Beginning Cash Position",
+"Effect Of Exchange Rate Changes",
+"Changes In Cash",
+"Financing Cash Flow",
+"Cash Flow From Continuing Financing Activities",
+"Net Other Financing Charges",
+"Cash Dividends Paid",
+"Common Stock Dividend Paid",
+"Net Common Stock Issuance",
+"Common Stock Issuance",
+"Net Issuance Payments Of Debt",
+"Net Long Term Debt Issuance",
+"Long Term Debt Payments",
+"Long Term Debt Issuance",
+"Investing Cash Flow",
+"Cash Flow From Continuing Investing Activities",
+"Net Other Investing Changes",
+"Net Investment Properties Purchase And Sale",
+"Sale Of Investment Properties",
+"Purchase Of Investment Properties",
+"Net Business Purchase And Sale",
+"Net PPE Purchase And Sale",
+"Purchase Of PPE",
+"Operating Cash Flow",
+"Cash Flow From Continuing Operating Activities",
+"Change In Working Capital",
+"Change In Payables And Accrued Expense",
+"Change In Payable",
+"Change In Account Payable",
+"Change In Prepaid Assets",
+"Change In Receivables",
+"Other Non Cash Items",
+"Stock Based Compensation",
+"Provisionand Write Offof Assets",
+"Asset Impairment Charge",
+"Depreciation Amortization Depletion",
+"Depreciation And Amortization",
+"Amortization Cash Flow",
+"Amortization Of Intangibles",
+"Depreciation",
+"Operating Gains Losses",
+"Gain Loss On Investment Securities",
+"Net Income From Continuing Operations"
+],
+"data": [
+[
+151406000.0,
+130482000.0,
+87205000.0,
+115981000.0,
+97682000.0,
+null,
+null
+],
+[
+-200000000.0,
+null,
+null,
+0.0,
+-381178000.0,
+null,
+null
+],
+[
+1065000000.0,
+660000000.0,
+0.0,
+0.0,
+125000000.0,
+null,
+null
+],
+[
+null,
+null,
+127904000.0,
+-151000.0,
+706364000.0,
+349720000.0,
+15562000.0
+],
+[
+-3476000.0,
+-4267000.0,
+-3160000.0,
+-4979000.0,
+-3230000.0,
+null,
+null
+],
+[
+12169000.0,
+17383000.0,
+6238000.0,
+14132000.0,
+9333000.0,
+null,
+null
+],
+[
+-7000.0,
+null,
+null,
+null,
+0.0,
+null,
+null
+],
+[
+485325000.0,
+49267000.0,
+223207000.0,
+198042000.0,
+712480000.0,
+null,
+null
+],
+[
+49267000.0,
+223207000.0,
+198042000.0,
+712480000.0,
+306051000.0,
+null,
+null
+],
+[
+-2616000.0,
+-102000.0,
+-481000.0,
+180000.0,
+16000.0,
+null,
+null
+],
+[
+438674000.0,
+-173838000.0,
+25646000.0,
+-514618000.0,
+406413000.0,
+null,
+null
+],
+[
+1643197000.0,
+576862000.0,
+40530000.0,
+-75283000.0,
+381243000.0,
+null,
+null
+],
+[
+1643197000.0,
+576862000.0,
+40530000.0,
+-75283000.0,
+381243000.0,
+null,
+null
+],
+[
+15435000.0,
+-1119000.0,
+-12569000.0,
+-327000.0,
+-1841000.0,
+null,
+null
+],
+[
+-92158000.0,
+-88452000.0,
+-74805000.0,
+-74805000.0,
+-67102000.0,
+null,
+null
+],
+[
+null,
+null,
+null,
+-74805000.0,
+-67102000.0,
+null,
+null
+],
+[
+854920000.0,
+356433000.0,
+127904000.0,
+-151000.0,
+706364000.0,
+null,
+null
+],
+[
+null,
+null,
+127904000.0,
+-151000.0,
+706364000.0,
+349720000.0,
+15562000.0
+],
+[
+865000000.0,
+310000000.0,
+0.0,
+0.0,
+-256178000.0,
+null,
+null
+],
+[
+865000000.0,
+310000000.0,
+0.0,
+0.0,
+-256178000.0,
+null,
+null
+],
+[
+-200000000.0,
+null,
+null,
+0.0,
+-381178000.0,
+null,
+null
+],
+[
+1065000000.0,
+660000000.0,
+0.0,
+0.0,
+125000000.0,
+null,
+null
+],
+[
+-1359405000.0,
+-885449000.0,
+-105249000.0,
+-560295000.0,
+-75742000.0,
+null,
+null
+],
+[
+-1359405000.0,
+-885449000.0,
+-105249000.0,
+-560295000.0,
+-75742000.0,
+null,
+null
+],
+[
+-453457000.0,
+-727745000.0,
+187000.0,
+-133430000.0,
+16355000.0,
+null,
+null
+],
+[
+-902472000.0,
+-153437000.0,
+-102276000.0,
+-421886000.0,
+-88867000.0,
+null,
+null
+],
+[
+94142000.0,
+15052000.0,
+0.0,
+99827000.0,
+334000.0,
+null,
+null
+],
+[
+-996614000.0,
+-168489000.0,
+-102276000.0,
+-521713000.0,
+-89201000.0,
+null,
+null
+],
+[
+0.0,
+null,
+null,
+null,
+0.0,
+null,
+null
+],
+[
+-3476000.0,
+-4267000.0,
+-3160000.0,
+-4979000.0,
+-3230000.0,
+null,
+null
+],
+[
+-3476000.0,
+-4267000.0,
+-3160000.0,
+-4979000.0,
+-3230000.0,
+null,
+null
+],
+[
+154882000.0,
+134749000.0,
+90365000.0,
+120960000.0,
+100912000.0,
+null,
+null
+],
+[
+154882000.0,
+134749000.0,
+90365000.0,
+120960000.0,
+100912000.0,
+null,
+null
+],
+[
+32732000.0,
+15976000.0,
+-17298000.0,
+15278000.0,
+7423000.0,
+null,
+null
+],
+[
+43840000.0,
+18778000.0,
+-15300000.0,
+15710000.0,
+9064000.0,
+null,
+null
+],
+[
+43840000.0,
+18778000.0,
+-15300000.0,
+15710000.0,
+9064000.0,
+null,
+null
+],
+[
+43840000.0,
+18778000.0,
+-15300000.0,
+15710000.0,
+9064000.0,
+null,
+null
+],
+[
+-10698000.0,
+-2666000.0,
+-1486000.0,
+-1006000.0,
+-307000.0,
+null,
+null
+],
+[
+-410000.0,
+-136000.0,
+-512000.0,
+574000.0,
+-1334000.0,
+null,
+null
+],
+[
+-3509000.0,
+-5842000.0,
+-4805000.0,
+-1587000.0,
+-3139000.0,
+null,
+null
+],
+[
+2932000.0,
+3023000.0,
+3448000.0,
+2468000.0,
+2493000.0,
+null,
+null
+],
+[
+0.0,
+null,
+null,
+null,
+0.0,
+null,
+null
+],
+[
+null,
+null,
+null,
+2031000.0,
+452000.0,
+0.0,
+0.0
+],
+[
+33307000.0,
+30410000.0,
+29522000.0,
+27154000.0,
+21966000.0,
+null,
+null
+],
+[
+33307000.0,
+30410000.0,
+29522000.0,
+27154000.0,
+21966000.0,
+null,
+null
+],
+[
+5000.0,
+5000.0,
+50000.0,
+-32000.0,
+-4771000.0,
+null,
+null
+],
+[
+5000.0,
+5000.0,
+50000.0,
+-32000.0,
+-4771000.0,
+null,
+null
+],
+[
+null,
+null,
+29472000.0,
+27186000.0,
+26737000.0,
+21257000.0,
+17865000.0
+],
+[
+7246000.0,
+-1725000.0,
+-7000.0,
+-36645000.0,
+-3213000.0,
+null,
+null
+],
+[
+7246000.0,
+-1725000.0,
+-7000.0,
+-36645000.0,
+-3603000.0,
+null,
+null
+],
+[
+82174000.0,
+88236000.0,
+79505000.0,
+112261000.0,
+74930000.0,
+null,
+null
+]
+]
+},
+"dividends": {
+"name": "Dividends",
+"index": [
+"2014-10-29T13:30:00.000Z",
+"2014-12-11T14:30:00.000Z",
+"2014-12-29T14:30:00.000Z",
+"2015-03-27T13:30:00.000Z",
+"2015-06-26T13:30:00.000Z",
+"2015-09-28T13:30:00.000Z",
+"2015-12-29T14:30:00.000Z",
+"2016-03-29T13:30:00.000Z",
+"2016-06-28T13:30:00.000Z",
+"2016-09-28T13:30:00.000Z",
+"2016-12-28T14:30:00.000Z",
+"2017-03-29T13:30:00.000Z",
+"2017-06-28T13:30:00.000Z",
+"2017-09-28T13:30:00.000Z",
+"2017-12-28T14:30:00.000Z",
+"2018-03-28T13:30:00.000Z",
+"2018-06-28T13:30:00.000Z",
+"2018-09-27T13:30:00.000Z",
+"2018-12-28T14:30:00.000Z",
+"2019-03-28T13:30:00.000Z",
+"2019-06-27T13:30:00.000Z",
+"2019-09-27T13:30:00.000Z",
+"2019-12-30T14:30:00.000Z",
+"2020-03-30T13:30:00.000Z",
+"2020-06-29T13:30:00.000Z",
+"2020-09-29T13:30:00.000Z",
+"2020-12-30T14:30:00.000Z",
+"2021-03-30T13:30:00.000Z",
+"2021-06-29T13:30:00.000Z",
+"2021-09-29T13:30:00.000Z",
+"2021-12-30T14:30:00.000Z",
+"2022-03-30T13:30:00.000Z",
+"2022-06-29T13:30:00.000Z",
+"2022-09-29T13:30:00.000Z",
+"2022-12-29T14:30:00.000Z",
+"2023-03-30T13:30:00.000Z",
+"2023-06-29T13:30:00.000Z",
+"2023-09-28T13:30:00.000Z",
+"2023-12-28T14:30:00.000Z",
+"2024-03-27T13:30:00.000Z",
+"2024-06-28T13:30:00.000Z",
+"2024-09-30T13:30:00.000Z",
+"2024-12-31T14:30:00.000Z",
+"2025-03-31T13:30:00.000Z",
+"2025-06-30T13:30:00.000Z",
+"2025-09-30T13:30:00.000Z",
+"2025-12-31T14:30:00.000Z",
+"2026-03-31T13:30:00.000Z",
+"2026-06-30T13:30:00.000Z",
+"2026-09-30T13:30:00.000Z"
+],
+"data": [
+5.88,
+5.88,
+0.125,
+0.16,
+0.16,
+0.16,
+0.16,
+0.17,
+0.17,
+0.17,
+0.17,
+0.185,
+0.37,
+0.185,
+0.185,
+0.205,
+0.41,
+0.205,
+0.205,
+0.225,
+0.225,
+0.225,
+0.225,
+0.25,
+0.25,
+0.25,
+0.25,
+0.265,
+0.265,
+0.265,
+0.265,
+0.275,
+0.275,
+0.275,
+0.275,
+0.28,
+0.28,
+0.28,
+0.28,
+0.29,
+0.29,
+0.29,
+0.29,
+0.335,
+0.335,
+0.335,
+0.335,
+0.39,
+0.39,
+0.39
+]
+},
+"news": "ERR YFDataException('*** YAHOO! FINANCE IS CURRENTLY DOWN! ***')"
+}
