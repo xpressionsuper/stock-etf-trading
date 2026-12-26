@@ -6,7 +6,7 @@ py gen_sentiment.py --data data.json --prices prices.json --crowd crowd.json --o
 data.json: 문구와 층별 비율(예: reports/gold/sent1223/data.json)
   thermo.parts: [{name, pos, prev}] 자산별 고정 재료. pos는 metrics.rank()로 낸 '자기 과거 대비 위치'(0~100), 기록이 짧으면 null
   layers[]: 비율(bull/neutral/bear)을 내려면 n_num>=30 이거나 panel=true(매번 같은 질문을 받는 고정 패널)여야 한다
-  divergence.horizon: 비교한 두 층의 공통 기간. candles.asset: 패턴 성적 문구에 쓸 이름
+  divergence.horizon: 비교한 두 층의 공통 기간. candles.asset: 첫 화면 캔들 차트에 적을 이름
 prices.json: [{date, open, high, low, close, volume}, ...] 일봉
 crowd.json: 선택 "compare": {"name": "나스닥", "series": [[날짜, 값], ...]} — 시작일을 본 자산과 같게 맞춘 점선
 crowd.json: {"periods": [{label, name, start, end}], "gauge": [[날짜, 0~100], ...]} — gauge는 온도계의 과거 값(없으면 가격만)
@@ -247,10 +247,8 @@ arg = lambda x: (f'<div class="arg"><b>{E(x["t"])}</b><p>{E(x["b"])} <a href="{E
 bull = "".join(arg(x) for x in D["sides"]["bull"])
 bear = "".join(arg(x) for x in D["sides"]["bear"])
 
-# ---------- 캔들: 패턴은 metrics.find()가 전부 찾는다(골라 싣지 않는다) ----------
-CD = D["candles"]; NB = CD["lookback"]
-FOUND = [(k, ix, [i for i in ix if i >= len(P) - NB]) for k, ix in M.find(P).items()]
-FOUND = sorted([f for f in FOUND if f[2]], key=lambda f: f[2][0])
+# ---------- 첫 화면 캔들 ----------
+CD = D["candles"]
 def sma(i, k):
     if i < k - 1:
         return None
@@ -281,74 +279,6 @@ def hero_svg():
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{E(CD["asset"])} 최근 {nb}거래일 일봉과 5일선, 20일선">' + "".join(g) + '</svg>'
             f'<figcaption><span>{E(CD["asset"])} 일봉 · 최근 {nb}거래일</span><span><i class="k5"></i>5일선</span><span><i class="k20"></i>20일선</span></figcaption>')
 
-
-def candle_svg():
-    nb = NB; base = len(P) - nb; win = P[base:]
-    W, H, L, R, T, Bm = 1000, 330, 56, 16, 20, 34
-    lo = min(p["low"] for p in win); hi = max(p["high"] for p in win); pad = (hi - lo) * 0.12; lo -= pad; hi += pad
-    cw = (W - L - R) / nb
-    X = lambda i: L + cw * (i + 0.5)
-    Y = lambda v: T + (H - T - Bm) * (hi - v) / (hi - lo)
-    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="최근 {nb}거래일 {E(D["asset"])} 일봉과 교재 패턴 위치">']
-    for v in ticks(lo, hi):
-        g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid" opacity=".6"/><text x="{L-8}" y="{Y(v)+4:.1f}" class="ax" text-anchor="end">{v:,.0f}</text>')
-    for no, (k, _, ix) in enumerate(FOUND, 1):
-        for i in (x - base for x in ix):
-            p = win[i]; lift = 14 * sum(1 for f in FOUND[:no - 1] if i + base in f[2])
-            g.append(f'<rect x="{X(i)-cw*0.75:.1f}" y="{Y(p["high"])-8:.1f}" width="{cw*1.5:.1f}" height="{Y(p["low"])-Y(p["high"])+16:.1f}" rx="4" class="hl"/>')
-            g.append(f'<text x="{X(i):.1f}" y="{Y(p["high"])-14-lift:.1f}" class="hln" text-anchor="middle">{no}</text>')
-    g += bars(win, base, X, Y, cw)
-    for i, p in enumerate(win):
-        x = X(i)
-        if i % 5 == 0 or i == nb - 1:
-            g.append(f'<text x="{x:.1f}" y="{H-12}" class="ax" text-anchor="middle">{int(p["date"][5:7])}/{int(p["date"][8:10])}</text>')
-    g.append("</svg>")
-    return "".join(g)
-
-def schematic(shape):
-    W, H = 120, 130
-    g = [f'<svg class="sch" viewBox="0 0 {W} {H}" role="img" aria-label="교재의 이상적인 캔들 모양">']
-    def c(x, o, h, l, cl, cls=None, w=18):
-        up = cl <= o  # 좌표계: 위가 작은 값
-        g.append(f'<line x1="{x}" x2="{x}" y1="{h}" y2="{l}" class="wick"/>')
-        t, b = (cl, o) if up else (o, cl)
-        g.append(f'<rect x="{x-w/2}" y="{t}" width="{w}" height="{max(b-t,2)}" class="{cls or ("up" if up else "dn")}"/>')
-    if shape == "hammer":
-        g.append('<polyline points="8,20 30,45 52,70" class="ghost"/>')
-        c(78, 34, 26, 112, 28)
-    elif shape == "longbull":
-        c(34, 80, 76, 96, 86, "dn", 14); c(74, 104, 22, 108, 30, None, 22)
-    elif shape == "bearengulf":
-        c(40, 64, 56, 76, 50, None, 14); c(78, 40, 32, 102, 90, None, 24)
-    elif shape == "bullengulf":
-        c(40, 50, 44, 72, 64, None, 14); c(78, 92, 30, 98, 38, None, 24)
-    elif shape == "invhammer":
-        g.append('<polyline points="8,30 30,58 52,86" class="ghost"/>')
-        c(78, 104, 20, 110, 98)
-    elif shape == "cross":
-        # 5일선(굵게)이 20일선(점선)을 아래에서 위로 뚫는 모양
-        g.append('<polyline points="8,40 40,60 70,72 112,82" class="ghost"/>')
-        g.append('<polyline points="8,110 40,96 70,70 112,30" fill="none" stroke="var(--accent)" stroke-width="3"/>')
-    elif shape == "doji":
-        c(60, 64, 20, 110, 63)
-    else:
-        c(60, 80, 30, 100, 40)
-    g.append("</svg>")
-    return "".join(g)
-
-def lesson(no, k, ix, near):
-    name, book = M.PATTERNS[k]; a_, b_ = M.after(P, ix)
-    md = lambda i: f'{int(P[i]["date"][5:7])}/{int(P[i]["date"][8:10])}'
-    yrs = round(len(P) / 252)
-    rec = "지난 기록이 없습니다." if not a_["n"] else (
-        f'지난 {yrs}년 {CD["asset"]}에서 결과까지 나온 {a_["n"]}번 가운데 10거래일 뒤 더 높았던 경우는 {a_["up"]}%(중앙값 {a_["med"]:+.1f}%). '
-        f'아무 날이나 골랐을 때는 {b_["up"]}%({b_["med"]:+.1f}%)입니다.' + (" 횟수가 적어 참고만 할 수준입니다." if a_["n"] < 30 else ""))
-    return (f'<div class="lesson">{schematic(k)}<div style="display:grid;gap:6px"><h3><span class="no">{no}</span>{E(name)}</h3>'
-            f'<p class="f">나온 날: {", ".join(md(i) for i in near)}. {E(CD.get("notes", {}).get(k, ""))}</p>'
-            f'<p class="bk">{E(book)}</p><p class="rec">{E(rec)}</p></div></div>')
-
-
-lessons = "".join(lesson(no, *f) for no, f in enumerate(FOUND, 1)) or '<p class="na">이번 기간엔 교재 패턴 없음</p>'
 
 # ---------- 분위기 요인 ----------
 def spark(series):
@@ -383,16 +313,14 @@ rep = {
     "{{LEDE}}": D["lede"], "{{THERMO_HOW}}": t["how"], "{{LONG}}": t["long"], "{{CHANGE}}": t["change"], "{{DIV_H}}": D["divergence"]["horizon"], "{{EXCLUDED}}": D.get("excluded_layer", ""),
     "{{DIV_TITLE}}": D["divergence"]["title"], "{{DIV_BODY}}": D["divergence"]["body"],
     "{{MOOD}}": D["mood"]["sentence"], "{{OVERLAY_CAP}}": cap, "{{OVERLAY_DESC}}": D["overlay_desc"], "{{OVERLAY_TITLE}}": D.get("overlay_title", "가격과 심리를 겹쳐 보기"),
-    "{{CANDLE_DESC}}": CD["desc"], "{{LB}}": LBL["bull"], "{{LS}}": LBL["bear"], "{{END_B}}": LBL["end_bull"],
+    "{{LB}}": LBL["bull"], "{{LS}}": LBL["bear"], "{{END_B}}": LBL["end_bull"],
     "{{END_S}}": LBL["end_bear"], "{{SIDE_B}}": LBL["side_bull"], "{{SIDE_S}}": LBL["side_bear"],
 }
 html = open(a.template, encoding="utf-8").read()
 for k, v in rep.items():
     html = html.replace(k, E(v))
-for k, v in {"{{CANDLE_N}}": NB}.items():
-    html = html.replace(k, str(v))
 for k, v in {"{{GAUGE}}": gauge(), "{{LAYERS}}": layers, "{{MONEY_FIG}}": money_fig(), "{{OVERLAY_SVG}}": overlay_svg(), "{{CYCLE_SECTION}}": cycle_section(), "{{TIMELINE}}": timeline, "{{BULL}}": bull, "{{BEAR}}": bear, "{{FUNDAMENTALS}}": fund,
-             "{{CANDLE_SVG}}": candle_svg(), "{{HERO_SVG}}": hero_svg(), "{{LESSONS}}": lessons, "{{DRIVERS}}": drivers, "{{CAL}}": cal, "{{FOOT}}": foot, "{{CALLS}}": calls}.items():
+             "{{HERO_SVG}}": hero_svg(), "{{DRIVERS}}": drivers, "{{CAL}}": cal, "{{FOOT}}": foot, "{{CALLS}}": calls}.items():
     html = html.replace(k, v)
 assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
 open(a.out, "w", encoding="utf-8").write(html)

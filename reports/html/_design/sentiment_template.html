@@ -11,7 +11,7 @@
    LAYOUT: 한 단 기사 흐름(최대 1080px), 표·그림은 전폭, 폰에서는 한 줄씩 쌓임 */
 :root{
   --bg:#eef1f5; --paper:#ffffff; --sunk:#e4e9f0; --ink:#0f1a2a; --muted:#536075; --line:#d3dae4;
-  --accent:#1f4f8a; --ma5:#a8640a; --bull:#137044; --bear:#b8352a; --neu:#5f6b7a; --on:#ffffff;
+  --accent:#1f4f8a; --bull:#137044; --bear:#b8352a; --neu:#5f6b7a; --on:#ffffff;
   --bull-t:rgba(19,112,68,.13); --bear-t:rgba(184,53,42,.11); --accent-t:rgba(31,79,138,.10);
   /* 히어로는 두 테마 모두 '야간 시장' 남색 톤으로 고정 */
   --h-bg:#0c1522; --h-bg2:#13233a; --h-fg:#eef2f8; --h-muted:#9aa8bd; --h-line:rgba(154,168,189,.18);
@@ -21,12 +21,12 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0a0f17; --paper:#111a26; --sunk:#0d1520; --ink:#e7ecf3; --muted:#95a2b6; --line:#223042;
-  --accent:#86b2ee; --ma5:#e9bd5b; --bull:#55c98d; --bear:#f2806f; --neu:#7f8da0; --on:#0a0f17;
+  --accent:#86b2ee; --bull:#55c98d; --bear:#f2806f; --neu:#7f8da0; --on:#0a0f17;
   --bull-t:rgba(85,201,141,.15); --bear-t:rgba(242,128,111,.14); --accent-t:rgba(134,178,238,.12);
   --h-bg:#070c14; --h-bg2:#0f1c2f; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0a0f17; --paper:#111a26; --sunk:#0d1520; --ink:#e7ecf3; --muted:#95a2b6; --line:#223042;
-  --accent:#86b2ee; --ma5:#e9bd5b; --bull:#55c98d; --bear:#f2806f; --neu:#7f8da0; --on:#0a0f17;
+  --accent:#86b2ee; --bull:#55c98d; --bear:#f2806f; --neu:#7f8da0; --on:#0a0f17;
   --bull-t:rgba(85,201,141,.15); --bear-t:rgba(242,128,111,.14); --accent-t:rgba(134,178,238,.12);
   --h-bg:#070c14; --h-bg2:#0f1c2f; color-scheme:dark}
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ p{margin:0}
 .hcnd svg{display:block;width:100%;height:auto}
 .hcnd figcaption{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--h-muted)}
 .hcnd figcaption span:first-child{margin-right:auto}
-.hcnd figcaption i,.legend i.k5,.legend i.k20{display:inline-block;width:18px;height:0;border-radius:0;border-top:2px solid;vertical-align:4px;margin-right:6px}
+.hcnd figcaption i{display:inline-block;width:18px;height:0;border-radius:0;border-top:2px solid;vertical-align:4px;margin-right:6px}
 .hcnd .k5{color:#e9bd5b}.hcnd .k20{color:#86b2ee}
 .hg{stroke:var(--h-line)}.hx{fill:var(--h-muted);font-family:var(--mono);font-size:11px}
 .hcnd .wick{stroke:var(--h-muted);stroke-width:1.1}
@@ -56,8 +56,6 @@ p{margin:0}
 .hcnd .dn{fill:var(--h-bad);stroke:var(--h-bad);stroke-width:1.4}
 .ma5,.ma20{fill:none;stroke-width:1.7;stroke-linejoin:round}
 .hcnd .ma5{stroke:#e9bd5b}.hcnd .ma20{stroke:#86b2ee}
-.cnd .ma5{stroke:var(--ma5)}.cnd .ma20{stroke:var(--accent)}
-.legend i.k5{color:var(--ma5)}.legend i.k20{color:var(--accent)}
 .cl{fill:none;stroke-width:2.2;stroke-linejoin:round}.cl.b{stroke:var(--bull)}.cl.s{stroke:var(--bear)}
 .zero{stroke:var(--muted)}.cot-t{font-weight:600}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4.2vw,3.1rem);line-height:1.22;letter-spacing:-.01em;max-width:20ch}
@@ -127,7 +125,7 @@ section{display:grid;gap:20px;min-width:0}
 .fig{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
 .fig svg{display:block;width:100%;height:auto}
 .fig.wide svg{min-width:640px}
-.fig.cot,.fig.cnd{direction:rtl}.fig.cot svg,.fig.cnd svg{direction:ltr} /* 좁은 화면에서 최근 구간부터 보이게 */
+.fig.cot{direction:rtl}.fig.cot svg{direction:ltr} /* 좁은 화면에서 최근 구간부터 보이게 */
 .figcap{font-size:.84rem;color:var(--muted)}
 svg text{font-family:var(--sans)}
 .ax{fill:var(--muted);font-family:var(--mono);font-size:11px}
@@ -159,8 +157,6 @@ svg text{font-family:var(--sans)}
 .pos .now{width:12px;height:12px;border-radius:50%;background:var(--accent);top:-2px;margin-left:-6px}
 .pos .prev{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);background:var(--paper);top:-2px;margin-left:-6px}
 .gl{fill:none;stroke:var(--accent);stroke-width:2}
-.lesson .rec{font-size:.9rem}
-.lesson .rec::before{content:"실제 기록 · ";color:var(--accent);font-weight:600}
 .dh{font-size:.84rem;color:var(--muted)}
 
 /* 타임라인 */
@@ -181,25 +177,6 @@ svg text{font-family:var(--sans)}
 .arg p{font-size:.92rem;color:var(--muted)}
 .arg .w{font-size:.84rem;color:var(--ink)}
 .arg .w::before{content:"지켜볼 것 · ";color:var(--muted)}
-
-/* 캔들 차트 분석 */
-.cnd .wick{stroke:var(--muted);stroke-width:1.2}
-.cnd .up{fill:var(--paper);stroke:var(--bull);stroke-width:1.4}
-.cnd .dn{fill:var(--bear);stroke:var(--bear);stroke-width:1.4}
-.cnd .hl{fill:var(--accent-t);stroke:var(--accent);stroke-dasharray:3 3}
-.cnd .hln{fill:var(--accent);font-family:var(--mono);font-size:12px;font-weight:600}
-.lessons{display:grid;gap:14px}
-.lesson{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;align-items:start}
-.lesson svg{width:120px;height:auto;display:block}
-.lesson h3{font-size:1.02rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.lesson h3 .no{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
-.lesson .f{font-size:.9rem}
-.lesson .bk{font-size:.9rem;color:var(--muted)}
-.lesson .bk::before{content:"교재 해석 · ";color:var(--accent);font-weight:600}
-.sch .wick{stroke:var(--ink);stroke-width:2}
-.sch .up{fill:var(--paper);stroke:var(--bull);stroke-width:2}
-.sch .dn{fill:var(--bear);stroke:var(--bear);stroke-width:2}
-.sch .ghost{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
 
 /* 분위기 */
 .drivers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -234,9 +211,6 @@ footer p{max-width:95ch}
 }
 @media (max-width:560px){
   .calls{grid-template-columns:1fr}.calls>div+div{padding-left:0;border-left:0;border-top:1px solid var(--h-line)}.calls>div{padding-bottom:14px}
-}
-@media (max-width:480px){
-  .lesson{grid-template-columns:1fr}.lesson svg{width:100px}
 }
 </style>
 
@@ -304,13 +278,6 @@ footer p{max-width:95ch}
 </section>
 
 {{FUNDAMENTALS}}
-
-<section>
-  <div class="sh"><h2>캔들 차트 분석</h2><p>{{CANDLE_DESC}}</p></div>
-  <div class="legend"><span><i class="k5"></i>5일선</span><span><i class="k20"></i>20일선</span></div>
-  <div class="fig wide cnd">{{CANDLE_SVG}}</div>
-  <div class="lessons">{{LESSONS}}</div>
-</section>
 
 <section>
   <div class="sh"><h2>시장 분위기</h2><p>{{MOOD}}</p></div>
